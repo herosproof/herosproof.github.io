@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumi's Voice Audition — Hero's Proof</title><meta name="robots" content="noindex"><meta name="theme-color" content="#3a2558">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/quest-kit/kit.css?v=2">
+<style>
+body{user-select:text;-webkit-user-select:text}.wrap{padding-top:18px;gap:14px}
+h1{font:400 1rem/1.7 var(--px);color:var(--gold-light);text-align:center}
+.sub{color:#eadcf8;text-align:center;line-height:1.5}
+.box{width:100%;background:var(--card-bg);border-radius:18px;padding:14px 14px 16px;box-shadow:0 4px 18px var(--shadow)}
+.box h2{font-weight:600;font-size:1.2rem;line-height:1.3}.box p{font-size:.95rem;color:#4a3870;line-height:1.45;margin:2px 0 10px}
+.clips{display:flex;flex-wrap:wrap;gap:7px}
+.clips button{border:2px solid var(--purple);background:#ede0f8;border-radius:12px;min-height:44px;padding:6px 13px;font-weight:500;font-size:1rem}
+.clips button.on{background:#ffe24a;border-color:#c09010}.clips .all{background:var(--purple);color:#fff;font-weight:600}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 8px}
+.vote button{min-height:46px;border-radius:12px;border:2px solid #cbb48a;background:#fffdf6;font-weight:600;font-size:1rem}
+.vote button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+textarea,select{width:100%;font:500 1rem Fredoka,'Zen Maru Gothic',sans-serif;border:2px solid #cbb48a;border-radius:12px;padding:10px;background:#fffdf6;color:var(--text-dark)}textarea{min-height:58px;resize:vertical}
+.grid{width:100%;overflow-x:auto}.cmp{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #e2cf9c}.cmp b{flex:1;font-weight:600;line-height:1.25;min-width:84px}.cmp .clips{flex-wrap:nowrap}.cmp .clips button{padding:4px 0;width:44px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>LUMI'S VOICE AUDITION</h1>
+  <p class="sub">The same 12 lines, recorded in different ways. Listen, mark each one, then copy your notes and paste them to Claudio.</p>
+  <div id="opts" style="display:contents"></div>
+  <section class="box"><h2>Compare word by word</h2><p>Same line, side by side. The letters match the options above.</p><div class="grid" id="cmp"></div></section>
+  <section class="box"><h2>Anything else?</h2><p>Speed, mood, accent, words to watch out for…</p><textarea id="n-all" aria-label="Other notes"></textarea></section>
+  <button class="btn" id="copy">COPY MY NOTES<span class="jp" id="done">Then paste them in our chat</span></button>
+</main>
+<script src="/voice-list/clips.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const L=["hi","by","three","fish","crack","castle","go, went","thirteen","beautiful","Where is the castle?","Don't touch the crack!","The true power of heroes is working together."],A='/story-mode/voice/audition/';
+const old=t=>{const c=CLIPS.find(c=>c.t.toLowerCase()===t.toLowerCase());return c&&c.u[0][0];};
+const O=[['A','Right now','The recordings students hear today: older “Lumi” voice, Multilingual V2.',i=>old(L[i])],
+['B','V3, one word at a time','Lumi the Witch. Every word is its own recording.',i=>A+'v3-single/'+i+'.mp3?v=2'],
+['C','V3, read as a list','Lumi the Witch reads all the words in one go, then I cut them apart. Meant to keep her tone steady. Words only.',i=>i<9?A+'v3-list/'+i+'.mp3?v=2':null],
+['D','V4, one word at a time','Lumi the Witch on ElevenLabs’ newest model.',i=>A+'v4-single/'+i+'.mp3?v=2'],
+['E','V4, read as a list','The newest model, read in one go and cut apart. Words only.',i=>i<9?A+'v4-list/'+i+'.mp3?v=2':null]];
+const V=[['yes','👍 Yes','#2f7d3a'],['maybe','🤔 Maybe','#a8720c'],['no','👎 No','#b83232']],$=i=>document.getElementById(i),esc=s=>s.replace(/"/g,'&quot;');
+let S={};try{S=JSON.parse(localStorage.getItem('hp-voice-audition')||'{}');}catch(e){}const save=()=>{try{localStorage.setItem('hp-voice-audition',JSON.stringify(S));}catch(e){}};
+$('opts').innerHTML=O.map(([k,n,d,f],o)=>`<section class="box"><h2>${k}. ${n}</h2><p>${d}</p><div class="clips"><button class="all" data-all="${o}">▶ All</button>${L.map((t,i)=>f(i)?`<button data-o="${o}" data-i="${i}">${esc(t)}</button>`:'').join('')}</div>${o?`<div class="vote">${V.map(v=>`<button data-k="${k}" data-v="${v[0]}" style="--c:${v[2]}">${v[1]}</button>`).join('')}</div><textarea id="n-${k}" data-n="${k}" placeholder="Comments (optional)" aria-label="Comments on ${k}"></textarea>`:''}</section>`).join('');
+$('cmp').innerHTML=L.map((t,i)=>`<div class="cmp"><b>${esc(t)}</b><div class="clips">${O.map(([k,,,f],o)=>f(i)?`<button data-o="${o}" data-i="${i}" aria-label="${k}: ${esc(t)}">${k}</button>`:'').join('')}</div></div>`).join('');
+const a=new Audio();let tk=0;
+function play(o,i,el,next){document.querySelectorAll('.clips .on').forEach(e=>e.classList.remove('on'));if(el)el.classList.add('on');a.onended=a.onerror=()=>{if(el)el.classList.remove('on');if(next)next();};a.src=O[o][3](i);a.play().catch(()=>{});}
+function paint(){document.querySelectorAll('.vote button').forEach(b=>b.setAttribute('aria-pressed',(S[b.dataset.k]||{}).v===b.dataset.v));}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.all){const my=++tk,box=b.parentElement,q=[...box.querySelectorAll('[data-i]')];let p=0;const go=()=>{if(my!==tk||p>=q.length)return;const x=q[p++];play(+x.dataset.o,+x.dataset.i,x,()=>setTimeout(go,350));};go();}
+  else if(d.i){tk++;play(+d.o,+d.i,b);}
+  else if(d.v){const s=S[d.k]=S[d.k]||{};s.v=s.v===d.v?'':d.v;save();paint();}});
+document.querySelectorAll('textarea').forEach(t=>{const k=t.id==='n-all'?'all':t.dataset.n;t.value=(S[k]||{}).n||'';t.oninput=()=>{(S[k]=S[k]||{}).n=t.value;save();};});paint();
+$('copy').onclick=async()=>{const T="Lumi voice audition notes:\n"+O.slice(1).map(([k,n])=>{const s=S[k]||{};return `${k}. ${n}: ${s.v?s.v.toUpperCase():'(not marked)'}${s.n?' - '+s.n:''}`;}).join('\n')+((S.all||{}).n?'\nOther: '+S.all.n:'');
+  try{await navigator.clipboard.writeText(T);$('done').textContent='Copied! Paste them in our chat 💜';}catch(e){const t=$('n-all');t.value=T;t.focus();t.select();$('done').textContent='Select the text above and copy it';}};
+})();
+</script>
+</body>
+</html>
