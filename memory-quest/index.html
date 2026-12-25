@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Memory Quest · しんけいすいじゃく — Hero's Proof</title>
 <meta name="description" content="Match the scattered pages of Lumi's spellbook. ルミの魔法の本のページをそろえよう！">
-<meta name="robots" content="noindex"><!-- remove when the homepage links here -->
 <meta name="theme-color" content="#3a2558">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +111,9 @@ footer{color:#e6d6f5;padding-bottom:6px}.ghost{background:rgba(30,14,58,.66);col
 .win{height:min(46vw,210px);margin:-6px 0 -10px;filter:drop-shadow(0 4px 12px rgba(120,60,190,.5));animation:hop .6s 2}
 @media(min-width:760px){.hero{height:470px;-webkit-mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}.pg{width:76px;height:100px;font-size:2.6rem}}
 .back::before{-webkit-mask:radial-gradient(closest-side,#000 93%,transparent);mask:radial-gradient(closest-side,#000 93%,transparent)}
+/* shorter picture so START never covers the game choices */
+@media(max-width:759px){.hero{height:clamp(270px,40svh,520px)}}
+@media(min-width:760px) and (max-height:960px){.hero{height:clamp(270px,37vh,470px)}.hero .logo{height:70px;top:8px}.hero .lumi{top:62px;height:150%}}
 </style>
 </head>
 <body>
