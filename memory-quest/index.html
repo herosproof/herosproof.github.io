@@ -23,7 +23,7 @@ body{padding:0 12px}
 .hero .logo{position:absolute;top:12px;left:50%;transform:translateX(-50%);height:clamp(84px,23vw,116px);z-index:3;filter:drop-shadow(0 4px 14px rgba(20,5,50,.7))}
 .hero .ring{position:absolute;left:50%;top:57%;width:min(118vw,560px);aspect-ratio:1;margin:0;transform:translate(-50%,-50%);mix-blend-mode:screen;animation:spin 40s linear infinite;opacity:.85}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.hero .lumi{position:absolute;left:50%;bottom:52px;height:min(74%,340px);transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 24px rgba(200,140,255,.75));animation:bob 4.5s ease-in-out infinite}
+.hero .lumi{position:absolute;left:50%;top:22%;height:104%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 22px rgba(200,140,255,.7));animation:bob 4.5s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,-9px)}}
 .pg{position:absolute;width:58px;height:76px;border-radius:5px 8px 4px 9px;background:var(--paper),linear-gradient(150deg,#fffaf0,#ecd9ae);box-shadow:0 8px 18px rgba(10,0,30,.5),0 0 18px rgba(255,226,140,.45);display:grid;place-items:center;font-size:1.9rem;z-index:var(--z,1);animation:drift var(--t,7s) ease-in-out infinite;animation-delay:var(--dl,0s);clip-path:polygon(0 3%,14% 0,31% 4%,52% 0,71% 3%,100% 0,97% 28%,100% 52%,96% 77%,100% 100%,76% 96%,55% 100%,30% 96%,8% 100%,3% 72%,0 48%,3% 22%)}
 .pg b{font:600 1rem Fredoka,sans-serif;color:#3a2558}
@@ -124,7 +124,7 @@ footer{color:#e6d6f5;padding-bottom:6px}.ghost{background:rgba(30,14,58,.66);col
     <img class="logo" src="/logo.png" alt="Hero's Proof 勇者の証"><img class="ring" src="img/circle.webp" alt="">
     <span class="pg" style="left:5%;top:35%;--r:-14deg;--t:7s">🐱</span><span class="pg" style="right:5%;top:31%;--r:12deg;--t:8.5s;--dl:-3s"><b>star</b></span>
     <span class="pg" style="left:13%;top:63%;--r:9deg;--t:6.4s;--dl:-2s;--z:3"><b>cat</b></span><span class="pg" style="right:10%;top:60%;--r:-10deg;--t:7.6s;--dl:-5s;--z:3">⭐</span>
-    <img class="lumi" id="tl" alt="Lumi">
+    <img class="lumi" src="img/lumi.webp" alt="Lumi">
     <div class="ttl"><h1>MEMORY QUEST</h1><div class="jp">メモリークエスト</div></div>
   </a>
   <div class="say"><div><b>My spellbook broke! Its pages flew everywhere. Can you match them?</b><div class="jp" id="tj"></div></div></div>
@@ -174,7 +174,7 @@ const dust={kind:'magic',p:[]};
   requestAnimationFrame(frame);})();
 
 /* ── title ── */
-$('tl').src=lumi('troubled');$('tj').innerHTML=ruby('わたしの魔法(まほう)の本(ほん)が こわれちゃった！ページを そろえて くれる？');
+$('tj').innerHTML=ruby('わたしの魔法(まほう)の本(ほん)が こわれちゃった！ページを そろえて くれる？');
 document.querySelectorAll('h2 .jp').forEach(e=>{if(e.textContent.startsWith('英語'))e.innerHTML=ruby('英語(えいご)と なにを あわせる？');});
 function opts(el,list,key){el.innerHTML=list.map(o=>`<button class="opt" data-v="${o[0]}" aria-pressed="${String(cfg[key])===String(o[0])}">${o[1]?`<i>${o[1]}</i>`:''}<b>${o[2]}</b><span class="jp">${ruby(o[3])}</span></button>`).join('');
   el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;cfg[key]=key==='size'?+b.dataset.v:b.dataset.v;sfx.tap();draw();};}
