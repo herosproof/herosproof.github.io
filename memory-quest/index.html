@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" translate="no">
 <head>
 <meta charset="UTF-8">
-<script src="/icons/icons.js?v=1"></script>
+<meta name="google" content="notranslate">
+<script src="/icons/icons.js?v=2"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memory Quest · メモリークエスト — Hero's Proof</title>
+<title>Memory Quest · しんけいすいじゃく — Hero's Proof</title>
 <meta name="description" content="Match the scattered pages of Lumi's spellbook. ルミの魔法の本のページをそろえよう！">
 <meta name="robots" content="noindex"><!-- remove when the homepage links here -->
 <meta name="theme-color" content="#3a2558">
@@ -36,12 +37,7 @@ body{padding:0 12px}
 .sec{background:rgba(35,17,66,.66);border:1px solid rgba(220,180,255,.28);border-radius:22px;padding:14px 12px 16px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .opt{background:var(--paper),linear-gradient(150deg,#fffaf0,#efe0bd)}
 .opt[aria-pressed=true]{background:linear-gradient(150deg,#fff3a0,#ffd84a)}
-.sets .opt{position:relative;min-height:104px;padding:0;overflow:hidden;border-color:#e2bb55;background:#3a2558 center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .15s,box-shadow .15s}
-.sets .opt::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(40,15,80,.08) 20%,rgba(35,12,70,.93) 74%)}
-.sets .opt>*{position:relative}.sets .opt b{font-size:.92rem;padding:0 4px;text-shadow:0 1px 4px #1e0a40}.sets .opt .jp{color:#ffe9a0;padding:0 2px 6px;font-size:.72rem}
-.sets .opt i{font-size:2.1rem;line-height:1.2;filter:drop-shadow(0 3px 5px rgba(20,0,40,.6))}
-.sets.stage .opt i{font:400 1.15rem/2 var(--px);color:#ffe680;text-shadow:0 3px 0 #6b2f0c,0 0 14px #3a1560}
-.sets .opt[aria-pressed=true]{border-color:#ffe24a;box-shadow:0 0 0 4px rgba(255,226,74,.55),0 0 26px rgba(255,214,74,.8);transform:scale(1.03);z-index:1}
+.opt .jp{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.sets .opt{position:relative}.sets.stage .opt i{font:400 1.05rem/2 var(--px);color:#7a3aa8}
 .sets .opt[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#ffe24a;color:#5c2810;font:700 1rem/26px Fredoka,sans-serif}
 .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.tabs .ghost{color:#fff;background:rgba(20,8,45,.6)}.tabs .ghost[aria-pressed=true]{background:#ffe680;color:#5c2810;border-color:#ffe680;font-weight:600}
 .best{color:#ffe680;font-weight:600;text-align:center;font-size:1rem}
@@ -126,7 +122,7 @@ footer{color:#e6d6f5;padding-bottom:6px}.ghost{background:rgba(30,14,58,.66);col
     <span class="pg" style="left:5%;top:35%;--r:-14deg;--t:7s">🐱</span><span class="pg" style="right:5%;top:31%;--r:12deg;--t:8.5s;--dl:-3s"><b>star</b></span>
     <span class="pg" style="left:13%;top:63%;--r:9deg;--t:6.4s;--dl:-2s;--z:3"><b>cat</b></span><span class="pg" style="right:10%;top:60%;--r:-10deg;--t:7.6s;--dl:-5s;--z:3">⭐</span>
     <img class="lumi" src="img/lumi.webp" alt="Lumi">
-    <div class="ttl"><h1>MEMORY QUEST</h1><div class="jp">メモリークエスト</div></div>
+    <div class="ttl"><h1>MEMORY QUEST</h1><div class="jp">しんけいすいじゃく</div></div>
   </a>
   <div class="say"><div><b>My spellbook broke! Its pages flew everywhere. Can you match them?</b><div class="jp" id="tj"></div></div></div>
   <section class="sec"><h2>How to Play<span class="jp">あそびかた</span></h2><div class="opts" id="o-mode"></div></section>
@@ -152,7 +148,7 @@ footer{color:#e6d6f5;padding-bottom:6px}.ghost{background:rgba(30,14,58,.66);col
 (function(){
 'use strict';
 const{$,ruby,shuffle,store,sfx,speak,clash,pic,hasPic,lumi}=HP,W=HP_WORDS;
-const MODES=[['open','📖','Open Pages','ひらいたページ'],['memory','🃏','Memory','おぼえて めくる'],['time','⏳','Time Attack','60秒(びょう)チャレンジ']];
+const MODES=[['open','📖','Open Pages','ひらいたページ'],['memory','🃏','Memory','しんけい すいじゃく'],['time','⏳','Time Attack','60秒(びょう)チャレンジ']];
 const KINDS=[['pic','🖼️','Picture','絵(え)'],['jp','あ','Japanese','日本語(にほんご)'],['ear','👂','Listening','きいて さがす']];
 const SIZES=[[4,'','4 pairs','やさしい'],[6,'','6 pairs','ふつう'],[8,'','8 pairs','むずかしい']];
 const BOARDS=3,TIME=60;
@@ -183,7 +179,7 @@ const bestKey=()=>'hp-mq-best-'+[cfg.mode,cfg.kind,cfg.set,cfg.mode==='time'?'':
 function draw(){
   opts($('o-mode'),MODES,'mode');opts($('o-kind'),KINDS,'kind');opts($('o-size'),SIZES,'size');
   const st=cfg.tab==='s';$('tab-t').style.opacity=st?.55:1;$('tab-s').style.opacity=st?1:.55;$('tab-t').setAttribute('aria-pressed',!st);$('tab-s').setAttribute('aria-pressed',st);
-  opts($('o-set'),st?HP_STAGES.map(s=>[s.id,s.n,s.en,s.jp]):HP_THEMES.map(s=>[s.id,s.ic,s.en,s.jp]),'set');$('o-set').classList.toggle('stage',st);$('o-set').querySelectorAll('.opt').forEach(b=>b.style.backgroundImage=`url(img/${AREA[b.dataset.v]}-s.webp)`);if(!G)scene(AREA[cfg.set]);
+  opts($('o-set'),st?HP_STAGES.map(s=>[s.id,s.n,s.en,s.jp]):HP_THEMES.map(s=>[s.id,s.ic,s.en,s.jp]),'set');$('o-set').classList.toggle('stage',st);if(!G)scene(AREA[cfg.set]);
   $('sec-size').hidden=cfg.mode==='time';
   const b=store.get(bestKey(),0);$('best').hidden=!b;$('best').textContent=!b?'':cfg.mode==='time'?`🏆 Best: ${b} pairs ・ さいこう ${b}ペア`:`🏆 Best: ${'⭐'.repeat(b)}`;
   store.set('hp-mq-cfg',cfg);

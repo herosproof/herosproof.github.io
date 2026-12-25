@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="en" translate="no"><head><meta charset="UTF-8">
+<meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Hero's Proof – words, pictures and voices</title><link rel="icon" href="/favicon.png">
 <style>
 body{margin:0;background:#3a2558;color:#f5ecd6;font-family:"M PLUS Rounded 1c",system-ui,sans-serif;padding:18px 14px 90px}
@@ -19,7 +20,7 @@ input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 
 let a=null,on=null;function play(k,b){if(a)a.pause();if(on)on.classList.remove('on');on=b;b.classList.add('on');a=new Audio('/story-mode/voice/lumi/'+k+'.mp3');a.onended=()=>b.classList.remove('on');a.play().catch(()=>{});}
 const $=i=>document.getElementById(i);
 function add(box,cls,k,find){const b=document.createElement('button');b.className=cls;b.dataset.f=find.toLowerCase();b.onclick=()=>k&&play(k,b);box.appendChild(b);return b;}
-LIST.words.forEach(([e,j,p,k])=>{const b=add($('w'),'c',k,e+' '+j);if(p){const i=new Image();i.loading='lazy';i.width=i.height=76;i.alt='';i.src='/icons/'+p+'.svg';b.append(i);}const t=document.createElement('b');t.textContent=e;const s=document.createElement('small');s.textContent=j;b.append(t,s);});
+LIST.words.forEach(([e,j,p,k])=>{const b=add($('w'),'c',k,e+' '+j);if(p){const i=new Image();i.loading='lazy';i.width=i.height=76;i.alt='';i.src='/icons/'+p+'.svg?v=2';b.append(i);}const t=document.createElement('b');t.textContent=e;const s=document.createElement('small');s.textContent=j;b.append(t,s);});
 LIST.sent.forEach(([t,k])=>{add($('s'),'s',k,t).textContent=t;});LIST.rest.forEach(([t,k])=>{add($('r'),'s',k,t).textContent=t;});
 $('h1').textContent='Words ('+LIST.words.length+')';$('h2').textContent='Sentences ('+LIST.sent.length+')';$('h3').textContent='Other word clips ('+LIST.rest.length+')';if(!LIST.rest.length)$('h3').hidden=true;
 $('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();document.querySelectorAll('.c,.s').forEach(b=>b.hidden=!!q&&!b.dataset.f.includes(q));};
