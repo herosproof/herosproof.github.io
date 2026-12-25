@@ -1,6 +1,6 @@
 /* Hero's Proof · Service Worker
  * Lives at the ROOT of herosproof.github.io so its scope covers the hub
- * AND every sub-quest (/story-mode, /word-quest, /kanji-quest, ...).
+ * AND every sub-quest (/story-mode, /word-quest, ...).
  *
  * Strategy:
  *  - Pages (navigations): network-first, fall back to cached copy when offline.

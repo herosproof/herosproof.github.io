@@ -30,7 +30,7 @@ Everything goes into the **root repo** (the one named `herosproof.github.io`).
 
 `sw.js` sits at the root of the domain, so its "scope" is the entire
 herosproof.github.io site — including `/story-mode`, `/word-quest`,
-`/kanji-quest`, and every other sub-quest repo. Once a student visits a
+and every other sub-quest repo. Once a student visits a
 quest while online, it's cached and will open offline afterward.
 
 You do NOT need to add anything to the sub-quest repos. (Optional nicety:
