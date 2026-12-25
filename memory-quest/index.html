@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Quest · メモリークエスト — Hero's Proof</title>
+<meta name="description" content="Match the scattered pages of Lumi's spellbook. ルミの魔法の本のページをそろえよう！">
+<meta name="robots" content="noindex"><!-- remove when the homepage links here -->
+<meta name="theme-color" content="#3a2558">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/quest-kit/kit.css?v=1">
+<style>
+#play{gap:10px;padding-top:10px}
+.bar{width:100%;display:flex;align-items:center;gap:10px}
+.bar .ghost{padding:8px 14px;flex:none}
+.world{flex:1;height:22px;border-radius:12px;background:rgba(20,10,40,.75);border:2px solid rgba(201,160,48,.55);position:relative;overflow:hidden}
+.world i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#8a45c8,#f0d060);transition:width .5s;border-radius:10px}
+.world span{position:absolute;inset:0;text-align:center;font-size:.8rem;font-weight:600;color:#fff;line-height:19px;text-shadow:0 1px 3px #1e1235,0 0 3px #1e1235}
+.tip{width:100%;display:flex;align-items:center;gap:10px;background:rgba(30,18,53,.72);border:1px solid rgba(200,160,224,.3);border-radius:16px;padding:6px 14px 6px 8px;color:#fff;min-height:64px}
+.tip img{width:52px;height:52px;flex:none}
+.tip b{font-weight:600;font-size:1rem;line-height:1.25;display:block}.tip .jp{font-size:.84rem;color:var(--gold-light);font-weight:700;line-height:1.7}
+.board{width:100%;display:grid;gap:9px;grid-auto-rows:var(--rh,96px)}
+.card{position:relative;border:0;background:none;perspective:700px;width:100%;height:100%;min-width:0}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.4,.1,.3,1)}
+.down .in{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.face{background:linear-gradient(160deg,#fffaf0,#f1e4c4);border:3px solid #c9a030;box-shadow:0 4px 10px var(--shadow),inset 0 0 16px rgba(180,130,40,.22);padding:4px 6px;text-align:center}
+.card.k2 .face{background:linear-gradient(160deg,#fbf5ff,#e3d2f5);border-color:#9060c0;box-shadow:0 4px 10px var(--shadow),inset 0 0 16px rgba(120,70,180,.2)}
+.back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 45%,#7a4cb0,#40256b 72%);border:3px solid #d9b44a;box-shadow:0 4px 10px var(--shadow),inset 0 0 0 3px #40256b,inset 0 0 0 5px rgba(240,208,96,.5);color:#f7dd7a;font-size:2rem;text-shadow:0 0 14px #ffe98a}
+.face .w{font-weight:600;font-size:var(--fs,1.15rem);line-height:1.15;overflow-wrap:anywhere}
+.face .j{font-family:var(--jp);font-weight:700;font-size:var(--js,1.1rem);line-height:1.75;color:#3a2558}
+.face .em{font-size:var(--es,2.6rem);line-height:1.1}
+.face .num{font-weight:700;font-size:var(--es,2.6rem);color:#6a35a0;line-height:1}
+.face .sw{width:calc(var(--es,2.6rem)*1.25);height:calc(var(--es,2.6rem)*1.25);border-radius:50%;border:3px solid #3a2558;box-shadow:inset -5px -6px 10px rgba(0,0,0,.18)}
+.sel .face{outline:4px solid #ffe24a;outline-offset:1px;box-shadow:0 0 22px rgba(255,226,74,.9)}
+.sel .in{transform:scale(1.03)}
+.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.done{pointer-events:none}.done .face{border-color:#4a9040;box-shadow:0 0 18px rgba(140,240,130,.75)}
+.done .in{animation:got .5s}
+@keyframes got{40%{transform:scale(1.1)}}
+.open .done{opacity:.3;transition:opacity .5s .35s}
+.shut .done .face{filter:brightness(.93) saturate(.8);transition:filter .5s .5s}
+.panel{width:100%;background:var(--card-bg);border:2px solid var(--gold);border-radius:22px;box-shadow:0 8px 30px var(--shadow);padding:18px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-top:12px}
+.panel h2{font:400 clamp(.8rem,3.8vw,1.05rem)/1.7 var(--px);color:#6a35a0}
+.panel h2 .jp,.panel p .jp{display:block;font-weight:700;color:var(--brown);font-size:.94rem;line-height:1.9}
+.list{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:7px}
+.li{display:flex;align-items:center;gap:10px;background:#fffdf6;border:1px solid #e2cf9c;border-radius:12px;padding:7px 12px;text-align:left;min-height:50px;width:100%}
+.li .em,.li .num{font-size:1.5rem;width:34px;text-align:center;flex:none;font-weight:700;color:#6a35a0}.li .sw{width:26px;height:26px;border-radius:50%;border:2px solid #3a2558;margin:0 4px;flex:none}
+.li b{font-weight:600;font-size:1.06rem;line-height:1.2}.li .jp{font-size:.86rem;font-weight:700;color:var(--brown);line-height:1.8;display:block}.li u{margin-left:auto;text-decoration:none}
+.sets .opt b{font-size:.88rem}.sets .opt i{font-size:1.45rem}
+.stage i{font:400 .92rem/1.8 var(--px);color:#6a35a0}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.best{color:var(--gold-light);font-weight:500;text-align:center;font-size:.95rem;min-height:1.4em}
+.big{font-size:2rem;font-weight:700;color:#6a35a0;line-height:1.1}
+</style>
+</head>
+<body>
+<main class="wrap" id="title">
+  <a class="head" href="/" aria-label="Hero's Proof home"><img src="/logo.png" alt="Hero's Proof 勇者の証"><h1>MEMORY QUEST</h1><div class="jp">メモリークエスト</div></a>
+  <div class="say"><img id="tl" alt="Lumi"><div><b>My spellbook broke! Its pages are everywhere. Can you match them?</b><div class="jp" id="tj"></div></div></div>
+  <section class="sec"><h2>How to Play<span class="jp">あそびかた</span></h2><div class="opts" id="o-mode"></div></section>
+  <section class="sec"><h2>Match English with…<span class="jp">英語と なにを あわせる？</span></h2><div class="opts" id="o-kind"></div></section>
+  <section class="sec"><h2>Words<span class="jp">ことば</span></h2>
+    <div class="tabs"><button class="ghost" id="tab-t">🎨 Themes テーマ</button><button class="ghost" id="tab-s">🗺️ Stages ステージ</button></div>
+    <div class="opts sets" id="o-set"></div></section>
+  <section class="sec" id="sec-size"><h2>Pairs<span class="jp">ペアの かず</span></h2><div class="opts" id="o-size"></div></section>
+  <div class="best" id="best"></div>
+  <button class="btn" id="go">▶ START<span class="jp">はじめる</span></button>
+  <div class="row" id="snd"></div>
+  <a class="ghost" href="/">🏠 Home / ホーム</a>
+  <footer>Hero's Proof 勇者の証<br>Made with 💜 for elementary English learners</footer>
+</main>
+<main class="wrap" id="play" hidden>
+  <div class="bar"><button class="ghost" id="quit">✕ Quit</button><div class="world" role="status"><i id="wf"></i><span id="wt"></span></div></div>
+  <div class="tip" aria-live="polite"><img id="pl" alt=""><div><b id="pe"></b><div class="jp" id="pj"></div></div></div>
+  <div class="board" id="board"></div>
+  <div class="panel" id="panel" hidden></div>
+</main>
+<script src="/quest-kit/words.js?v=1"></script>
+<script src="/quest-kit/kit.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const{$,ruby,shuffle,store,sfx,speak,clash,pic,hasPic,lumi}=HP,W=HP_WORDS;
+const MODES=[['open','📖','Open Pages','ひらいたページ'],['memory','🃏','Memory','おぼえて めくる'],['time','⏳','Time Attack','60秒(びょう)チャレンジ']];
+const KINDS=[['pic','🖼️','Picture','絵(え)'],['jp','あ','Japanese','日本語(にほんご)'],['ear','👂','Listening','きいて さがす']];
+const SIZES=[[4,'','4 pairs','やさしい'],[6,'','6 pairs','ふつう'],[8,'','8 pairs','むずかしい']];
+const BOARDS=3,TIME=60;
+const cfg=Object.assign({mode:'open',kind:'pic',set:'animals',size:6,tab:'t'},store.get('hp-mq-cfg',{}));
+const sets={};HP_THEMES.forEach(s=>sets[s.id]=s);HP_STAGES.forEach(s=>sets[s.id]=s);if(!sets[cfg.set])cfg.set='animals';
+let G=null;
+
+/* ── title ── */
+HP.starfield();$('tl').src=lumi('troubled');$('tj').innerHTML=ruby('わたしの魔法(まほう)の本(ほん)が こわれちゃった！ページを そろえて くれる？');
+document.querySelectorAll('h2 .jp').forEach(e=>{if(e.textContent.startsWith('英語'))e.innerHTML=ruby('英語(えいご)と なにを あわせる？');});
+function opts(el,list,key){el.innerHTML=list.map(o=>`<button class="opt" data-v="${o[0]}" aria-pressed="${String(cfg[key])===String(o[0])}">${o[1]?`<i>${o[1]}</i>`:''}<b>${o[2]}</b><span class="jp">${ruby(o[3])}</span></button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;cfg[key]=key==='size'?+b.dataset.v:b.dataset.v;sfx.tap();draw();};}
+const bestKey=()=>'hp-mq-best-'+[cfg.mode,cfg.kind,cfg.set,cfg.mode==='time'?'':cfg.size].join('-');
+function draw(){
+  opts($('o-mode'),MODES,'mode');opts($('o-kind'),KINDS,'kind');opts($('o-size'),SIZES,'size');
+  const st=cfg.tab==='s';$('tab-t').style.opacity=st?.55:1;$('tab-s').style.opacity=st?1:.55;$('tab-t').setAttribute('aria-pressed',!st);$('tab-s').setAttribute('aria-pressed',st);
+  opts($('o-set'),st?HP_STAGES.map(s=>[s.id,s.n,s.en,s.jp]):HP_THEMES.map(s=>[s.id,s.ic,s.en,s.jp]),'set');$('o-set').classList.toggle('stage',st);
+  $('sec-size').hidden=cfg.mode==='time';
+  const b=store.get(bestKey(),0);$('best').textContent=!b?'':cfg.mode==='time'?`🏆 Best: ${b} pairs ・ さいこう ${b}ペア`:`🏆 Best: ${'⭐'.repeat(b)}`;
+  store.set('hp-mq-cfg',cfg);
+}
+[['tab-t','t','animals'],['tab-s','s','s0']].forEach(([id,t,first])=>$(id).onclick=()=>{if(cfg.tab===t)return;cfg.tab=t;cfg.set=first;sfx.tap();draw();});
+HP.soundButtons($('snd'));draw();
+
+/* ── game ── */
+const PRAISE=[['Great match!','そろった！すごい！'],['Yes! You got it!','そう！せいかい！'],['The page is back!','ページが もどったよ！'],['Amazing!','すばらしい！']];
+const OOPS=[['Not quite. Try again!','おしい！もういちど！'],['Almost! Look again.','あと すこし！よく見(み)てね。']];
+const any=a=>a[Math.floor(Math.random()*a.length)];
+function tip(face,en,jp){$('pl').src=lumi(face);$('pe').textContent=en;$('pj').innerHTML=ruby(jp);if(!G||!G.cards||$('board').hidden)return;const h=$('board').getBoundingClientRect().top+scrollY;if(h!==G.top){G.top=h;fit();}}
+function deal(n){
+  const pool=sets[cfg.set].w.map(i=>({i,o:W[i]})).filter(x=>x.o.b||cfg.kind==='jp'||hasPic(x.o)||x.o.jp);
+  /* unused words first; in picture games, words that have a picture first */
+  const rank=x=>(G.used[x.i]||0)*2+(cfg.kind!=='jp'&&!hasPic(x.o)&&!x.o.b?1:0);
+  const got=[];for(const x of shuffle(pool).sort((a,b)=>rank(a)-rank(b))){if(got.length>=n)break;if(!got.some(g=>clash(g.o,x.o)))got.push(x);}
+  got.forEach(x=>G.used[x.i]=(G.used[x.i]||0)+1);return got;
+}
+/* the two sides of a pair */
+function sideA(o){const t=o.b?o.a:o.en;return cfg.kind==='ear'?{h:'<span class="em">🔊</span>',l:'Listen きく',full:`<span class="w">${t}</span>`}:{h:`<span class="w">${t}</span>`,l:t,long:longest(t)};}
+function sideB(o){if(o.b)return{h:`<span class="w">${o.b}</span>`,l:o.b,long:longest(o.b)};
+  if(cfg.kind!=='jp'&&hasPic(o))return{h:pic(o),l:HP.plain(o.jp)};return{h:`<span class="j">${ruby(o.jp)}</span>`,l:HP.plain(o.jp)};}
+const longest=s=>Math.max(...s.split(/\s+/).map(x=>x.length));
+function start(){
+  HP.ctx();sfx.start();HP.music('/music/assets/audio/lofi-remix.mp3',.14);
+  G={b:0,used:{},pairs:0,slips:0,streak:0,best:0,missed:{},left:TIME,seenCards:null,over:false};
+  $('title').hidden=true;$('play').hidden=false;window.scrollTo(0,0);next();
+  tip('happy',cfg.mode==='memory'?'Flip two cards!':cfg.kind==='ear'?'Listen, then find the match!':'Tap a word, then its match!',cfg.mode==='memory'?'ばしょを おぼえてね！':cfg.kind==='ear'?'音(おと)を きいて、あうカードを さがそう！':'ことばと、あうカードを タップしてね！');
+  clearInterval(G.tm);if(cfg.mode==='time')G.tm=setInterval(()=>{if(!G||G.over||document.hidden)return;G.left--;if(G.left<=10&&G.left>0)sfx.tick();bar();if(G.left<=0)finish();},1000);
+}
+function next(){
+  G.b++;const n=cfg.mode==='time'?5:cfg.size,deck=deal(n);G.deck=deck;G.left2=deck.length;G.pick=null;G.lock=false;G.seen={};
+  let cards=[];deck.forEach((x,k)=>{cards.push(Object.assign({k,s:1,x},sideA(x.o)),Object.assign({k,s:2,x},sideB(x.o)));});
+  const shut=cfg.mode==='memory';
+  if(shut)cards=shuffle(cards);else{const A=shuffle(cards.filter(c=>c.s===1)),B=shuffle(cards.filter(c=>c.s===2));cards=[];A.forEach((a,i)=>cards.push(a,B[i]));}
+  G.cards=cards;const el=$('board');el.className='board '+(shut?'shut':'open');$('panel').hidden=true;el.hidden=false;
+  el.innerHTML=cards.map((c,i)=>`<button class="card k${c.s}${shut?' down':''}" data-i="${i}" aria-label="${shut?'Card '+(i+1):HP.esc(c.l)}"><span class="in"><span class="face">${c.h}</span><span class="back" aria-hidden="true">✦</span></span></button>`).join('');
+  fit();bar();
+}
+function fit(){
+  if(!G||!G.cards||$('board').hidden)return;const el=$('board'),n=G.cards.length,shut=cfg.mode==='memory',w=el.clientWidth;
+  const cols=!shut?2:n>12?4:w>560&&n===12?4:n>8?3:w>430?4:2,rows=Math.ceil(n/cols);
+  const room=innerHeight-el.getBoundingClientRect().top-window.scrollY-14,h=Math.max(50,Math.min(shut?170:104,(room-9*(rows-1))/rows)),cw=(w-9*(cols-1))/cols;
+  el.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;el.style.setProperty('--rh',h+'px');
+  const long=Math.max(5,...G.cards.map(c=>c.long||0));
+  el.style.setProperty('--fs',Math.max(12,Math.min(27,(cw-20)/long/.6,h*.36))+'px');el.style.setProperty('--js',Math.max(12,Math.min(25,cw*.2,h*.3))+'px');el.style.setProperty('--es',Math.max(28,Math.min(62,h*.6,cw*.5))+'px');
+  /* long words: shrink just that card until it fits */
+  el.querySelectorAll('.w,.j').forEach(t=>{t.style.fontSize='';const f=t.parentElement;let z=parseFloat(getComputedStyle(t).fontSize);while(z>9&&(f.scrollWidth>f.clientWidth||f.scrollHeight>f.clientHeight+1||t.offsetHeight>f.clientHeight-6)){z-=1;t.style.fontSize=z+'px';}});
+}
+addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+function bar(){
+  if(cfg.mode==='time'){$('wf').style.width=Math.max(0,G.left/TIME*100)+'%';$('wt').textContent=`⏳ ${Math.max(0,G.left)}　📖 ${G.pairs}`;return;}
+  const total=BOARDS*G.deck.length,done=(G.b-1)*G.deck.length+G.deck.length-G.left2;$('wf').style.width=done/total*100+'%';$('wt').textContent=`📖 ${G.b} / ${BOARDS}`;
+}
+const btn=i=>$('board').children[i];
+function sayCard(c){const o=c.x.o;if(c.s===1)speak(o.b?o.a:o.en);else if(o.b)speak(o.b);}
+$('board').onclick=e=>{
+  const b=e.target.closest('.card');if(!b||!G||G.lock||G.over)return;const i=+b.dataset.i,c=G.cards[i],shut=cfg.mode==='memory';
+  if(c.done)return;
+  if(G.pick===i){if(!shut){G.pick=null;b.classList.remove('sel');sfx.tap();}return;}
+  if(shut){sfx.flip();b.classList.remove('down');b.setAttribute('aria-label',c.l);}else sfx.tap();
+  if(G.pick===null){G.pick=i;b.classList.add('sel');sayCard(c);return;}
+  const p=G.cards[G.pick],pb=btn(G.pick),pi=G.pick;
+  /* two cards of the same kind: in the face-up game, just move the choice */
+  if(!shut&&p.s===c.s){pb.classList.remove('sel');b.classList.add('sel');G.pick=i;sayCard(c);return;}
+  G.pick=null;
+  if(p.k===c.k)return match(p,c,pb,b);
+  /* no match */
+  if(shut){sayCard(c);const known=G.seen[pi]||G.seen[i];if(known)slip(p,c);else{G.streak=0;tip('neutral','Remember this page!','ばしょを おぼえておこう！');}G.seen[pi]=G.seen[i]=true;G.lock=true;const g=G,bd=G.b;b.classList.add('sel');
+    setTimeout(()=>{if(G!==g||G.b!==bd||G.over)return;[pb,b].forEach(z=>{z.classList.remove('sel');z.classList.add('down');});pb.setAttribute('aria-label','Card '+(pi+1));b.setAttribute('aria-label','Card '+(i+1));G.lock=false;},1250);
+  }else{slip(p,c);[pb,b].forEach(z=>{z.classList.remove('sel','bad');void z.offsetWidth;z.classList.add('bad');});}
+};
+function slip(p,c){G.slips++;G.streak=0;G.missed[p.x.i]=1;if(cfg.mode!=='memory')G.missed[c.x.i]=1;sfx.soft();const t=any(OOPS);tip('troubled',t[0],t[1]);}
+function match(p,c,pb,b){
+  p.done=c.done=true;G.left2--;G.pairs++;G.streak++;G.best=Math.max(G.best,G.streak);const o=p.x.o;
+  sfx.good(G.streak-1);[pb,b].forEach(z=>{z.classList.remove('sel','bad');z.classList.add('done');z.setAttribute('aria-disabled','true');HP.sparkle(z,7);});
+  if(cfg.kind==='ear'){const i=p.s===1?0:1,q=[p,c][i];[pb,b][i].querySelector('.face').innerHTML=q.full;fit();}
+  setTimeout(()=>speak(o.en),180);
+  if(G.streak>=3)tip('laugh',G.streak+' in a row! Amazing!',G.streak+'れんぞく！すごい！');else{const t=any(PRAISE);tip('happy',t[0],t[1]);}
+  bar();if(!G.left2){G.lock=true;const g=G;setTimeout(()=>{if(G!==g||G.over)return;cfg.mode==='time'?next():page();},cfg.mode==='time'?650:1300);}
+}
+const row=x=>`<button class="li" data-w="${HP.esc(x.en)}">${pic(x)}<span><b>${x.en}</b>${x.jp?`<span class="jp">${ruby(x.jp)}</span>`:''}</span><u>🔊</u></button>`;
+function show(html){$('board').hidden=true;const p=$('panel');p.innerHTML=html;p.hidden=false;window.scrollTo(0,0);p.onclick=e=>{const l=e.target.closest('.li');if(l)speak(l.dataset.w);};const m=p.querySelector('.btn');if(m)m.focus({preventScroll:true});}
+function page(){
+  if(G.b>=BOARDS)return finish();
+  sfx.win();tip('laugh','You fixed a page!','ページが なおったよ！');
+  show(`<h2>PAGE ${G.b} FIXED!<span class="jp">${ruby('タップして 音(おと)を きいてみよう')}</span></h2><div class="list">${G.deck.map(x=>row(x.o)).join('')}</div><button class="btn" id="nx">▶ NEXT PAGE<span class="jp">つぎの ページへ</span></button>`);
+  $('nx').onclick=()=>{sfx.tap();next();tip('happy','Here comes the next page!','つぎの ページだよ！');};
+}
+function finish(){
+  G.over=true;clearInterval(G.tm);const time=cfg.mode==='time',old=store.get(bestKey(),0);
+  const total=BOARDS*G.deck.length,stars=time?0:G.slips<=Math.ceil(total*.12)?3:G.slips<=Math.ceil(total*.45)?2:1,val=time?G.pairs:stars,rec=val>old;if(rec)store.set(bestKey(),val);
+  const miss=Object.keys(G.missed).map(i=>W[i]).slice(0,8);
+  $('wf').style.width=time?'0%':'100%';sfx.win();tip(stars===1?'happy':'laugh',time?'Time! Great work, hero!':'My spellbook is back! Thank you!',time?'おわり！よく がんばったね！':'本(ほん)が もどったよ！ありがとう！');
+  show(`<h2>${time?'TIME UP!':'BOOK COMPLETE!'}<span class="jp">${time?'タイムアップ！':ruby('魔法(まほう)の本(ほん) かんせい！')}</span></h2>`+
+    (time?`<div class="big">📖 ${G.pairs}</div><p>pairs matched<span class="jp">ペア そろえたよ</span></p>`:`<div class="stars" aria-label="${stars} stars">${[1,2,3].map(n=>`<span class="${n<=stars?'on':''}" style="animation-delay:${n*.22}s">⭐</span>`).join('')}</div>`)+
+    (rec&&old?`<p><b>🏆 New best!</b><span class="jp">しんきろく！</span></p>`:'')+`<p>Best streak: ${G.best}<span class="jp">さいこう ${G.best}れんぞく</span></p>`+
+    (miss.length?`<p><b>Practice these words</b><span class="jp">もういちど れんしゅう</span></p><div class="list">${miss.map(row).join('')}</div>`:'')+
+    `<div class="row"><button class="btn" id="ag">↻ AGAIN<span class="jp">もういちど</span></button><button class="btn p" id="ch">☰ CHANGE<span class="jp">えらびなおす</span></button></div>`);
+  $('ag').onclick=start;$('ch').onclick=quit;
+}
+function quit(){if(G)clearInterval(G.tm);G=null;HP.stopMusic();sfx.tap();$('play').hidden=true;$('title').hidden=false;window.scrollTo(0,0);draw();}
+$('go').onclick=start;$('quit').onclick=quit;
+window.__mq={get G(){return G;},cfg,start,draw,quit,deal};
+})();
+</script>
+</body>
+</html>
