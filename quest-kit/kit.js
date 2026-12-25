@@ -30,7 +30,7 @@ window.HP=(function(){
   function tts(w){try{const u=new SpeechSynthesisUtterance(w.replace('→',', '));u.lang='en-US';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
   function speak(w){if(!snd.voice)return;try{if(cur)cur.pause();speechSynthesis.cancel();}catch(e){}
     let done=false;const back=()=>{if(!done){done=true;tts(w);}};
-    const a=cur=new Audio('/story-mode/voice/word_'+slug(w)+'.mp3');a.onerror=()=>{if(a===cur)back();};
+    const a=cur=new Audio('/story-mode/voice/lumi/word_'+slug(w)+'.mp3');a.onerror=()=>{if(a===cur)back();};
     const p=a.play();if(p)p.catch(e=>{if(e.name!=='AbortError'&&a===cur)back();});}
   /* quiet looping music */
   let bgm=null,want=false;
