@@ -872,7 +872,6 @@ footer{
       <video class="theme-video" id="theme-video" controls controlsList="nofullscreen" playsinline preload="metadata"
              poster="assets/mv_poster.jpg">
         <source src="assets/herosproof_mv.mp4" type="video/mp4" id="mv-source">
-        <track kind="subtitles" src="assets/herosproof_mv.vtt" srclang="en" label="English" default>
       </video>
       <div class="video-frame-placeholder" id="video-placeholder" style="display:none;">
         <span class="music-note">🎵</span>
@@ -1779,7 +1778,7 @@ const VN_SCENES=[
 /* ─────────────────────────────────────────────
    MUSIC VIDEO PLAYER
    ▸ Put the video at assets/herosproof_mv.mp4
-     and subtitles at assets/herosproof_mv.vtt
+     (lyrics come from assets/theme_lyrics.txt)
 ───────────────────────────────────────────── */
 (function(){
   const video=document.getElementById('theme-video');
