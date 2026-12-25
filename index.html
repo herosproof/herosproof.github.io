@@ -743,6 +743,48 @@ footer{
 .page rt{font-size:.58em;font-weight:600;letter-spacing:0;line-height:1.2;}
 .portal-desc .jp,.storymode-desc{line-height:2;}
 .hp-tagline{line-height:2.1;}
+
+/* ════════ NEW HOME ════════ */
+.page{max-width:1160px;padding:0 clamp(12px,2.4vw,28px) 60px;}
+.nhead{text-align:center;padding:12px 0 10px;}
+.nhead img{height:clamp(132px,19svh,200px);max-width:92vw;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 4px 18px rgba(201,160,48,.45));}
+.top{display:grid;gap:18px;}
+.hero{position:relative;display:block;min-height:330px;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;border:2px solid rgba(240,208,96,.65);background:#2a1258 var(--bg-img,url(/memory-quest/img/magic.webp)) center/cover;box-shadow:0 10px 34px rgba(0,0,0,.45);isolation:isolate;}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(24,10,50,.88),rgba(24,10,50,.55) 55%,rgba(24,10,50,.05)),linear-gradient(transparent 50%,rgba(24,10,50,.6));}
+.hero-lumi{position:absolute;right:-6px;bottom:-34%;height:122%;z-index:2;filter:drop-shadow(0 0 18px rgba(200,140,255,.6));}
+.hero-txt{position:absolute;inset:0;z-index:3;padding:20px;display:flex;flex-direction:column;align-items:flex-start;width:min(66%,420px);}
+.hero-tag{font:400 .7rem/1.6 'Press Start 2P',monospace;color:var(--gold-light);}
+.hero-tag .jp{display:block;font:700 .86rem/1.5 'Zen Maru Gothic',sans-serif;}
+.hero-t{font-size:clamp(1.45rem,2.6vw,2rem);font-weight:700;line-height:1.15;margin-top:12px;text-shadow:0 2px 10px #1e1235;}
+.hero-j{font:700 1rem/2 'Zen Maru Gothic',sans-serif;text-shadow:0 1px 6px #1e1235;}
+.hero-stars{font-size:1.25rem;letter-spacing:.1em;margin-top:4px;}.hero-stars[hidden]{display:none}.hero-stars .off{opacity:.45;filter:grayscale(1) brightness(1.3);}
+.hero-go{margin-top:auto;min-height:62px;padding:8px 26px;border-radius:20px;background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));color:#4a1e08;border:2px solid var(--gold);box-shadow:0 5px 0 #a07820,0 0 26px rgba(240,208,96,.45);font:700 1.3rem/1.2 'Zen Maru Gothic',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;}
+.hero-go small{font:600 .82rem/1.2 'Fredoka',sans-serif;}
+.hero:active .hero-go{transform:translateY(4px);box-shadow:0 1px 0 #a07820;}
+.nh{font-size:1.25rem;font-weight:700;color:var(--gold-light);margin:30px 0 12px;line-height:1.4;}
+.nh .jp{font:700 .95rem/1.4 'Zen Maru Gothic',sans-serif;color:#e3cdf4;margin-left:10px;}
+.gsec .nh{margin-top:6px;}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:132px;padding:14px;border-radius:20px;background:var(--card-bg);border-bottom:5px solid var(--c);color:var(--text-dark);text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .15s;}
+.tile:hover{transform:translateY(-3px);}.tile:active{transform:translateY(2px);}
+.ti{font-size:2.1rem;line-height:1;}
+.tt{display:block;min-width:0;}.tt b{display:block;font-size:1.1rem;line-height:1.25;}
+.tj,.td{display:block;font-family:'Zen Maru Gothic',sans-serif;}.tj{font-size:.88rem;font-weight:700;color:var(--purple-dark);line-height:1.5;}.td{font-size:.88rem;color:#5a4030;line-height:1.9;font-weight:500;}
+.pic{position:relative;min-height:130px;border-radius:20px;background:center 25%/cover;overflow:hidden;color:#fff;text-decoration:none;border:2px solid rgba(240,208,96,.4);}
+.pic span{position:absolute;inset:auto 0 0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(24,10,50,.92));font:700 .86rem/1.5 'Zen Maru Gothic',sans-serif;}.pic b{display:block;font:700 1.1rem/1.3 'Fredoka',sans-serif;}
+.grown{display:block;text-decoration:none;margin-top:30px;padding:16px 20px;border-radius:18px;background:rgba(20,12,38,.55);border:1px solid rgba(200,160,224,.4);font:500 .95rem/1.9 'Zen Maru Gothic',sans-serif;color:#efe4fa;}.grown u{color:var(--gold-light);white-space:nowrap;}.grown b{display:block;color:var(--gold-light);font-size:1.05rem;}
+.player-slot{max-width:860px;margin:0 auto;scroll-margin-top:8px;}.player-slot>section{margin-top:44px;}
+@media(max-width:619px){.hero-lumi{right:-74px;height:114%;}.hero-txt{width:64%;}}
+@media(min-width:620px){.four{grid-template-columns:repeat(4,1fr);}.tiles{gap:14px;}.pic{min-height:190px;}.hero{min-height:380px;}.hero-lumi{right:4%;}.gsec .tiles{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:940px){
+ .nhead{padding:10px 0 8px;}
+ .top{grid-template-columns:1fr 1.12fr;gap:24px;align-items:stretch;}
+ .hero{min-height:clamp(440px,calc(100svh - 250px),600px);height:100%;}.hero-lumi{right:-7%;height:104%;bottom:-20%;}
+ .hero::before{background:linear-gradient(180deg,rgba(24,10,50,.82),rgba(24,10,50,.12) 48%,rgba(24,10,50,.7));}
+ .hero-txt{width:100%;padding:24px;}
+ .gsec{display:flex;flex-direction:column;}.gsec .tiles{grid-template-columns:1fr 1fr;flex:1;}
+}
+@media(prefers-reduced-motion:reduce){.tile{transition:none;}}
 </style>
 </head>
 <body>
@@ -750,23 +792,27 @@ footer{
 <div class="starfield" id="starfield"></div>
 
 <div class="page">
-
-  <!-- ══════════════════════════ HEADER ══════════════════════════ -->
-  <header class="hero-header">
-    <p class="hp-eyebrow">✦ Hero's Proof · 勇者の証 ✦</p>
-    <img src="logo.png" alt="Hero's Proof" class="hp-logo"
-         onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='block'">
-    <div class="hp-logo-fallback" id="logo-fallback">Hero's Proof<br><span style="font-size:.6em;color:var(--gold-light);"><ruby>勇者<rt>ゆうしゃ</rt></ruby>の<ruby>証<rt>あかし</rt></ruby></span></div>
-    <div class="hp-title-jp"><ruby>勇者<rt>ゆうしゃ</rt></ruby>の<ruby>証<rt>あかし</rt></ruby> — ルミの<ruby>世界<rt>せかい</rt></ruby>へようこそ！</div>
-    <p class="hp-tagline">
-      <ruby>世界<rt>せかい</rt></ruby>にひびが<ruby>入<rt>はい</rt></ruby>った。<ruby>若<rt>わか</rt></ruby>き<ruby>魔法使<rt>まほうつか</rt></ruby>い<strong>ルミ</strong>が<ruby>助<rt>たす</rt></ruby>けを<ruby>必要<rt>ひつよう</rt></ruby>としている。<br>
-      The world has cracked. Help <strong>Lumi</strong> restore it —<br>
-      four lands, four bosses, four crystals. 🔮
-    </p>
-  </header>
-
-  <!-- ══════════════════════════ INTERACTIVE INTRO (VN ENGINE) ══════════════════════════ -->
-  <section class="intro-scene-section" aria-label="Interactive intro">
+  <header class="nhead"><h1><img src="logo.png" alt="Hero's Proof 勇者の証"></h1></header>
+  <div class="top">
+    <a class="hero" id="hero" href="https://herosproof.com/story-mode/">
+      <img class="hero-lumi" src="memory-quest/img/lumi.webp" alt="">
+      <span class="hero-txt">
+        <span class="hero-tag">STORY MODE<span class="jp">ストーリーモード</span></span>
+        <span class="hero-t" id="hero-t">Help Lumi save her world!</span>
+        <span class="hero-j" id="hero-j">ルミといっしょに<ruby>世界<rt>せかい</rt></ruby>を<ruby>救<rt>すく</rt></ruby>おう！</span>
+        <span class="hero-stars" id="hero-stars" hidden></span>
+        <span class="hero-go" id="hero-go">▶ はじめる<small>START</small></span>
+      </span>
+    </a>
+    <section class="gsec" aria-label="Games"><h2 class="nh">⚔️ Games<span class="jp">ゲームであそぶ</span></h2><div class="tiles"><a class="tile" style="--c:#c8a0e0" href="https://herosproof.com/word-quest/"><span class="ti">⚔️</span><span class="tt"><b>Word Quest</b><span class="tj">ワードクエスト</span><span class="td"><ruby>正<rt>ただ</rt></ruby>しい<ruby>文字<rt>もじ</rt></ruby>をタップ！</span></span></a><a class="tile" style="--c:#b48af0" href="https://herosproof.com/memory-quest/"><span class="ti">🎴</span><span class="tt"><b>Memory Quest</b><span class="tj">しんけいすいじゃく</span><span class="td">カードをそろえよう</span></span></a><a class="tile" style="--c:#f0a8c0" href="https://herosproof.com/speaking-quest/"><span class="ti">🎤</span><span class="tt"><b>Speaking Quest</b><span class="tj">スピーキング</span><span class="td">ルミと<ruby>英語<rt>えいご</rt></ruby>で<ruby>話<rt>はな</rt></ruby>そう</span></span></a><a class="tile" style="--c:#a0d880" href="https://herosproof.com/typing-quest/"><span class="ti">⌨️</span><span class="tt"><b>Typing Quest</b><span class="tj">タイピング</span><span class="td"><ruby>英語<rt>えいご</rt></ruby>をタイプしよう</span></span></a><a class="tile" style="--c:#f0a090" href="https://herosproof.com/writing-quest/"><span class="ti">✏️</span><span class="tt"><b>Writing Quest</b><span class="tj">ライティング</span><span class="td">ペンや<ruby>指<rt>ゆび</rt></ruby>で<ruby>書<rt>か</rt></ruby>こう</span></span></a><a class="tile" style="--c:#f0b048" href="https://herosproof.com/beat-challenge/"><span class="ti">🥁</span><span class="tt"><b>Beat Challenge</b><span class="tj">ビートチャレンジ</span><span class="td">リズムにのって<ruby>言<rt>い</rt></ruby>おう</span></span></a></div></section>
+  </div>
+  <section aria-label="Hero School"><h2 class="nh">🏫 Hero School<span class="jp">まなびのエリア</span></h2><div class="tiles four"><a class="tile" style="--c:#f0d060" href="https://herosproof.com/classroom/"><span class="ti">🏫</span><span class="tt"><b>Classroom</b><span class="tj"><ruby>教室<rt>きょうしつ</rt></ruby></span><span class="td"><ruby>文法<rt>ぶんぽう</rt></ruby>とプリント</span></span></a><a class="tile" style="--c:#f0d060" href="https://herosproof.com/library/"><span class="ti">📚</span><span class="tt"><b>Library</b><span class="tj"><ruby>図書室<rt>としょしつ</rt></ruby></span><span class="td">お<ruby>話<rt>はなし</rt></ruby>を<ruby>読<rt>よ</rt></ruby>もう</span></span></a><a class="tile" style="--c:#f0a868" href="https://herosproof.com/characters/"><span class="ti">🎭</span><span class="tt"><b>Characters</b><span class="tj">キャラクター</span><span class="td">なかまを<ruby>見<rt>み</rt></ruby>てみよう</span></span></a><a class="tile" style="--c:#f0a8d0" href="https://herosproof.com/music/"><span class="ti">🎵</span><span class="tt"><b>Music Room</b><span class="tj">ミュージックルーム</span><span class="td"><ruby>歌<rt>うた</rt></ruby>とBGMをきこう</span></span></a></div></section>
+  <section class="watch" aria-label="Watch"><h2 class="nh">🎬 Watch<span class="jp"><ruby>見<rt>み</rt></ruby>る・きく</span></h2><div class="tiles two">
+    <a class="pic" href="#opening" style="background-image:url(assets/story_intro_cover.jpg)"><span><b>▶ Story Intro</b>ストーリーのはじまり</span></a>
+    <a class="pic" href="#song" style="background-image:url(assets/mv_poster.jpg)"><span><b>▶ Theme Song</b>テーマソング</span></a></div></section>
+  <section aria-label="Extras"><h2 class="nh">✨ Extras<span class="jp">そのほか</span></h2><div class="tiles two"><a class="tile" style="--c:#e87090" href="https://herosproof.com/message/"><span class="ti">💌</span><span class="tt"><b>Comment Corner</b><span class="tj">コメントコーナー</span><span class="td">メッセージをおくろう</span></span></a><a class="tile" style="--c:#90b8f0" href="https://herosproof.com/sugoroku/"><span class="ti">🎲</span><span class="tt"><b>Sugoroku Companion</b><span class="tj">すごろくアプリ</span><span class="td">ボードゲームといっしょに<ruby>使<rt>つか</rt></ruby>おう</span></span></a></div></section>
+  <a class="grown" href="https://herosproof.com/parents/"><b>🎓 おうちの方・先生へ</b><span>小学5・6年生から中学生まで、英語を楽しく学べる無料サイトです。ログインはいりません。<u>くわしく見る →</u></span></a>
+  <div class="player-slot" id="opening-slot">  <section class="intro-scene-section" id="opening" aria-label="Interactive intro">
     <h2 class="section-heading">✨ Story Intro<span class="jp">ストーリー・イントロ</span></h2>
 
     <div class="vn-stage" id="vn-stage">
@@ -873,9 +919,8 @@ footer{
       <span class="play">▶ Replay<br>もう<ruby>一度<rt>いちど</rt></ruby></span>
     </button>
   </section>
-
-  <!-- ══════════════════════════ MUSIC VIDEO ══════════════════════════ -->
-  <section class="music-video-section" aria-label="Theme song video">
+</div>
+  <div class="player-slot" id="song">  <section class="music-video-section" aria-label="Theme song video">
     <h2 class="section-heading">🎵 Theme Song<span class="jp">テーマソング【ヒーローズ・プルーフ】</span></h2>
 
     <div class="video-frame-wrap" id="video-wrap">
@@ -910,308 +955,11 @@ footer{
     </div>
 
   </section>
-
-  <!-- ══════════════════ STORY MODE (the story continues — right after the OP) ══════════════════ -->
-  <section class="storymode-section" aria-label="Story Mode curriculum">
-    <a href="https://herosproof.com/story-mode" class="storymode-banner">
-      <div class="storymode-inner">
-        <img class="storymode-icon-img" src="assets/brokenworld.png" alt="" onerror="this.style.display='none'">
-        <div class="storymode-txt">
-          <p class="storymode-title">STORY MODE<span class="jp">ストーリーモード・ルミと いっしょに<ruby>英語<rt>えいご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぼう！</span></p>
-          <p class="storymode-desc">Learn English stage by stage — story, key spells, vocabulary, quests, and boss battles!<br>
-          ①<ruby>物語<rt>ものがたり</rt></ruby> → ②<ruby>呪文解析<rt>じゅもんかいせき</rt></ruby> → ③アイテム<ruby>図鑑<rt>ずかん</rt></ruby> → ④クエスト → ⑤ボス<ruby>戦<rt>せん</rt></ruby>！</p>
-        </div>
-        <span class="storymode-cta">↗</span>
-      </div>
-    </a>
-  </section>
-
-
-  <!-- ══════════════════════════ STORY, CHARACTERS & MUSIC ══════════════════════════ -->
-  <section class="portals-section" aria-label="Hero School: classroom, library, characters, and music">
-    <h2 class="section-heading">🏫 Hero School<span class="jp">ヒーロー<ruby>学校<rt>がっこう</rt></ruby>・まなびのエリア</span></h2>
-
-    <div class="portal-grid">
-
-      <!-- Classroom -->
-      <a href="https://herosproof.com/classroom" class="portal portal-classroom">
-        <span class="portal-icon">🏫</span>
-        <p class="portal-tag">Study &amp; Print<span class="jp">· べんきょう</span></p>
-        <p class="portal-title">Classroom
-          <span class="jp"><ruby>教室<rt>きょうしつ</rt></ruby></span>
-        </p>
-        <p class="portal-desc">
-          Grammar codex, printable worksheets, and your very own Hero Card!
-          <span class="jp"><ruby>魔法文法大全<rt>まほうぶんぽうたいぜん</rt></ruby>・プリント<ruby>工房<rt>こうぼう</rt></ruby>・きみだけのヒーローカード！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-gold">🖨 Printables<span class="jp">プリント</span></span>
-          <span class="chip chip-green">✏️ Writing<span class="jp">ライティング</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Library -->
-      <a href="https://herosproof.com/library" class="portal portal-library">
-        <span class="portal-icon">📚</span>
-        <p class="portal-tag">Read &amp; Listen<span class="jp">· としょしつ</span></p>
-        <p class="portal-title">Library
-          <span class="jp"><ruby>図書室<rt>としょしつ</rt></ruby></span>
-        </p>
-        <p class="portal-desc">
-          A shelf of stories and picture books, fully voiced in English and Japanese — with a recipe to bake, too!
-          <span class="jp"><ruby>物語<rt>ものがたり</rt></ruby>と<ruby>絵本<rt>えほん</rt></ruby>の<ruby>本棚<rt>ほんだな</rt></ruby>。ボイス<ruby>付<rt>つ</rt></ruby>き、レシピもあるよ！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-gold">📚 Reading<span class="jp">どくしょ</span></span>
-          <span class="chip chip-green">🎌 JP+EN<span class="jp">にほんご・えいご</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Characters -->
-      <a href="https://herosproof.com/characters" class="portal portal-characters">
-        <span class="portal-icon">🎭</span>
-        <p class="portal-tag">Cast<span class="jp">· キャラクター</span></p>
-        <p class="portal-title">Characters
-          <span class="jp">キャラクター<ruby>図鑑<rt>ずかん</rt></ruby></span>
-        </p>
-        <p class="portal-desc">
-          Meet every hero, boss, and NPC from across the four lands!
-          <span class="jp"><ruby>四<rt>よっ</rt></ruby>つの<ruby>世界<rt>せかい</rt></ruby>のヒーロー・ボス・NPCを<ruby>紹介<rt>しょうかい</rt></ruby>！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-purple">🎭 Cast<span class="jp">キャスト</span></span>
-          <span class="chip chip-gold">🗒️ Profiles<span class="jp">プロフィール</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Music Room -->
-      <a href="https://herosproof.com/music" class="portal portal-music">
-        <span class="portal-icon">🎵</span>
-        <p class="portal-tag">Listen<span class="jp">· おんがく</span></p>
-        <p class="portal-title">Music Room
-          <span class="jp">ミュージックルーム</span>
-        </p>
-        <p class="portal-desc">
-          Theme song lyrics with Japanese translation, plus every BGM track!
-          <span class="jp">テーマソングの<ruby>歌詞<rt>かし</rt></ruby>と<ruby>日本語訳<rt>にほんごやく</rt></ruby>、BGMも<ruby>全部<rt>ぜんぶ</rt></ruby>きけるよ！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-pink">🎵 Music<span class="jp">おんがく</span></span>
-          <span class="chip chip-gold">📝 Lyrics<span class="jp">かし</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ GAMES ══════════════════════════ -->
-  <section class="portals-section games-section" aria-label="Games">
-    <h2 class="section-heading">⚔️ Choose Your Quest<span class="jp">クエストを<ruby>選<rt>えら</rt></ruby>ぼう</span></h2>
-
-    <div class="portal-grid">
-
-      <!-- Word Quest -->
-      <a href="https://herosproof.com/word-quest" class="portal portal-word">
-        <span class="portal-icon">⚔️</span>
-        <p class="portal-tag">Game<span class="jp">· ゲーム</span></p>
-        <p class="portal-title">Word Quest
-          <span class="jp">ワードクエスト</span>
-        </p>
-        <p class="portal-desc">
-          Answer Lumi's magic spells on the beat — tap the right letter before time runs out!
-          <span class="jp">ルミの<ruby>魔法<rt>まほう</rt></ruby>をビートに<ruby>合<rt>あ</rt></ruby>わせて<ruby>返<rt>かえ</rt></ruby>して！<ruby>正<rt>ただ</rt></ruby>しい<ruby>文字<rt>もじ</rt></ruby>をタップしよう！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-purple">👂 Phonics<span class="jp">フォニックス</span></span>
-          <span class="chip chip-gold">🔤 Spelling<span class="jp">スペリング</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Speaking Quest -->
-      <a href="https://herosproof.com/speaking-quest" class="portal portal-speaking">
-        <span class="portal-icon">🎤</span>
-        <p class="portal-tag">Game<span class="jp">· ゲーム</span></p>
-        <p class="portal-title">Speaking Quest
-          <span class="jp">スピーキングクエスト</span>
-        </p>
-        <p class="portal-desc">
-          Listen to Lumi, speak into the magic circle — then hear your own voice next to hers!
-          <span class="jp">ルミのおてほんをきいて、まほうじんに<ruby>話<rt>はな</rt></ruby>しかけよう！<ruby>自分<rt>じぶん</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>もきけるよ！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-purple">🎤 Speaking<span class="jp">スピーキング</span></span>
-          <span class="chip chip-gold">👂 Listening<span class="jp">リスニング</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Typing Quest -->
-      <a href="https://herosproof.com/typing-quest" class="portal portal-typing">
-        <span class="portal-icon">⌨️</span>
-        <p class="portal-tag">Game<span class="jp">· ゲーム</span></p>
-        <p class="portal-title">Typing Quest
-          <span class="jp">タイピングクエスト</span>
-        </p>
-        <p class="portal-desc">
-          Type English words to power up your Hero!
-          <span class="jp"><ruby>英語<rt>えいご</rt></ruby>の<ruby>単語<rt>たんご</rt></ruby>をタイプしてヒーローをパワーアップ！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-green">⌨️ Typing<span class="jp">タイピング</span></span>
-          <span class="chip chip-gold">🔤 Spelling<span class="jp">スペリング</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Writing Quest -->
-      <a href="https://herosproof.com/writing-quest" class="portal portal-writing">
-        <span class="portal-icon">✏️</span>
-        <p class="portal-tag">Game<span class="jp">· ゲーム</span></p>
-        <p class="portal-title">Writing Quest
-          <span class="jp">ライティングクエスト</span>
-        </p>
-        <p class="portal-desc">
-          Write English words and sentences to restore Lumi's world!
-          <span class="jp"><ruby>英語<rt>えいご</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてルミの<ruby>世界<rt>せかい</rt></ruby>を<ruby>救<rt>すく</rt></ruby>おう！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-red">✏️ Writing<span class="jp">ライティング</span></span>
-          <span class="chip chip-gold">🌍 Words<span class="jp">たんご</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Memory Quest -->
-      <a href="https://herosproof.com/memory-quest/" class="portal portal-memory">
-        <span class="portal-icon">🎴</span>
-        <p class="portal-tag">Game<span class="jp">· ゲーム</span></p>
-        <p class="portal-title">Memory Quest
-          <span class="jp">しんけいすいじゃく</span>
-        </p>
-        <p class="portal-desc">
-          Lumi's spellbook broke! Match the words and pictures to fix it.
-          <span class="jp">ルミの<ruby>魔法<rt>まほう</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>がこわれちゃった！ことばと<ruby>絵<rt>え</rt></ruby>をそろえてなおそう！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-purple">👂 Listening<span class="jp">リスニング</span></span>
-          <span class="chip chip-gold">🔤 Words<span class="jp">たんご</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Beat Challenge -->
-      <a href="https://herosproof.com/beat-challenge" class="portal portal-beat">
-        <span class="portal-icon">🥁</span>
-        <p class="portal-tag">Game<span class="jp">· ゲーム</span></p>
-        <p class="portal-title">Beat Challenge
-          <span class="jp">ビートチャレンジ</span>
-        </p>
-        <p class="portal-desc">
-          Say each word right on the beat — keep up with Lumi's rhythm!
-          <span class="jp">ビートに<ruby>合<rt>あ</rt></ruby>わせて<ruby>言葉<rt>ことば</rt></ruby>を<ruby>言<rt>い</rt></ruby>おう！ルミのリズムについてこられるかな？</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-gold">🥁 Rhythm<span class="jp">リズム</span></span>
-          <span class="chip chip-purple">🗣️ Speaking<span class="jp">はつおん</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-
-    </div>
-  </section>
-
-  <!-- ══════════════════════════ CLASSROOM & MORE ══════════════════════════ -->
-  <section class="portals-section" aria-label="Extras — messages, sugoroku, and info">
-    <h2 class="section-heading">✨ Extras<span class="jp">その<ruby>他<rt>た</rt></ruby></span></h2>
-
-    <div class="portal-grid">
-
-      <!-- Comment Corner (message wall + private message) -->
-      <a href="https://herosproof.com/message" class="portal portal-message">
-        <span class="portal-icon">💌</span>
-        <p class="portal-tag">Message<span class="jp">· ラリマーリへ</span></p>
-        <p class="portal-title">Comment Corner
-          <span class="jp">コメントコーナー</span>
-        </p>
-        <p class="portal-desc">
-          Leave a message or suggestion, and read notes from other heroes too!
-          <span class="jp">せんせいにメッセージやご<ruby>意見<rt>いけん</rt></ruby>をおくろう。みんなのメッセージも<ruby>読<rt>よ</rt></ruby>めるよ！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-pink">💌 Message<span class="jp">メッセージ</span></span>
-          <span class="chip chip-gold">📜 Wall<span class="jp">かべ</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Sugoroku -->
-      <a href="https://herosproof.com/sugoroku" class="portal portal-sugoroku">
-        <span class="portal-icon">🎲</span>
-        <p class="portal-tag">Board Game<span class="jp">・ボードゲーム</span></p>
-        <p class="portal-title">Sugoroku Companion
-          <span class="jp">すごろくアプリ</span>
-        </p>
-        <p class="portal-desc">
-          Track crystals, boss battles, and the World Recovery Gauge for the whole class!
-          <span class="jp"><ruby>水晶<rt>すいしょう</rt></ruby>・ボス・<ruby>世界回復<rt>せかいかいふく</rt></ruby>ゲージをクラスで<ruby>管理<rt>かんり</rt></ruby>しよう！</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-blue">🎲 Board Game<span class="jp">ボードゲーム</span></span>
-          <span class="chip chip-purple">💎 Crystals<span class="jp">すいしょう</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Parents & Teachers — temporarily hidden, remove
-           "portal-hidden" below to bring it back -->
-      <a href="https://herosproof.com/parents" class="portal portal-parents portal-hidden">
-        <span class="portal-icon">🎓</span>
-        <p class="portal-tag">For Adults<span class="jp">· おとなのかたへ</span></p>
-        <p class="portal-title">For Parents &amp; Teachers
-          <span class="jp"><ruby>保護者<rt>ほごしゃ</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>のみなさまへ</span>
-        </p>
-        <p class="portal-desc">
-          Printable card templates, the game board, and classroom worksheets.
-          <span class="jp">カードテンプレート・ゲームボード・ワークシートを<ruby>印刷<rt>いんさつ</rt></ruby>できます。</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-blue">🖨️ Printables<span class="jp">いんさつ</span></span>
-          <span class="chip chip-green">📋 Guides<span class="jp">ガイド</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-      <!-- Credits — temporarily hidden, remove
-           "portal-hidden" below to bring it back -->
-      <a href="https://herosproof.com/credits" class="portal portal-credits portal-hidden">
-        <span class="portal-icon">⭐</span>
-        <p class="portal-tag">Info<span class="jp">· クレジット</span></p>
-        <p class="portal-title">Credits
-          <span class="jp">クレジット</span>
-        </p>
-        <p class="portal-desc">
-          How Hero's Proof was made, and everyone (and everything) that helped.
-          <span class="jp">「<ruby>勇者<rt>ゆうしゃ</rt></ruby>の<ruby>証<rt>あかし</rt></ruby>」ができるまで。</span>
-        </p>
-        <div class="portal-chips">
-          <span class="chip chip-gold">💜 Thanks<span class="jp">かんしゃ</span></span>
-        </div>
-        <span class="portal-arrow">↗</span>
-      </a>
-
-    </div>
-  </section>
-
+</div>
   <footer>
     <p class="footer-text">
       Hero's Proof <span><ruby>勇者<rt>ゆうしゃ</rt></ruby>の<ruby>証<rt>あかし</rt></ruby></span><br>
-      Made with 💜 for elementary English learners · <ruby>小学生<rt>しょうがくせい</rt></ruby>の<ruby>英語<rt>えいご</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby>のために
+      Made with 💜 for English learners, Grade 5 and up · <ruby>小学<rt>しょうがく</rt></ruby>5<ruby>年生<rt>ねんせい</rt></ruby>からの<ruby>英語学習<rt>えいごがくしゅう</rt></ruby>のために
     </p>
   </footer>
 
@@ -1947,6 +1695,21 @@ if ('serviceWorker' in navigator) {
       else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();
     }
   });
+})();
+</script>
+<script>
+/* hero card: pick up where this device left off in Story Mode */
+(function(){
+  var S=[['The Voice at Morning Break','なかやすみのこえ','classroom'],['Arrival','とうちゃく','magic'],['The Guardian Dossiers','しゅごしゃファイル','magic'],['The Castle Town','じょうかまち','castle'],['The Treasure Room','たからもののへや','castle'],['Forest Reports','もりからのほうこく','forest'],['The Seed and the Giant','たねときょじん','forest'],['Three Loud Personalities','みっつの大きなこえ','mountain'],["The Dragon's Questions",'ドラゴンのしつもん','mountain'],['The Sky Mages','そらのまほうつかいたち','sky'],['General Winter','ふゆしょうぐん','sky'],['The Last Spell','さいごのまほう','magic']];
+  var g=function(k){try{return JSON.parse(localStorage.getItem('hp-sm-'+k))}catch(e){return null}},$=function(i){return document.getElementById(i)};
+  var n=g('last');
+  if(n===null||!S[n])return;
+  var st=S[n],d=g('stage'+n)||{};
+  $('hero').style.setProperty('--bg-img','url(/memory-quest/img/'+st[2]+'.webp)');
+  $('hero-t').textContent='Stage '+n+' · '+st[0];$('hero-j').textContent=st[1];
+  $('hero-stars').hidden=false;$('hero-stars').innerHTML=['story','spells','vocab','quests','boss'].map(function(r){return d[r]?'⭐':'<span class="off">⭐</span>'}).join('');
+  $('hero').href+='?continue';
+  $('hero-go').innerHTML='▶ つづきから<small>CONTINUE</small>';
 })();
 </script>
 </body>
