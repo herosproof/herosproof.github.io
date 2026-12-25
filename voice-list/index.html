@@ -15,12 +15,12 @@ input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 
 <h1>Words, pictures and voices</h1>
 <p>Tap a card to hear Lumi's new voice. If a picture or voice is wrong, just tell Claudio the word.</p>
 <input id="q" type="search" placeholder="Search a word / ことばを さがす" aria-label="Search a word">
-<h2 id="h1"></h2><div class="g" id="w"></div><h2 id="h2"></h2><div id="s"></div><h2 id="h3"></h2><div id="r"></div>
-</main><script src="clips.js?v=2"></script><script>
-let a=null,on=null;function play(k,b){if(a)a.pause();if(on)on.classList.remove('on');on=b;b.classList.add('on');a=new Audio('/story-mode/voice/lumi/'+k+'.mp3');a.onended=()=>b.classList.remove('on');a.play().catch(()=>{});}
+<h2 id="h0"></h2><div class="g" id="n"></div><h2 id="h1"></h2><div class="g" id="w"></div><h2 id="h2"></h2><div id="s"></div><h2 id="h3"></h2><div id="r"></div>
+</main><script src="clips.js?v=3"></script><script>
+let a=null,on=null;function play(k,b){if(a)a.pause();if(on)on.classList.remove('on');on=b;b.classList.add('on');a=new Audio('/story-mode/voice/lumi/'+k+'.mp3?v=2');a.onended=()=>b.classList.remove('on');a.play().catch(()=>{});}
 const $=i=>document.getElementById(i);
 function add(box,cls,k,find){const b=document.createElement('button');b.className=cls;b.dataset.f=find.toLowerCase();b.onclick=()=>k&&play(k,b);box.appendChild(b);return b;}
-LIST.words.forEach(([e,j,p,k])=>{const b=add($('w'),'c',k,e+' '+j);if(p){const i=new Image();i.loading='lazy';i.width=i.height=76;i.alt='';i.src='/icons/'+p+'.svg?v=2';b.append(i);}const t=document.createElement('b');t.textContent=e;const s=document.createElement('small');s.textContent=j;b.append(t,s);});
+const cards=(L,box)=>L.forEach(([e,j,p,k])=>{const b=add(box,'c',k,e+' '+j);if(p){const i=new Image();i.loading='lazy';i.width=i.height=76;i.alt='';i.src='/icons/'+p+'.svg?v=2';b.append(i);}const t=document.createElement('b');t.textContent=e;const s=document.createElement('small');s.textContent=j;b.append(t,s);});cards(LIST.fresh,$('n'));cards(LIST.words,$('w'));$('h0').textContent='New since last time ('+LIST.fresh.length+')';
 LIST.sent.forEach(([t,k])=>{add($('s'),'s',k,t).textContent=t;});LIST.rest.forEach(([t,k])=>{add($('r'),'s',k,t).textContent=t;});
 $('h1').textContent='Words ('+LIST.words.length+')';$('h2').textContent='Sentences ('+LIST.sent.length+')';$('h3').textContent='Other word clips ('+LIST.rest.length+')';if(!LIST.rest.length)$('h3').hidden=true;
 $('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();document.querySelectorAll('.c,.s').forEach(b=>b.hidden=!!q&&!b.dataset.f.includes(q));};

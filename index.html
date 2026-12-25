@@ -1392,7 +1392,7 @@ const VN_SCENES=[
     }catch(e){}
   }
   function makeVoice(lang,key){
-    const a=new Audio(VN_PATH+'voice/'+lang+'/'+key+'.mp3');
+    const a=new Audio(VN_PATH+'voice/'+lang+'/'+key+'.mp3?v=2');
     a.volume=volume;a.playbackRate=speed;
     a.onerror=()=>{};
     return a;
