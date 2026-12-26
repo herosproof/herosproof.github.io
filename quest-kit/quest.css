@@ -121,3 +121,4 @@ main{position:relative;z-index:1}
 #go{position:relative}
 @media(max-width:420px){.opt b{font-size:.92rem}}
 .win{height:min(36vw,190px)}
+@media(max-width:759px){.hero .lumi{top:29%}.hero .pg{width:52px;height:68px}}
