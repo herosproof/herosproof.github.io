@@ -1,0 +1,62 @@
+/* Hero's Proof arcade: the game screen every arcade game shares */
+:root{--ink:#1c1636;--ink2:#120e24;--line:#6a52a8;--gold:#ffd34a;--cream:#fffcf0;--pxs:0 0 0 3px #120e24}
+html,body{height:100%}
+body{margin:0;padding:0;overflow:hidden;background:#3a2558;color:var(--cream);font-family:Fredoka,'Zen Maru Gothic',sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pxf{font-family:var(--px);font-weight:400}
+.top{width:100%;max-width:640px;display:flex;align-items:center;gap:8px;flex:none}
+.top .nm{flex:1;text-align:center;font:400 .72rem/1.3 var(--px);color:var(--gold);letter-spacing:.06em}
+.ib{width:44px;height:44px;padding:0;border-radius:10px;border:2px solid var(--line);background:#2a1f4e;color:var(--cream);display:grid;place-items:center;font-size:1.15rem;text-decoration:none;cursor:pointer;flex:none}
+.ib.off{opacity:.4}.ib:active{transform:translateY(2px)}
+canvas.game{image-rendering:pixelated;display:block}
+.crt{position:relative;border-radius:10px;border:4px solid #4a3690;box-shadow:0 0 0 3px #120e24,0 0 0 5px #8a6fd0,0 10px 34px rgba(5,0,25,.6);overflow:hidden;background:var(--ink);flex:none}
+/* title */
+.menu{width:100%;max-width:430px;display:flex;flex-direction:column;gap:7px;flex:none}
+.sel{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;background:#2a1f4e;border:2px solid var(--line);border-radius:12px;min-height:50px}
+.sel button{height:50px;border:0;background:none;color:var(--gold);font:400 1rem/1 var(--px);cursor:pointer}
+.sel button:active{transform:scale(.85)}
+.sel div{text-align:center;font-weight:600;font-size:1.06rem;line-height:1.25;color:var(--cream)}
+.sel .jp{display:block;font:700 .78rem/1.35 var(--jp);color:#cdbcf2}
+.go{min-height:62px;border:0;border-radius:12px;background:linear-gradient(#ffe37a,#ffc62e);box-shadow:0 5px 0 #a86f10,0 0 0 3px #120e24;color:#5c2810;font:400 1.15rem/1.3 var(--px);cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+.go .jp{display:block;font:700 .84rem/1.3 var(--jp)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #a86f10,0 0 0 3px #120e24}
+@keyframes pulse{50%{filter:brightness(1.1);box-shadow:0 5px 0 #a86f10,0 0 0 3px #120e24,0 0 26px rgba(255,214,90,.75)}}
+.scores{display:flex;justify-content:space-between;font:400 .62rem/1.6 var(--px);color:#cdbcf2;padding:0 4px}.scores b{color:var(--gold);font-weight:400}
+/* question board */
+.board{width:100%;max-width:640px;flex:none;display:flex;flex-direction:column;gap:6px}
+.ask{display:flex;align-items:center;gap:8px;background:var(--cream);color:#2b1a1e;border-radius:12px;border:3px solid #2b1a1e;box-shadow:0 0 0 2px var(--gold);padding:5px 10px 5px 6px;min-height:58px;cursor:pointer}
+.ask canvas{width:44px;height:58px;image-rendering:pixelated;flex:none;margin:-4px 0}
+.ask b{display:block;font-weight:600;font-size:1.12rem;line-height:1.2}.ask .jp{font:700 .82rem/1.55 var(--jp);color:#6b4a2e}
+.ask>div{flex:1;min-width:0}.ask i{font-style:normal;font-size:1.1rem}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sign{display:flex;align-items:center;gap:5px;min-height:40px;border-radius:10px;border:3px solid #2b1a1e;background:var(--c);color:#fff;font-weight:600;font-size:.96rem;line-height:1.1;padding:2px 6px;text-align:left;cursor:pointer;font-family:inherit}
+.sign u{text-decoration:none;font:400 .8rem/1 var(--px);background:#fffcf0;color:var(--c);border-radius:5px;padding:5px 4px 4px 6px;flex:none}
+.long .signs{grid-template-columns:1fr;gap:4px}.long .sign{min-height:34px;font-size:1.04rem}
+.sign.no{opacity:.4;text-decoration:line-through}.sign.ok{box-shadow:0 0 0 3px var(--gold)}
+/* thumb pad */
+#pad{display:none;flex:none;position:relative;width:190px;height:150px;touch-action:none}
+@media(pointer:coarse){.playing #pad{display:block}}
+#pad i{position:absolute;width:60px;height:60px;border-radius:14px;border:2px solid rgba(255,211,74,.6);background:rgba(255,252,240,.08);display:grid;place-items:center}
+#pad i::after{content:"";border:11px solid transparent}
+#pad .up{left:65px;top:0;height:54px}#pad .up::after{border-bottom-color:var(--gold);margin-top:-11px}
+#pad .down{left:65px;bottom:0;height:54px}#pad .down::after{border-top-color:var(--gold);margin-bottom:-11px}
+#pad .left{left:0;top:45px}#pad .left::after{border-right-color:var(--gold);margin-left:-11px}
+#pad .right{right:0;top:45px}#pad .right::after{border-left-color:var(--gold);margin-right:-11px}
+#pad i.on{background:rgba(255,211,74,.42);border-color:var(--gold)}
+#stage{flex:1;min-height:0;width:100%;display:grid;place-items:center;touch-action:none}
+/* result */
+.res{width:100%;max-width:460px;margin:auto;max-height:100%;overflow:auto;background:var(--cream);color:#2b1a1e;border:4px solid #2b1a1e;border-radius:14px;box-shadow:0 0 0 3px var(--gold);padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;align-items:center;text-align:center}
+.res h2{margin:0;font:400 1.1rem/1.4 var(--px);color:#7a3aa8}.res .jp{font:700 .88rem/1.6 var(--jp);color:#6b4a2e;display:block}
+.res .big{font:400 1.7rem/1.2 var(--px);color:#c4480c}.res .nb{font:400 .74rem/1.4 var(--px);color:#fff;background:#d8402f;border-radius:8px;padding:7px 10px 5px;animation:pulse2 .6s infinite alternate}@keyframes pulse2{to{transform:scale(1.06)}}
+.res .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}.res .go{animation:none;font-size:.8rem;min-height:56px}.res .go.b{background:linear-gradient(#c9b2f4,#a488e0);box-shadow:0 5px 0 #5a3f98,0 0 0 3px #120e24}
+.res canvas{image-rendering:pixelated}
+.rl{width:100%;display:grid;gap:5px}.rl button{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #e2cfae;background:#fff;border-radius:10px;padding:6px 10px;font:600 .98rem/1.25 Fredoka,sans-serif;color:inherit;cursor:pointer;min-height:46px}.rl span{flex:1}.rl em{font-style:normal;color:#1f7a4a}
+.pause{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,14,36,.86);z-index:5}.pause>div{display:grid;gap:12px;width:min(300px,86%)}
+@media(max-height:650px){#app{gap:5px;padding-top:5px}.ask{min-height:50px}.ask b{font-size:1rem}.sign{min-height:34px}.long .sign{min-height:29px;font-size:.94rem}#pad{height:122px}#pad i{height:50px}#pad .up,#pad .down{height:44px}#pad .left,#pad .right{top:36px}.sel,.sel button{min-height:42px;height:42px}.go{min-height:54px}}
+@media(min-width:700px) and (min-height:700px){.ask b{font-size:1.5rem}.ask .jp{font-size:1.05rem}.sign{font-size:1.25rem;min-height:50px}.long .sign{min-height:42px;font-size:1.25rem}.menu{max-width:520px}}
+@media(pointer:coarse) and (min-width:760px) and (orientation:landscape){.playing #pad{position:fixed;right:26px;bottom:60px}}
+@media(prefers-reduced-motion:reduce){.go,.res .nb{animation:none}}
+@media(max-height:650px) and (max-width:700px){.long .sign{min-height:26px;font-size:.9rem;border-width:2px}#pad{height:112px}#pad i{height:46px}#pad .left,#pad .right{top:33px}}
+/* wide screens: question on the left, the maze as tall as the screen on the right */
+@media(min-width:760px) and (orientation:landscape){.playing #game{display:grid!important;grid-template-columns:minmax(300px,38%) 1fr;grid-template-rows:auto auto 1fr;gap:12px 22px;max-width:1180px;align-items:start;justify-items:center}.playing #stage{grid-column:2;grid-row:1/4;height:100%}.playing .signs{grid-template-columns:1fr}.playing .sign{min-height:52px;font-size:1.3rem}.playing .ask{min-height:84px}.playing #pad{position:relative!important;right:auto!important;bottom:auto!important;align-self:end;transform:scale(1.15);margin-bottom:22px}}
