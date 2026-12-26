@@ -180,7 +180,7 @@ button{font-family:inherit;cursor:pointer;}
    dialogue and buttons still paint on top of it. */
 /* the reveal asset is JUST the book cover now → float it centered over the
    scene, slightly small so the whole cover is always visible */
-.vn-bgswap-overlay{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);max-width:56%;max-height:62%;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity .55s ease;pointer-events:none;filter:drop-shadow(0 16px 36px rgba(0,0,0,.55));border-radius:8px;}
+.vn-bgswap-overlay{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);max-width:66%;max-height:62%;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity .55s ease;pointer-events:none;filter:drop-shadow(0 16px 36px rgba(0,0,0,.55));border-radius:8px;}
 .vn-bgswap-overlay.show{opacity:1;}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.1)}}
 /* ambient glow when no bg image */
@@ -1226,7 +1226,7 @@ const VN_SCENES=[
     }catch(e){}
   }
   function makeVoice(lang,key){
-    const a=new Audio(VN_PATH+'voice/'+lang+'/'+key+'.mp3?v=2');
+    const a=new Audio(VN_PATH+'voice/'+lang+'/'+key+'.mp3?v=3');
     a.volume=volume;a.playbackRate=speed;
     a.onerror=()=>{};
     return a;
@@ -1283,7 +1283,7 @@ const VN_SCENES=[
   function preloadAhead(i){
     for(let k=1;k<=4;k++)preload(i+k);
     const n=steps[i+1];if(!n||!(n.en||n.jp))return;
-    const src=VN_PATH+'voice/'+(voiceMode==='jp'?'jp':'en')+'/'+n.voiceKey+'.mp3?v=2';
+    const src=VN_PATH+'voice/'+(voiceMode==='jp'?'jp':'en')+'/'+n.voiceKey+'.mp3?v=3';
     if(!voiceSeen[src]){voiceSeen[src]=1;fetch(src).then(r=>r.blob()).catch(()=>{});}
     /* near the end: start fetching the theme song, which comes next */
     if(steps[i].num>=16){const v=document.getElementById('theme-video');if(v&&v.preload!=='auto')v.preload='auto';}
@@ -1307,6 +1307,12 @@ const VN_SCENES=[
       const fb=wrapEl.classList.contains('fullbody');
       const offset=fb?-6:-18;                            // fb: -6 = nudged 24px lower (feet tuck just behind the box) · bust: small tuck
       wrapEl.style.bottom=Math.max(8,boxTopFromBottom+offset)+'px';
+    }
+    /* picture-book cover: fit the whole cover between the buttons and the text box, on any screen */
+    if(step&&step.bgSwap&&haveBox){
+      const cRect=stage.querySelector('.vn-controls').getBoundingClientRect();
+      const top=cRect.bottom-sRect.top+10,bottom=Math.min(bRect.top,nameEl.getBoundingClientRect().top)-sRect.top-10;
+      bgSwapEl.style.top=(top+bottom)/2+'px';bgSwapEl.style.maxHeight=Math.max(90,bottom-top)+'px';
     }
     /* corner portrait wrapper (troubled bust during the full-body reveal) */
     if(step&&step.cornerPortrait&&haveBox){
