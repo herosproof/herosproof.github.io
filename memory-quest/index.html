@@ -114,6 +114,16 @@ footer{color:#e6d6f5;padding-bottom:6px}.ghost{background:rgba(30,14,58,.66);col
 /* shorter picture so START never covers the game choices */
 @media(max-width:759px){.hero{height:clamp(270px,40svh,520px)}}
 @media(min-width:760px) and (max-height:960px){.hero{height:clamp(270px,37vh,470px)}.hero .logo{height:70px;top:8px}.hero .lumi{top:62px;height:150%}}
+/* menu = the starry sky every quest shares; the place itself appears once the game starts */
+#scene,#dust{opacity:0;transition:opacity .7s}
+.playing #scene,.playing #dust{opacity:1}
+.playing .starfield{display:none}
+#scene::after{background:linear-gradient(rgba(26,12,52,.66),rgba(26,12,52,.4) 40%,rgba(26,12,52,.72))}
+.hero::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(transparent 52%,rgba(58,37,88,.72) 80%,#3a2558 98%)}
+.ttl{background:none}
+.sec{background:rgba(30,18,53,.6);backdrop-filter:none;-webkit-backdrop-filter:none}
+.dock{background:linear-gradient(transparent,rgba(58,37,88,.97) 40%)}
+main{position:relative;z-index:1}
 </style>
 <link rel="stylesheet" href="/quest-kit/shell.css?v=2">
 <link rel="stylesheet" href="/quest-kit/glow.css?v=1">
@@ -162,6 +172,7 @@ const sets={};HP_THEMES.forEach(s=>sets[s.id]=s);HP_STAGES.forEach(s=>sets[s.id]
 let G=null;
 /* where each word set takes place */
 const AREA={colors:'castle',numbers:'magic',animals:'forest',food:'castle',sports:'mountain',feelings:'sky',people:'castle',things:'classroom',s0:'classroom',s1:'magic',s2:'magic',s3:'castle',s4:'castle',s5:'forest',s6:'forest',s7:'mountain',s8:'mountain',s9:'sky',s10:'sky',s11:'magic'};
+if(!document.querySelector('.starfield'))HP.starfield();
 function scene(a){$('scene').style.backgroundImage=`url(img/${a}.webp)`;dust.kind=a;}
 /* drifting magic: leaves, snow, embers or stardust, depending on the area */
 const dust={kind:'magic',p:[]};
@@ -184,7 +195,7 @@ const bestKey=()=>'hp-mq-best-'+[cfg.mode,cfg.kind,cfg.set,cfg.mode==='time'?'':
 function draw(){
   opts($('o-mode'),MODES,'mode');opts($('o-kind'),KINDS,'kind');opts($('o-size'),SIZES,'size');
   const st=cfg.tab==='s';$('tab-t').style.opacity=st?.55:1;$('tab-s').style.opacity=st?1:.55;$('tab-t').setAttribute('aria-pressed',!st);$('tab-s').setAttribute('aria-pressed',st);
-  opts($('o-set'),st?HP_STAGES.map(s=>[s.id,s.n,s.en,s.jp]):HP_THEMES.map(s=>[s.id,s.ic,s.en,s.jp]),'set');$('o-set').classList.toggle('stage',st);if(!G)scene(AREA[cfg.set]);
+  opts($('o-set'),st?HP_STAGES.map(s=>[s.id,s.n,s.en,s.jp]):HP_THEMES.map(s=>[s.id,s.ic,s.en,s.jp]),'set');$('o-set').classList.toggle('stage',st);if(!G)(new Image()).src=`img/${AREA[cfg.set]}.webp`; /* fetch the place early so it is ready when START is pressed */
   $('sec-size').hidden=cfg.mode==='time';
   const b=store.get(bestKey(),0);$('best').hidden=!b;$('best').textContent=!b?'':cfg.mode==='time'?`🏆 Best: ${b} pairs ・ さいこう ${b}ペア`:`🏆 Best: ${'⭐'.repeat(b)}`;
   store.set('hp-mq-cfg',cfg);
@@ -212,7 +223,7 @@ const longest=s=>Math.max(...s.split(/\s+/).map(x=>x.length));
 function start(){
   HP.ctx();sfx.start();HP.music('/music/assets/audio/lofi-remix.mp3',.14);
   G={b:0,used:{},pairs:0,slips:0,streak:0,best:0,missed:{},left:TIME,seenCards:null,over:false};
-  $('title').hidden=true;$('play').hidden=false;scene(AREA[cfg.set]);window.scrollTo(0,0);next();
+  $('title').hidden=true;$('play').hidden=false;scene(AREA[cfg.set]);document.body.classList.add('playing');window.scrollTo(0,0);next();
   tip('happy',cfg.mode==='memory'?'Flip two cards!':cfg.kind==='ear'?'Listen, then find the match!':'Tap a word and its match!',cfg.mode==='memory'?'ばしょを おぼえてね！':cfg.kind==='ear'?'音(おと)を きいて、あうカードを さがそう！':'ことばと あうカードを タップ！');
   clearInterval(G.tm);if(cfg.mode==='time')G.tm=setInterval(()=>{if(!G||G.over||document.hidden)return;G.left--;if(G.left<=10&&G.left>0)sfx.tick();bar();if(G.left<=0)finish();},1000);
 }
@@ -297,7 +308,7 @@ function finish(){
     `<div class="row"><button class="btn" id="ag">↻ AGAIN<span class="jp">もういちど</span></button><button class="btn p" id="ch">☰ CHANGE<span class="jp">えらびなおす</span></button></div>`);
   $('ag').onclick=start;$('ch').onclick=quit;
 }
-function quit(){if(G)clearInterval(G.tm);G=null;document.querySelectorAll('.cast').forEach(e=>e.remove());$('pips').innerHTML='';HP.stopMusic();sfx.tap();$('play').hidden=true;$('title').hidden=false;window.scrollTo(0,0);draw();}
+function quit(){if(G)clearInterval(G.tm);G=null;document.querySelectorAll('.cast').forEach(e=>e.remove());$('pips').innerHTML='';HP.stopMusic();sfx.tap();$('play').hidden=true;$('title').hidden=false;document.body.classList.remove('playing');window.scrollTo(0,0);draw();}
 $('go').onclick=start;$('quit').onclick=quit;
 window.__mq={get G(){return G;},cfg,start,draw,quit,deal};
 })();
