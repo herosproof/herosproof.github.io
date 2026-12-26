@@ -1,6 +1,9 @@
 /* Hero's Proof sticker icons.
    Swaps every emoji on the page for our own drawn icon from /icons/.
    In word lists, write \u27e6name\u27e7 to show /icons/name.svg (example: \u27e6cup\u27e7).
+   Words that have a picture in /icons/words/ (listed in W below) show that one instead.
+   Emoji on buttons and menus keep the simple icon.
+   HPI.src(name) gives the right picture address for a word.
    Add class "no-hpi" to an element to leave its text alone. */
 (function(){
 if(window.HPI)return;
@@ -10,10 +13,13 @@ var keys=Object.keys(M).sort(function(a,b){return b.length-a.length;});
 var tone='(?:\\uD83C[\\uDFFB-\\uDFFF])?';
 var RE=new RegExp('\u27e6([a-z0-9_]+)\u27e7|('+keys.map(function(k){return Array.from(k).map(function(c){return esc(c)+'\\uFE0F?'+(c.length>1?tone:'');}).join('');}).join('|')+')','g');
 var base='/icons/';
+/* word pictures: one drawing per word, all in the same style. A = words that share a picture */
+var W=' adventure afternoon aichi anchor angry animal ant apple arm art astronaut autumn axe bacon badminton bag ball banana baseball basket basketball beach bean bear beautiful bed bee beef behind bench big bike bird birthday block bone book boots box boy brave bread bridge broccoli brother bus busstop butterfly buy cafe cake call camel camera camping cap cape car card cards carrot castle cat catch chair cheer cheese chef cherry chicken child chocolate chorus christmas city clean clock close cloud cloudy coat coffee coin cold come concert contest cook cookie cool corn country courage crayon crystal cup curry cute dance day delicious desert desk dessert dictionary doctor dog dolphin donut door dragon drama draw drawing dream dress drink drum duck ear earth eat egg elephant enjoy evening everyone exciting eye family fantastic farm farmer father feet festival find fire firefighter fish fishing flower fly follow food foot forest forget fox fried friend frog fukuoka funny future garden gate getup giraffe girl give glass glasses globe glove gold goodbye goodmorning goodnight gorilla gotoschool grandfather grandmother grape great guard guitar halloween hamburger hamburgersteak hand happy hard hat heart hello help hero hiking hiroshima history hokkaido hold home horse hospital hot hotdog house howareyou humid hungry icandoit ice icecream ilikeit in inn interesting island jacket jeans juice jump kendo key kind king kitchen knight koala kyoto lake lamp learn leg lemon library light lion listen lonely long look love lunch mage magic make map math meat meet melon milk monkey moon morning mother mountain mouse mouth movie museum mushroom music nap nara nature near nervous night noon nose notebook nurse ocean oil okinawa omelet on onion open orange osaka owl pancake panda pants park party path pe peach pen pencil penguin performance pet phone photo piano pie pig pilot pineapple pizza place plane play playinggames policestation porkcutlet postoffice potato power present princess proud pudding quiet rabbit rain rainbow rainy ramen read recorder remember report restaurant rice riceball river road rock rocket room rose rugby ruler run sad safe salad salty sandwich save say scared scarf scary school schooltrip science scientist scissors scone sea seal seasons seed shark sheep ship shirt shoe shoes shop short shrine shy sing singer sister sit skate skiing skirt sky sleep sleepy small smart smile snake snow snowboarding snowfestival snowman snowy soap soccer soccerplayer socks sorry soup spaghetti speak spicy sport spring stadium star starfestival start station stay steak stormy story strawberry strong student study summer sun sunny sunrise supermarket sushi sweet swimming table tabletennis take tea teacher team teeth tennis tent test thankyou think thirsty thumb tiger tired together tokyo tomato tooth touch town toy train training travel treasure tree trip trophy turnip turtle umbrella uncle under uniform vacation violin visit voice volleyball wait walk wand watch watchtv water watermelon weather weekend whale whatdoyoulike whatisyourdream whereareyoufrom win wind window windy winter wish wolf wonderful wood word work world worried write yamanashi zebra ',A={friends:'friend',swim:'swimming',singing:'sing',dancing:'dance',reading:'read',cooking:'cook',sports:'sport',orangejuice:'juice',wave:'ocean'};
+function src(name){var n=A[name]||name;return W.indexOf(' '+n+' ')<0?base+name+'.svg?v=2':base+'words/'+n+'.webp';}
 var css=document.createElement('style');
-css.textContent='img.hpi{display:inline-block!important;width:1.3em!important;height:1.3em!important;min-width:0!important;max-width:none!important;max-height:none!important;margin:0 .05em!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain!important;vertical-align:-.3em!important;position:static!important;float:none!important;pointer-events:none;user-select:none;-webkit-user-select:none}';
+css.textContent='img.hpi{display:inline-block!important;width:1.3em!important;height:1.3em!important;min-width:0!important;max-width:none!important;max-height:none!important;margin:0 .05em!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;object-fit:contain!important;vertical-align:-.3em!important;position:static!important;float:none!important;pointer-events:none;user-select:none;-webkit-user-select:none}img.hpi.hpw{width:max(1.3em,56px)!important;height:max(1.3em,56px)!important;vertical-align:middle!important}';
 (document.head||document.documentElement).appendChild(css);
-function make(name,was){var i=document.createElement('img');i.className='hpi';i.alt='';i.draggable=false;i.src=base+name+'.svg?v=2';if(was)i.onerror=function(){if(i.parentNode)i.parentNode.replaceChild(document.createTextNode(was+'\u200b\u200b'),i);};return i;}
+function make(name,was,word){var i=document.createElement('img');i.className=word?'hpi hpw':'hpi';i.alt='';i.draggable=false;i.src=word?src(name):base+name+'.svg?v=2';if(was)i.onerror=function(){if(i.parentNode)i.parentNode.replaceChild(document.createTextNode(was+'\u200b\u200b'),i);};return i;}
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,SELECT:1,TITLE:1,NOSCRIPT:1,CANVAS:1};
 function text(t){
   var s=t.nodeValue,p=t.parentNode;
@@ -22,7 +28,7 @@ function text(t){
   if(p.nodeType!==1||SKIP[p.nodeName]||p.namespaceURI!=='http://www.w3.org/1999/xhtml'||p.isContentEditable||(p.closest&&p.closest('.no-hpi')))return;
   var f=document.createDocumentFragment(),at=0,m;RE.lastIndex=0;
   while((m=RE.exec(s))){if(m.index>at)f.appendChild(document.createTextNode(s.slice(at,m.index)));
-    f.appendChild(m[1]?make(m[1],''):make(M[m[2].replace(/\uFE0F/g,'').replace(/\uD83C[\uDFFB-\uDFFF]/g,'')],m[2]));at=RE.lastIndex;}
+    f.appendChild(m[1]?make(m[1],'',1):make(M[m[2].replace(/\uFE0F/g,'').replace(/\uD83C[\uDFFB-\uDFFF]/g,'')],m[2]));at=RE.lastIndex;}
   if(at<s.length)f.appendChild(document.createTextNode(s.slice(at)));
   p.replaceChild(f,t);
 }
@@ -36,5 +42,5 @@ walk(document.documentElement);
 /* keep browsers from auto-translating: it changes the English words we teach (tree became car) */
 var h=document.documentElement;h.setAttribute('translate','no');h.classList.add('notranslate');
 if(!document.querySelector('meta[name=google]')){var g=document.createElement('meta');g.name='google';g.content='notranslate';document.head.appendChild(g);}
-window.HPI={map:M,img:make,walk:walk};
+window.HPI={map:M,img:make,walk:walk,src:src};
 })();
