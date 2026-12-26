@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" translate="no">
 <head>
+<script>
+/* First visit: opening → theme song → adventure. Anyone who has played before goes straight to the home page.
+   Test it any time with  ?first  at the end of the address. */
+(function(){
+  var K='hp-welcome',d=document.documentElement,s=null;
+  try{
+    if(/[?&]first\b/.test(location.search)){localStorage.setItem(K,'1');history.replaceState(null,'','/');}
+    s=localStorage.getItem(K);
+    if(!s){s=localStorage.length?'done':'1';localStorage.setItem(K,s);}
+  }catch(e){s='done';}
+  if(s!=='done'){d.classList.add('first');d.setAttribute('data-step',s==='2'?'2':'1');}
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <script src="/icons/icons.js?v=2"></script>
@@ -785,14 +798,46 @@ footer{
  .gsec{display:flex;flex-direction:column;}.gsec .tiles{grid-template-columns:1fr 1fr;flex:1;}
 }
 @media(prefers-reduced-motion:reduce){.tile{transition:none;}}
+
+/* ════════ first visit: one thing at a time ════════ */
+.flow,.flow-next{display:none;}
+.first .page>*{display:none;}
+.first .nhead,.first .flow,.first .page>footer{display:block;}
+.first .flow-next{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 0;}
+.first[data-step="1"] #opening-slot,.first[data-step="2"] #song{display:block;}
+.first .player-slot>section{margin-top:12px;}.first .player-slot .section-heading{display:none;}
+.first .nhead img{height:clamp(104px,15svh,160px);}
+.first #vn-go-portals{display:none;}
+.first[data-step="1"] #flow-go{display:none;}
+.flow ol{list-style:none;display:flex;justify-content:center;gap:clamp(8px,3vw,34px);margin:4px auto 0;padding:0;max-width:760px;}
+.flow li{display:flex;align-items:center;gap:8px;opacity:.55;color:#e3cdf4;}
+.flow i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 1rem/1 'Fredoka',sans-serif;background:#2a1845;border:2px solid #c8a0e0;}
+.flow span{font:700 .92rem/1.25 'Zen Maru Gothic',sans-serif;}.flow small{display:block;font:500 .78rem/1.2 'Fredoka',sans-serif;}
+.first[data-step="1"] .flow li[data-s="1"],.first[data-step="2"] .flow li[data-s="2"]{opacity:1;color:var(--gold-light);}
+.first[data-step="1"] .flow li[data-s="1"] i,.first[data-step="2"] .flow li[data-s="2"] i,.first[data-step="2"] .flow li[data-s="1"] i{background:var(--gold-light);color:#3a2558;border-color:#fff3b0;}
+.flow-go{min-height:64px;padding:9px 34px;border-radius:20px;border:2px solid var(--gold);background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));color:#4a1e08;box-shadow:0 5px 0 #a07820;font:700 1.25rem/1.2 'Zen Maru Gothic',sans-serif;}
+.flow-go small{display:block;font:600 .82rem/1.2 'Fredoka',sans-serif;}
+.flow-skip{min-height:44px;padding:0 18px;background:none;border:0;color:#d9c2ee;text-decoration:underline;font:600 .95rem 'Zen Maru Gothic',sans-serif;}
+@media(max-width:560px){.flow ol{gap:6px;justify-content:space-between;}.flow li{flex:1;flex-direction:column;gap:4px;text-align:center;}.flow span{font-size:.84rem;white-space:nowrap;}}
+.first .vn-stage:not(.theater):not(.big){max-height:max(330px,calc(100svh - 300px));}
+.first .flow-next{margin-top:12px;}.first #song .video-frame-wrap{max-width:max(300px,calc((100svh - 372px)*1.77));margin-left:auto;margin-right:auto;}
+.first .flow-go.wait{filter:saturate(.7);box-shadow:0 5px 0 #a07820;}
+.just-arrived .top{animation:arrive .7s ease both;}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#vn-go-theme{font-size:1rem;padding:12px 20px;background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));color:#4a1e08;border-color:var(--gold);}
 </style>
+<link rel="stylesheet" href="/quest-kit/glow.css?v=1">
 </head>
 <body>
 
 <div class="starfield" id="starfield"></div>
 
 <div class="page">
-  <header class="nhead"><h1><img src="logo.png" alt="Hero's Proof 勇者の証"></h1></header>
+  <header class="nhead"><h1><img src="/assets/logo.webp" alt="Hero's Proof 勇者の証"></h1></header>
+  <!-- first visit only: where you are in the opening → song → adventure path -->
+  <nav class="flow" aria-label="First visit">
+    <ol><li data-s="1"><i>1</i><span>オープニング<small>Opening</small></span></li><li data-s="2"><i>2</i><span>テーマソング<small>Theme Song</small></span></li><li data-s="3"><i>3</i><span>ぼうけん！<small>Adventure</small></span></li></ol>
+  </nav>
   <div class="top">
     <a class="hero" id="hero" href="https://herosproof.com/story-mode/">
       <img class="hero-lumi" src="memory-quest/img/lumi.webp" alt="">
@@ -804,12 +849,12 @@ footer{
         <span class="hero-go" id="hero-go">▶ はじめる<small>START</small></span>
       </span>
     </a>
-    <section class="gsec" aria-label="Games"><h2 class="nh">⚔️ Games<span class="jp">ゲームであそぶ</span></h2><div class="tiles"><a class="tile" style="--c:#c8a0e0" href="https://herosproof.com/word-quest/"><span class="ti">⚔️</span><span class="tt"><b>Word Quest</b><span class="tj">ワードクエスト</span><span class="td"><ruby>正<rt>ただ</rt></ruby>しい<ruby>文字<rt>もじ</rt></ruby>をタップ！</span></span></a><a class="tile" style="--c:#b48af0" href="https://herosproof.com/memory-quest/"><span class="ti">🎴</span><span class="tt"><b>Memory Quest</b><span class="tj">しんけいすいじゃく</span><span class="td">カードをそろえよう</span></span></a><a class="tile" style="--c:#f0a8c0" href="https://herosproof.com/speaking-quest/"><span class="ti">🎤</span><span class="tt"><b>Speaking Quest</b><span class="tj">スピーキング</span><span class="td">ルミと<ruby>英語<rt>えいご</rt></ruby>で<ruby>話<rt>はな</rt></ruby>そう</span></span></a><a class="tile" style="--c:#a0d880" href="https://herosproof.com/typing-quest/"><span class="ti">⌨️</span><span class="tt"><b>Typing Quest</b><span class="tj">タイピング</span><span class="td"><ruby>英語<rt>えいご</rt></ruby>をタイプしよう</span></span></a><a class="tile" style="--c:#f0a090" href="https://herosproof.com/writing-quest/"><span class="ti">✏️</span><span class="tt"><b>Writing Quest</b><span class="tj">ライティング</span><span class="td">ペンや<ruby>指<rt>ゆび</rt></ruby>で<ruby>書<rt>か</rt></ruby>こう</span></span></a><a class="tile" style="--c:#f0b048" href="https://herosproof.com/beat-challenge/"><span class="ti">🥁</span><span class="tt"><b>Beat Challenge</b><span class="tj">ビートチャレンジ</span><span class="td">リズムにのって<ruby>言<rt>い</rt></ruby>おう</span></span></a></div></section>
+    <section class="gsec" aria-label="Games"><h2 class="nh">⚔️ Games<span class="jp">ゲームであそぶ</span></h2><div class="tiles"><a class="tile" style="--c:#c8a0e0" href="https://herosproof.com/word-quest/"><span class="ti">⚔️</span><span class="tt"><b>Word Quest</b><span class="tj">ワードクエスト</span><span class="td"><ruby>正<rt>ただ</rt></ruby>しい<ruby>文字<rt>もじ</rt></ruby>をタップ！</span></span></a><a class="tile" style="--c:#b48af0" data-new href="https://herosproof.com/memory-quest/"><span class="new-tag">NEW!</span><span class="ti">🎴</span><span class="tt"><b>Memory Quest</b><span class="tj">しんけいすいじゃく</span><span class="td">カードをそろえよう</span></span></a><a class="tile" style="--c:#f0a8c0" href="https://herosproof.com/speaking-quest/"><span class="ti">🎤</span><span class="tt"><b>Speaking Quest</b><span class="tj">スピーキング</span><span class="td">ルミと<ruby>英語<rt>えいご</rt></ruby>で<ruby>話<rt>はな</rt></ruby>そう</span></span></a><a class="tile" style="--c:#a0d880" href="https://herosproof.com/typing-quest/"><span class="ti">⌨️</span><span class="tt"><b>Typing Quest</b><span class="tj">タイピング</span><span class="td"><ruby>英語<rt>えいご</rt></ruby>をタイプしよう</span></span></a><a class="tile" style="--c:#f0a090" href="https://herosproof.com/writing-quest/"><span class="ti">✏️</span><span class="tt"><b>Writing Quest</b><span class="tj">ライティング</span><span class="td">ペンや<ruby>指<rt>ゆび</rt></ruby>で<ruby>書<rt>か</rt></ruby>こう</span></span></a><a class="tile" style="--c:#f0b048" href="https://herosproof.com/beat-challenge/"><span class="ti">🥁</span><span class="tt"><b>Beat Challenge</b><span class="tj">ビートチャレンジ</span><span class="td">リズムにのって<ruby>言<rt>い</rt></ruby>おう</span></span></a></div></section>
   </div>
   <section aria-label="Hero School"><h2 class="nh">🏫 Hero School<span class="jp">まなびのエリア</span></h2><div class="tiles four"><a class="tile" style="--c:#f0d060" href="https://herosproof.com/classroom/"><span class="ti">🏫</span><span class="tt"><b>Classroom</b><span class="tj"><ruby>教室<rt>きょうしつ</rt></ruby></span><span class="td"><ruby>文法<rt>ぶんぽう</rt></ruby>とプリント</span></span></a><a class="tile" style="--c:#f0d060" href="https://herosproof.com/library/"><span class="ti">📚</span><span class="tt"><b>Library</b><span class="tj"><ruby>図書室<rt>としょしつ</rt></ruby></span><span class="td">お<ruby>話<rt>はなし</rt></ruby>を<ruby>読<rt>よ</rt></ruby>もう</span></span></a><a class="tile" style="--c:#f0a868" href="https://herosproof.com/characters/"><span class="ti">🎭</span><span class="tt"><b>Characters</b><span class="tj">キャラクター</span><span class="td">なかまを<ruby>見<rt>み</rt></ruby>てみよう</span></span></a><a class="tile" style="--c:#f0a8d0" href="https://herosproof.com/music/"><span class="ti">🎵</span><span class="tt"><b>Music Room</b><span class="tj">ミュージックルーム</span><span class="td"><ruby>歌<rt>うた</rt></ruby>とBGMをきこう</span></span></a></div></section>
   <section class="watch" aria-label="Watch"><h2 class="nh">🎬 Watch<span class="jp"><ruby>見<rt>み</rt></ruby>る・きく</span></h2><div class="tiles two">
-    <a class="pic" href="#opening" style="background-image:url(assets/story_intro_cover.jpg)"><span><b>▶ Story Intro</b>ストーリーのはじまり</span></a>
-    <a class="pic" href="#song" style="background-image:url(assets/mv_poster.jpg)"><span><b>▶ Theme Song</b>テーマソング</span></a></div></section>
+    <a class="pic" href="#opening" style="background-image:url(assets/story_intro_cover.webp)"><span><b>▶ Story Intro</b>ストーリーのはじまり</span></a>
+    <a class="pic" href="#song" style="background-image:url(assets/mv_poster.webp)"><span><b>▶ Theme Song</b>テーマソング</span></a></div></section>
   <section aria-label="Extras"><h2 class="nh">✨ Extras<span class="jp">そのほか</span></h2><div class="tiles two"><a class="tile" style="--c:#e87090" href="https://herosproof.com/message/"><span class="ti">💌</span><span class="tt"><b>Comment Corner</b><span class="tj">コメントコーナー</span><span class="td">メッセージをおくろう</span></span></a><a class="tile" style="--c:#90b8f0" href="https://herosproof.com/sugoroku/"><span class="ti">🎲</span><span class="tt"><b>Sugoroku Companion</b><span class="tj">すごろくアプリ</span><span class="td">ボードゲームといっしょに<ruby>使<rt>つか</rt></ruby>おう</span></span></a></div></section>
   <a class="grown" href="https://herosproof.com/parents/"><b>🎓 おうちの方・先生へ</b><span>小学5・6年生から中学生まで、英語を楽しく学べる無料サイトです。ログインはいりません。<u>くわしく見る →</u></span></a>
   <div class="player-slot" id="opening-slot">  <section class="intro-scene-section" id="opening" aria-label="Interactive intro">
@@ -900,7 +945,7 @@ footer{
 
       <!-- start overlay (also satisfies browser audio policies) -->
       <div class="vn-overlay" id="vn-overlay">
-        <img class="vn-overlay-cover" src="assets/story_intro_cover.jpg" alt=""
+        <img class="vn-overlay-cover" src="assets/story_intro_cover.webp" alt=""
              onerror="this.style.display='none'">
         <span class="vn-overlay-emoji">💜</span>
         <div class="vn-overlay-title">Lumi's Distress Call<br>ルミの<ruby>呼<rt>よ</rt></ruby>びかけ</div>
@@ -930,9 +975,10 @@ footer{
         <div class="subs-jp" id="subs-jp"></div>
         <div class="subs-en" id="subs-en"></div>
       </div>
-      <video class="theme-video" id="theme-video" controls controlsList="nofullscreen" playsinline preload="metadata"
-             poster="assets/mv_poster.jpg">
-        <source src="assets/herosproof_mv.mp4" type="video/mp4" id="mv-source">
+      <video class="theme-video" id="theme-video" controls controlsList="nofullscreen" playsinline preload="none"
+             poster="assets/mv_poster.webp">
+        <source src="assets/herosproof_mv_480.mp4" type="video/mp4" media="(max-width:600px)">
+        <source src="assets/herosproof_mv_720.mp4" type="video/mp4" id="mv-source">
       </video>
       <div class="video-frame-placeholder" id="video-placeholder" style="display:none;">
         <span class="music-note">🎵</span>
@@ -956,6 +1002,10 @@ footer{
 
   </section>
 </div>
+  <div class="flow-next">
+    <button class="flow-go" id="flow-go" type="button">▶ ぼうけんに しゅっぱつ！<small>START THE ADVENTURE</small></button>
+    <button class="flow-skip" id="flow-skip" type="button">とばして ホームへ · Skip to home</button>
+  </div>
   <footer>
     <p class="footer-text">
       Hero's Proof <span><ruby>勇者<rt>ゆうしゃ</rt></ruby>の<ruby>証<rt>あかし</rt></ruby></span><br>
@@ -1042,55 +1092,55 @@ if(location.search.indexOf('debug')>-1){(function(){
 ═════════════════════════════════════════════ */
 const VN_PATH='assets/intro/';
 const VN_SCENES=[
-  {id:'s01',num:1,bg:'classroom_bg.jpg',zoom:true,portrait:'lumi_pleading.png',centered:true,lines:[
+  {id:'s01',num:1,bg:'classroom_bg.webp',zoom:true,portrait:'lumi_pleading.webp',centered:true,lines:[
     {en:'Hey…',jp:'ねえ…'},
     {en:'Can anyone hear me?',jp:'誰か聞こえますか？'},
     {en:'I need help!',jp:'助けて！'},
     {en:'My world is in danger!',jp:'私の世界が危ない！'}]},
-  {id:'s02',num:2,bg:'magic_communication_space.jpg',portrait:'lumi_troubled.png',centered:true,lines:[
+  {id:'s02',num:2,bg:'magic_communication_space.webp',portrait:'lumi_troubled.webp',centered:true,lines:[
     {en:'Hello!',jp:'こんにちは！'},
     {en:"I'm a mage from another world.",jp:'異世界の魔法使いです。'}]},
-  {id:'s03',num:3,bg:'magic_communication_space.jpg',portrait:'lumi_full.png',fullbody:true,lines:[
+  {id:'s03',num:3,bg:'magic_communication_space.webp',portrait:'lumi_full.webp',fullbody:true,lines:[
     {en:'My name is Lumi.',jp:'私の名前はルミ。'}]},
-  {id:'s04',num:4,bg:'magic_communication_space.jpg',portrait:'lumi_tehepero.png',centered:true,
-   bgSwap:{img:'lltw_reveal.jpg',delay:3000,sfx:'sparkle_chime'},lines:[
+  {id:'s04',num:4,bg:'magic_communication_space.webp',portrait:'lumi_tehepero.webp',centered:true,
+   bgSwap:{img:'lltw_reveal.webp',delay:3000,sfx:'sparkle_chime'},lines:[
     {en:"Maybe you've seen me somewhere… maybe in a book?",jp:'もしかしたら、どこかで見たことがあるかも…本の中とか？'}]},
-  {id:'s05',num:5,bg:'magic_communication_space.jpg',portrait:'lumi_2.png',centered:true,lines:[
+  {id:'s05',num:5,bg:'magic_communication_space.webp',portrait:'lumi_2.webp',centered:true,lines:[
     {en:"I've been studying magic really, really hard!",jp:'魔法をすごく頑張って勉強してきたんだ！'}]},
-  {id:'s06',num:6,bg:'magic_communication_space.jpg',portrait:'lumi_troubled.png',centered:true,lines:[
+  {id:'s06',num:6,bg:'magic_communication_space.webp',portrait:'lumi_troubled.webp',centered:true,lines:[
     {en:'But I made a big mistake during an experiment… Can you help me?',jp:'でも、実験で大きな失敗をしちゃって…助けてくれませんか？'}]},
-  {id:'s07',num:7,bg:'broken_world_bg.jpg',portrait:'lumi_troubled.png',centered:true,lines:[
+  {id:'s07',num:7,bg:'broken_world_bg.webp',portrait:'lumi_troubled.webp',centered:true,lines:[
     {en:'Four cracks opened across my world!',jp:'世界中に四つのひびが開いてしまったの！',sfx:'crack_break'},
     {en:'Everyone is acting strange… Only heroes can fix this!',jp:'みんな様子がおかしくなってる…これを直せるのはヒーローだけなの！'}]},
-  {id:'s08',num:8,bg:'magic_communication_space.jpg',portrait:'lumi_pleading.png',centered:true,
+  {id:'s08',num:8,bg:'magic_communication_space.webp',portrait:'lumi_pleading.webp',centered:true,
    choice:{yes:'s09',no:'s08b'},lines:[
     {en:'Will you help me?',jp:'私を助けてくれませんか？'}]},
-  {id:'s08b',num:8,bg:'magic_communication_space.jpg',portrait:'lumi_pleading.png',centered:true,
+  {id:'s08b',num:8,bg:'magic_communication_space.webp',portrait:'lumi_pleading.webp',centered:true,
    choice:{yes:'s09',no:'s08b'},lines:[
     {en:'Will you PLEASE help me?',jp:'どうか、私を助けてくれませんか？'}]},
-  {id:'s09',num:9,bg:'magic_communication_space.jpg',portrait:'lumi_happy.png',centered:true,lines:[
+  {id:'s09',num:9,bg:'magic_communication_space.webp',portrait:'lumi_happy.webp',centered:true,lines:[
     {en:'Thank you… thank you so much!',jp:'ありがとうございます…本当にありがとう！'}]},
-  {id:'s10',num:10,bg:'magic_communication_space.jpg',portrait:'lumi_neutral.png',centered:true,lines:[
+  {id:'s10',num:10,bg:'magic_communication_space.webp',portrait:'lumi_neutral.webp',centered:true,lines:[
     {en:'Before I bring you here, I need to create an anchor!',jp:'こちらへ呼ぶ前に、まず「錨（いかり）」を作らないと！',sfx:'anchor_hum'}]},
-  {id:'s11',num:11,bg:'summoning_circle_bg.jpg',lines:[
+  {id:'s11',num:11,bg:'summoning_circle_bg.webp',lines:[
     {en:'Perfect! The magic circle is complete!',jp:'完璧！魔法陣が完成した！',sfx:'magic_circle_complete'}]},
-  {id:'s12',num:12,bg:'summoning_circle_bg.jpg',portrait:'lumi_happy.png',lines:[
+  {id:'s12',num:12,bg:'summoning_circle_bg.webp',portrait:'lumi_happy.webp',lines:[
     {en:"Now… Let's go!",jp:'さあ…行こう！'}]},
   /* ── hero transformation (silent) ── */
-  {id:'s13',num:13,white:true,center:'student_heroes.png',lines:[{en:'',jp:''}]},
-  {id:'s15',num:15,white:true,center:'heroes.png',flashIn:true,flashSfx:'whoosh_transform',lines:[{en:'',jp:''}]},
+  {id:'s13',num:13,white:true,center:'student_heroes.webp',lines:[{en:'',jp:''}]},
+  {id:'s15',num:15,white:true,center:'heroes.webp',flashIn:true,flashSfx:'whoosh_transform',lines:[{en:'',jp:''}]},
   /* ── arrival ── */
-  {id:'s17',num:17,bg:'broken_world_bg.jpg',portrait:'lumi.png',flashIn:true,flashSfx:'portal_open',lines:[
+  {id:'s17',num:17,bg:'broken_world_bg.webp',portrait:'lumi.webp',flashIn:true,flashSfx:'portal_open',lines:[
     {en:'Welcome to my world! These are the four areas: Castle, Forest, Mountain, and Sky!',jp:'私の世界へようこそ！ここには「城」「森」「山」「空」の四つのエリアがあるの！'}]},
-  {id:'s18',num:18,bg:'broken_world_bg.jpg',portrait:'lumi_neutral.png',lines:[
+  {id:'s18',num:18,bg:'broken_world_bg.webp',portrait:'lumi_neutral.webp',lines:[
     {en:'To seal the cracks, I need five magic crystals.',jp:'ひびを封じるには、五つの魔法の水晶が必要なの。'}]},
-  {id:'s19',num:19,bg:'broken_world_bg.jpg',portrait:'lumi.png',lines:[
+  {id:'s19',num:19,bg:'broken_world_bg.webp',portrait:'lumi.webp',lines:[
     {en:'I already have the purple crystal!',jp:'紫の水晶はもう私が持ってる！'}]},
-  {id:'s20',num:20,bg:'boss_silhouette.jpg',lines:[
+  {id:'s20',num:20,bg:'boss_silhouette.webp',lines:[
     {en:"You must find the other four. Each area's guardian protects one.",jp:'残りの四つを見つけて。各エリアの守護者が一つずつ守っているの！'}]},
-  {id:'s21',num:21,bg:'npc_montage.jpg',portrait:'lumi_happy.png',lines:[
+  {id:'s21',num:21,bg:'npc_montage.webp',portrait:'lumi_happy.webp',lines:[
     {en:"You'll meet many people along the way.",jp:'旅の途中で、たくさんの人たちと出会うよ。'}]},
-  {id:'s22',num:22,bg:'broken_world_bg.jpg',portrait:'lumi_laugh.png',fadeWhiteAfter:true,lines:[
+  {id:'s22',num:22,bg:'broken_world_bg.webp',portrait:'lumi_laugh.webp',fadeWhiteAfter:true,lines:[
     {en:'Work together, heroes! Are you ready?',jp:'力を合わせてね、ヒーローたち！準備はいい？'},
     {en:"Let's… GO!!",jp:'それじゃ…レッツゴー！！',sfx:'victory_fanfare'}]},
 ];
@@ -1222,6 +1272,17 @@ const VN_SCENES=[
     if(s.portrait)(new Image()).src=VN_PATH+'char/'+s.portrait;
     if(s.center)(new Image()).src=VN_PATH+'img/'+s.center;
     if(s.bgSwap)(new Image()).src=VN_PATH+'bg/'+s.bgSwap.img;
+    if(s.cornerPortrait)(new Image()).src=VN_PATH+'char/'+s.cornerPortrait;
+  }
+  /* fetch the next few scenes and the next voice line early, so slow connections keep up */
+  const voiceSeen={};
+  function preloadAhead(i){
+    for(let k=1;k<=4;k++)preload(i+k);
+    const n=steps[i+1];if(!n||!(n.en||n.jp))return;
+    const src=VN_PATH+'voice/'+(voiceMode==='jp'?'jp':'en')+'/'+n.voiceKey+'.mp3?v=2';
+    if(!voiceSeen[src]){voiceSeen[src]=1;fetch(src).then(r=>r.blob()).catch(()=>{});}
+    /* near the end: start fetching the theme song, which comes next */
+    if(steps[i].num>=16){const v=document.getElementById('theme-video');if(v&&v.preload!=='auto')v.preload='auto';}
   }
   /* Pin the portrait to the REAL top edge of the dialogue box, measured
      live. This is the reliable fix: the box height changes a lot (long
@@ -1316,7 +1377,7 @@ const VN_SCENES=[
     /* nav state */
     prevBtn.classList.toggle('off',history.length===0);
     fwdBtn.classList.toggle('off',false);
-    preload(i+1);
+    preloadAhead(i);
   }
   function goTo(i,push){
     if(push&&idx>=0)history.push(idx);
@@ -1336,7 +1397,8 @@ const VN_SCENES=[
   }
   function finishIntro(){
     clearAutoTimer();stopAudio();
-    try{localStorage.setItem('hp-home-intro-done','1');}catch(e){} /* remembered → slim replay card on future visits */
+    try{localStorage.setItem('hp-home-intro-done','1');}catch(e){}
+    if(window.hpFlow)hpFlow.seen(); /* remembered → slim replay card on future visits */
     if(reduceMotion){endPanel.classList.add('show');return;}
     busy=true;flashEl.classList.add('on');
     setTimeout(()=>{
@@ -1457,9 +1519,12 @@ const VN_SCENES=[
   /* anime flow: intro → straight into the OP (theme song) */
   $('vn-go-theme').addEventListener('click',()=>{
     theaterOff();
+    if(window.hpFlow)hpFlow.go(2);
+    const tv=document.getElementById('theme-video');if(tv)tv.play().catch(()=>{});
     const go=()=>{
       const el=document.querySelector('.music-video-section');
-      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+      if(document.documentElement.classList.contains('first'))window.scrollTo(0,0);
+      else if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
     };
     const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
     if(fsEl&&document.exitFullscreen){document.exitFullscreen().then(()=>setTimeout(go,300)).catch(go);}
@@ -1531,6 +1596,8 @@ const VN_SCENES=[
   });
 
   refreshLangUI();
+  /* the first scenes load while the START screen is showing */
+  window.addEventListener('load',()=>{if(document.documentElement.classList.contains('first')){preload(0);preloadAhead(0);}});
 
   /* ── repeat visitors: collapse the intro into a slim replay card ── */
   (function(){
@@ -1695,6 +1762,30 @@ if ('serviceWorker' in navigator) {
       else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();
     }
   });
+})();
+</script>
+<script>
+/* first-visit path */
+(function(){
+  var K='hp-welcome',d=document.documentElement,v=document.getElementById('theme-video'),go=document.getElementById('flow-go');
+  function save(x){try{localStorage.setItem(K,x)}catch(e){}}
+  function finish(){
+    if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+    if(v)v.pause();save('done');d.classList.remove('first');d.removeAttribute('data-step');
+    document.body.classList.add('just-arrived');window.scrollTo(0,0);
+  }
+  window.hpFlow={
+    seen:function(){if(d.classList.contains('first'))save('2');},
+    go:function(n){if(!d.classList.contains('first'))return;save(String(n));d.setAttribute('data-step',n);window.scrollTo(0,0);}
+  };
+  go.addEventListener('click',finish);
+  document.getElementById('flow-skip').addEventListener('click',function(){
+    document.querySelectorAll('.vn-stage.theater').forEach(function(e){e.classList.remove('theater','big')});document.body.classList.remove('no-scroll');
+    /* silence the opening if it is mid-line */
+    if(d.getAttribute('data-step')==='1'){save('done');location.replace('/');return;}
+    finish();
+  });
+  if(v)v.addEventListener('ended',function(){if(d.classList.contains('first'))go.scrollIntoView({behavior:'smooth',block:'center'});});
 })();
 </script>
 <script>

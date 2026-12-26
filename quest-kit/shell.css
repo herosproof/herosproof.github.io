@@ -31,10 +31,10 @@ a.title-link{display:contents;}
 
 /* ── how to play: short cards instead of a long list ── */
 .how{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-.how>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:11px 8px;border-radius:16px;background:rgba(245,238,220,.95);color:#1e1235;}
+.how>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:11px 8px;border-radius:14px;background:rgba(20,12,38,.45);color:#f8f0dc;}
 .how i{font-style:normal;font-size:1.6rem;line-height:1.1;}
 .how b{font:700 .98rem/1.25 'Fredoka',sans-serif;}
-.how span{font:500 .86rem/1.8 'Zen Maru Gothic',sans-serif;color:#5c2810;}
+.how span{font:500 .86rem/1.8 'Zen Maru Gothic',sans-serif;color:#dcc6f0;}
 .how rt{font-size:.58em;opacity:1;}
 
 /* ── playing: the game gets the whole screen ── */
@@ -48,3 +48,6 @@ a.title-link{display:contents;}
   .subtitle{grid-row:1/3;font-size:1.2rem!important;}
   .how{grid-template-columns:repeat(3,1fr);gap:12px;}
 }
+
+/* light answer keys press like real buttons */
+.hp-shell .q-opt{border-bottom-width:4px;}
