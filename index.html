@@ -819,7 +819,11 @@ footer{
 .flow-go small{display:block;font:600 .82rem/1.2 'Fredoka',sans-serif;}
 .flow-skip{min-height:44px;padding:0 18px;background:none;border:0;color:#d9c2ee;text-decoration:underline;font:600 .95rem 'Zen Maru Gothic',sans-serif;}
 @media(max-width:560px){.flow ol{gap:6px;justify-content:space-between;}.flow li{flex:1;flex-direction:column;gap:4px;text-align:center;}.flow span{font-size:.84rem;white-space:nowrap;}}
-.first .vn-stage:not(.theater):not(.big){max-height:max(330px,calc(100svh - 300px));}
+/* the START screen always fits: no heart, picture sized to the room left, stage never shorter than its contents */
+#vn-overlay .vn-overlay-emoji{display:none;}
+#vn-overlay .vn-overlay-cover{max-height:170px;width:auto;max-width:78%;object-fit:contain;}
+.vn-stage:not(.theater):not(.big){min-height:430px;}
+.first .vn-stage:not(.theater):not(.big){aspect-ratio:auto;max-height:none;height:clamp(430px,calc(100svh - 300px),560px);}
 .first .flow-next{margin-top:12px;}.first #song .video-frame-wrap{max-width:max(300px,calc((100svh - 372px)*1.77));margin-left:auto;margin-right:auto;}
 .first .flow-go.wait{filter:saturate(.7);box-shadow:0 5px 0 #a07820;}
 .just-arrived .top{animation:arrive .7s ease both;}
