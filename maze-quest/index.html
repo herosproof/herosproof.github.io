@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<script src="/icons/icons.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maze Quest · めいろの ぼうけん — Hero's Proof</title>
+<meta name="description" content="Run through the foggy maze to the right answer. きりのめいろで、正しい答えまで走ろう！">
+<meta name="theme-color" content="#3a2558">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/quest-kit/kit.css?v=2">
+<link rel="stylesheet" href="/quest-kit/quest.css?v=1">
+<link rel="stylesheet" href="/quest-kit/shell.css?v=2">
+<link rel="stylesheet" href="/quest-kit/glow.css?v=1">
+<style>
+#game{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+#key{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%}
+#key button{min-height:46px;border:2px solid var(--c);border-radius:14px;background:var(--paper),linear-gradient(150deg,#fffaf0,#f3e5c4);display:flex;align-items:center;gap:6px;padding:4px 8px;font:600 .95rem/1.15 Fredoka,sans-serif;color:#3a2558;text-align:left;box-shadow:0 3px 8px rgba(15,0,40,.4)}
+#key.long{grid-template-columns:1fr}#key.long button{min-height:44px;font-size:1.08rem;padding:4px 12px}
+.gem{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:700 1rem/28px Fredoka,sans-serif;text-align:center;box-shadow:inset 0 -3px 5px rgba(0,0,0,.25)}
+#field{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:20px;border:4px solid #f0d060;box-shadow:0 0 0 3px #5c2810,0 12px 36px rgba(10,0,30,.6);overflow:hidden;background:#2a1150}
+#field canvas{position:absolute;inset:0}
+#field>div{position:absolute;left:0;top:0;width:var(--s);height:var(--s);display:grid;place-items:center;will-change:transform}
+.goal b{width:86%;height:86%;border-radius:28%;background:#fffaf0;border:3px solid var(--c);box-shadow:0 0 14px var(--c);display:grid;place-items:center;position:relative;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+.goal b img{width:84%;height:84%}.goal b.t{background:var(--c);color:#fff;font:700 calc(var(--s)*.5)/1 Fredoka,sans-serif;border-radius:50%}
+.goal i{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font:700 .78rem/20px Fredoka,sans-serif;text-align:center}
+.goal.no{opacity:.28;filter:grayscale(1)}.goal.no b{animation:none}
+.lampy img{width:62%;filter:drop-shadow(0 0 8px #ffe680);animation:beat 1.1s infinite}
+#hero img{width:80%;height:80%;border-width:2px;object-position:50% 20%;box-shadow:0 0 0 2px #5c2810,0 0 0 4px rgba(255,230,120,.5),0 0 16px #ffe680}
+#field #hero{box-shadow:none}
+#hero.hurt{animation:blink .25s 6}@keyframes blink{50%{opacity:.25}}
+.fog svg{width:84%;height:84%;filter:drop-shadow(0 0 7px rgba(170,90,255,.9));animation:sway 1.5s ease-in-out infinite}
+@keyframes sway{50%{transform:translateY(-3px) scale(1.06,.96)}}
+.fog.ice{filter:hue-rotate(-70deg) brightness(1.5);opacity:.75}.fog.ice svg{animation:none}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:440px}
+#pad button{height:58px;border-radius:18px;border:2px solid #d9a93a;background:linear-gradient(#5a3590,#331a60);color:#ffe680;font:700 1.5rem/1 Fredoka,sans-serif;touch-action:none;box-shadow:0 4px 0 #1e0d3c;display:grid;place-items:center}
+#pad button:active,#pad button.on{transform:translateY(3px);box-shadow:0 1px 0 #1e0d3c;background:linear-gradient(#8a5ad0,#5a3590)}
+#pad svg{width:30px;height:30px}
+.tool{padding:4px 12px}#tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.heroes{grid-template-columns:1fr 1fr!important}.heroes .opt img{width:84px;height:84px;margin:2px auto 6px;display:block}
+@media(max-height:680px) and (max-width:700px){.tip{height:70px}.tip img{height:80px;width:80px}.tip>div{min-height:56px;margin-bottom:4px;padding:5px 12px}#pad button{height:50px}#key.long{gap:5px}#key.long button{min-height:38px;font-size:1rem;padding:2px 10px}.tool{min-height:42px}}
+@media(max-height:600px) and (max-width:700px){#key.long button{min-height:32px}.gem{width:24px;height:24px;line-height:24px}#pad button{height:46px}}
+@media(max-width:420px){#hearts{font-size:.95rem;letter-spacing:0}}
+@media(min-width:760px) and (orientation:landscape) and (max-height:900px){#play{width:100%;max-width:1080px}#game{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;column-gap:22px;align-items:start;justify-items:center}#field{grid-row:1/4}#key{grid-template-columns:1fr}#pad{align-self:end;grid-template-columns:repeat(3,1fr);max-width:300px}#pad button{height:74px}#pad [data-d=up]{grid-area:1/2}#pad [data-d=left]{grid-area:2/1}#pad [data-d=down]{grid-area:2/2}#pad [data-d=right]{grid-area:2/3}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div><canvas id="dust" aria-hidden="true"></canvas>
+<main class="wrap" id="title">
+  <a class="hp-home" href="/" aria-label="Home / ホーム">🏠<span class="w">ホーム</span></a>
+  <a class="hero" href="/" aria-label="Hero's Proof home">
+    <img class="logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><img class="ring" src="/memory-quest/img/circle.webp" alt="">
+    <span class="pg" style="left:5%;top:35%;--r:-14deg;--t:7s">🐱</span><span class="pg" style="right:5%;top:31%;--r:12deg;--t:8.5s;--dl:-3s">⭐</span><span class="pg" style="left:13%;top:63%;--r:9deg;--t:6.4s;--dl:-2s;--z:3">🗺️</span><span class="pg" style="right:10%;top:60%;--r:-10deg;--t:7.6s;--dl:-5s;--z:3">🔑</span>
+    <img class="lumi" src="/memory-quest/img/lumi.webp" alt="Lumi">
+    <div class="ttl"><h1>MAZE QUEST</h1><div class="jp">めいろの ぼうけん</div></div>
+  </a>
+  <div class="say"><div><b>The maze is full of fog! Run to the right answer, and don't let the fog monsters catch you!</b><div class="jp" data-ruby>めいろが きりで いっぱい！正(ただ)しい答(こた)えまで走(はし)って！モンスターに つかまらないでね。</div></div></div>
+  <section class="sec"><h2>Your Hero<span class="jp" data-ruby>きみの ヒーロー</span></h2><div class="opts heroes" id="o-hero"></div></section>
+  <section class="sec"><h2>Questions<span class="jp" data-ruby>どの しつもんにする？</span></h2><div class="opts" id="o-lv"></div></section>
+  <section class="sec"><h2>Fog monsters<span class="jp" data-ruby>きりの モンスター</span></h2><div class="opts" id="o-sp"></div></section>
+
+  <div class="row" id="snd"></div>
+  <a class="ghost" href="/">🏠 Home / ホーム</a>
+  <footer>Hero's Proof 勇者の証<br>Made with 💜 for English learners, Grade 5 and up</footer>
+  <div class="dock"><div class="best" id="best"></div><button class="btn" id="go">START<span class="jp">はじめる</span></button></div>
+</main>
+<main class="wrap" id="play" hidden>
+  <div class="bar"><button class="ghost" id="quit" aria-label="Quit やめる">✕</button><div class="pips" id="pips" role="status"></div><span class="hearts" id="hearts" role="img"></span></div>
+  <div class="tip" aria-live="polite"><img id="pl" alt=""><div><b id="pe"></b><div class="jp" id="pj"></div></div></div>
+  <div id="game">
+    <div id="key"></div>
+    <div id="field" role="application" aria-label="Maze. Use the arrow keys."></div>
+    <div id="tools"><button class="tool" id="hear">🔊 Listen</button><button class="tool" id="hint">💡 日本語</button></div>
+    <div id="pad" aria-label="Move"></div>
+  </div>
+  <div class="panel" id="panel" hidden></div>
+</main>
+<script src="/maze-quest/questions.js?v=1"></script>
+<script src="/quest-kit/kit.js?v=4"></script>
+<script src="/quest-kit/quest.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const{$,ruby,shuffle,store,sfx,lumi}=HP,Q=HPQ;
+const HEROES=[['boy','','Boy Hero','ヒーロー'],['girl','','Girl Hero','ヒーロー']];
+const LV=[['words','🐱','Find it!','えで さがそう'],['ask','🏫','Where? Who?','どこ？ だれ？'],['talk','💬','Good answers','中学(ちゅうがく) 文(ぶん)で こたえる']];
+const SP=[['slow','🐢','Slow','ゆっくり'],['mid','🐰','Normal','ふつう'],['fast','⚡','Fast','はやい']];
+const SPEED={slow:{hero:3.3,fog:1.15,n:1,smart:.25,hearts:5},mid:{hero:3.7,fog:1.9,n:2,smart:.6,hearts:4},fast:{hero:4.2,fog:2.75,n:3,smart:.8,hearts:3}};
+const ROUNDS=8,AREAS=['castle','castle','forest','forest','mountain','mountain','sky','sky'],COL=['#d8467a','#2f7fd0','#2f9a58'];
+const WALL={castle:['#6b4a78','#c9a6d8'],forest:['#2f5a2a','#86c45a'],mountain:['#5a3a34','#d08a5a'],sky:['#4a6fb0','#dcecff']},FLOOR={castle:'rgba(255,238,222,.80)',forest:'rgba(228,244,196,.80)',mountain:'rgba(255,226,196,.80)',sky:'rgba(226,240,255,.84)'};
+const DIR={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
+const cfg=Object.assign({hero:'girl',lv:'words',sp:'slow'},store.get('hp-maze-cfg',{}));
+let G=null;
+const bestKey=()=>'hp-maze-best-'+cfg.lv+'-'+cfg.sp;
+function draw(){
+  Q.opts($('o-hero'),HEROES,cfg,'hero',draw);$('o-hero').querySelectorAll('.opt').forEach(b=>b.insertAdjacentHTML('afterbegin',`<img class="face-ring" src="/quest-kit/face/${b.dataset.v}.webp" alt="">`));
+  Q.opts($('o-lv'),LV,cfg,'lv',draw);Q.opts($('o-sp'),SP,cfg,'sp',draw);
+  const b=store.get(bestKey(),0);$('best').hidden=!b;$('best').textContent=b?'🏆 Best: '+'⭐'.repeat(b):'';store.set('hp-maze-cfg',cfg);Q.ahead('castle');
+}
+/* ── the maze: carve every room, then open the dead ends so there is always another way round ── */
+function carve(w,h){
+  const open=Array.from({length:w*h},()=>new Set()),seen=new Set([0]),st=[0],nb=i=>{const x=i%w,y=i/w|0;return[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>x+a>=0&&x+a<w&&y+b>=0&&y+b<h?i+a+b*w:-1).filter(j=>j>=0);};
+  const link=(a,b)=>{open[a].add(b);open[b].add(a);};
+  while(st.length){const c=st[st.length-1],n=nb(c).filter(j=>!seen.has(j));if(!n.length){st.pop();continue;}const j=Q.any(n);link(c,j);seen.add(j);st.push(j);}
+  for(let i=0;i<w*h;i++)if(open[i].size<2){const n=nb(i).filter(j=>!open[i].has(j));n.sort((a,b)=>open[a].size-open[b].size);link(i,n[0]);}
+  return open;
+}
+/* shortest way from a to b, walking around the cells in "avoid" */
+function path(a,b,avoid){const from={[a]:a},q=[a];while(q.length){const c=q.shift();if(c===b)break;for(const n of G.open[c])if(!(n in from)&&(n===b||!avoid||!avoid.has(n))){from[n]=c;q.push(n);}}if(!(b in from))return null;const p=[];for(let c=b;c!==a;c=from[c])p.unshift(c);return p;}
+function begin(){
+  const S=SPEED[cfg.sp];
+  Q.enter('castle',.09);$('pad').innerHTML=[['left','M20 5L9 16l11 11'],['up','M5 20L16 9l11 11'],['down','M5 12l11 11 11-11'],['right','M12 5l11 11-11 11']].map(d=>`<button data-d="${d[0]}" aria-label="${d[0]}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="${d[1]}"/></svg></button>`).join('');
+  G={S,qs:shuffle(MAZE_Q[cfg.lv]).slice(0,ROUNDS),i:0,hearts:S.hearts,wrong:0,hits:0,miss:[],on:true,run:false};
+  next();
+}
+function next(){
+  const q=G.qs[G.i],area=AREAS[G.i];G.q=q;G.area=area;Q.scene(area);if(AREAS[G.i+1])Q.ahead(AREAS[G.i+1]);
+  Q.pips($('pips'),G.i,ROUNDS);Q.hearts($('hearts'),G.hearts,G.S.hearts);
+  G.ans=shuffle([2,3,4]).map((k,i)=>{const a=q[k],p=cfg.lv==='talk'?null:a.split(':');return{ok:k===2,ic:p&&p[0],t:p?p[1]:a,c:COL[i],l:'ABC'[i]};});
+  const long=G.ans.some(a=>!a.ic);$('key').className=long?'long':'';$('key').innerHTML=G.ans.map((a,i)=>`<button data-i="${i}" style="--c:${a.c}"><span class="gem">${a.l}</span>${HP.esc(a.t)}</button>`).join('');
+  G.jp=cfg.sp==='slow'&&cfg.lv!=='talk';ask('neutral');layout(true);
+  G.run=false;const g=G;clearTimeout(G.w);G.w=setTimeout(()=>{if(G===g){G.run=true;Q.tts(q[0]);}},HP.calm?300:900);
+}
+function ask(face){Q.tip(face,G.q[0],G.jp?G.q[1]:'');$('pj').hidden=!G.jp;}
+/* choose a maze that fits this screen */
+function layout(fresh){
+  const land=matchMedia('(min-width:760px) and (orientation:landscape) and (max-height:900px)').matches,F=$('field');
+  const W=land?Math.min(640,innerWidth*.58):Math.min(676,document.querySelector('#play').clientWidth-8);
+  const oh=q=>document.querySelector(q).offsetHeight,used=land?160:oh('#key')+oh('.tip')+oh('.bar')+oh('#pad')+oh('#tools')+66,H=Math.max(180,innerHeight-used);
+  let s;
+  if(fresh){const w=W>520?9:7;s=W/w;let h=Math.floor(H/s);if(h<6){h=6;}h=Math.min(h,9);G.w0=w;G.h0=h;}
+  s=Math.floor(Math.min(W/G.w0,Math.max(H/G.h0,30)));G.s=s;
+  F.style.width=s*G.w0+8+'px';F.style.height=s*G.h0+8+'px';F.style.setProperty('--s',s+'px');
+  if(fresh)fill();paint();place();
+}
+function fill(){
+  const w=G.w0,h=G.h0;G.open=carve(w,h);const c=[0,w-1,w*(h-1),w*h-1],start=c.splice(Math.floor(Math.random()*4),1)[0];
+  const sp=shuffle(c);G.ans.forEach((a,i)=>{a.cell=sp[i];a.off=false;});
+  G.hero={c:start,to:start,t:0,want:null,path:[],start};
+  const far=[];for(let i=0;i<w*h;i++){const d=dist(i,start);if(d>=Math.min(5,(w+h)/2-2)&&!sp.includes(i))far.push(i);}
+  G.fog=shuffle(far).slice(0,G.S.n).map(i=>({c:i,to:i,t:0,home:i,prev:-1}));
+  const mid=[];for(let i=0;i<w*h;i++)if(i!==start&&!sp.includes(i)&&!G.fog.some(f=>f.c===i)&&dist(i,start)>2)mid.push(i);G.lamp=Q.any(mid);G.ice=0;G.safe=0;
+  $('field').innerHTML='<canvas></canvas>'+G.ans.map((a,i)=>`<div class="goal" data-g="${i}" style="--c:${a.c}">${a.ic?`<b><img src="/icons/${a.ic}.svg" alt="${a.t}" draggable="false"><i>${a.l}</i></b>`:`<b class="t">${a.l}</b>`}</div>`).join('')
+    +`<div class="lampy" id="lampy"><img src="/icons/lamp.svg" alt="Lamp" draggable="false"></div>`+G.fog.map((_,i)=>`<div class="fog" id="fog${i}"><svg viewBox="0 0 64 64"><path d="M32 5C16 5 9 18 9 31v24c0 4 4 5 7 2 3-3 6-3 8 0s6 3 8 0 6-3 8 0 5 3 8 0 7 2 7-2V31C55 18 48 5 32 5z" fill="#5d3a9c" stroke="#2a1150" stroke-width="3"/><path d="M16 27c2-9 9-13 14-14" stroke="#b48af0" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="23" cy="31" rx="5" ry="6.5" fill="#ffe680"/><ellipse cx="41" cy="31" rx="5" ry="6.5" fill="#ffe680"/><circle cx="24" cy="32" r="2.3" fill="#2a1150"/><circle cx="40" cy="32" r="2.3" fill="#2a1150"/><path d="M26 44q6 5 12 0" stroke="#2a1150" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>`).join('')
+    +`<div id="hero"><img class="face-ring" src="/quest-kit/face/${cfg.hero}.webp" alt="Hero" draggable="false"></div>`;
+}
+const dist=(a,b)=>Math.abs(a%G.w0-b%G.w0)+Math.abs((a/G.w0|0)-(b/G.w0|0));
+function paint(){
+  const s=G.s,w=G.w0,h=G.h0,d=Math.min(2,devicePixelRatio||1),c=$('field').querySelector('canvas');c.width=s*w*d;c.height=s*h*d;c.style.width=s*w+'px';c.style.height=s*h+'px';const x=c.getContext('2d');x.scale(d,d);
+  x.fillStyle=FLOOR[G.area];x.fillRect(0,0,s*w,s*h);x.fillStyle='rgba(120,70,30,.10)';for(let i=0;i<w*h;i++)if((i%w+(i/w|0))%2)x.fillRect(i%w*s,(i/w|0)*s,s,s);
+  const L=[];for(let y=0;y<h;y++)for(let X=0;X<w;X++){const i=y*w+X;if(X<w-1&&!G.open[i].has(i+1))L.push([X+1,y,X+1,y+1]);if(y<h-1&&!G.open[i].has(i+w))L.push([X,y+1,X+1,y+1]);}
+  x.lineCap='round';for(const[col,lw,o]of[['rgba(30,10,50,.35)',s*.2,3],[WALL[G.area][0],s*.19,0],[WALL[G.area][1],s*.085,-s*.025]]){x.strokeStyle=col;x.lineWidth=lw;x.beginPath();for(const l of L){x.moveTo(l[0]*s,l[1]*s+o);x.lineTo(l[2]*s,l[3]*s+o);}x.stroke();}
+}
+const put=(e,o)=>{const w=G.w0,s=G.s,ax=o.c%w,ay=o.c/w|0,bx=o.to%w,by=o.to/w|0;o.x=ax+(bx-ax)*o.t;o.y=ay+(by-ay)*o.t;e.style.transform=`translate(${o.x*s}px,${o.y*s}px)`;};
+function place(){G.ans.forEach((a,i)=>put($('field').querySelector(`[data-g="${i}"]`),{c:a.cell,to:a.cell,t:0}));if(G.lamp>=0)put($('lampy'),{c:G.lamp,to:G.lamp,t:0});put($('hero'),G.hero);G.fog.forEach((f,i)=>put($('fog'+i),f));}
+/* ── moving ── */
+const step=(c,d)=>{const x=c%G.w0+DIR[d][0],y=(c/G.w0|0)+DIR[d][1];if(x<0||y<0||x>=G.w0||y>=G.h0)return-1;const n=y*G.w0+x;return G.open[c].has(n)?n:-1;};
+function steer(d){if(!G||!G.on)return;const h=G.hero;h.path=[];h.want=d;
+  if(h.t>0&&h.t<1&&h.dir&&DIR[d][0]===-DIR[h.dir][0]&&DIR[d][1]===-DIR[h.dir][1]){[h.c,h.to]=[h.to,h.c];h.t=1-h.t;h.dir=d;}}
+function goTo(cell){const h=G.hero,from=h.to,av=new Set(G.ans.filter(a=>a.cell!==cell).map(a=>a.cell));const p=cell===from?[]:path(from,cell,av)||[];h.want=null;h.path=p;}
+function heroNext(h){
+  if(h.path.length){h.to=h.path.shift();h.dir=null;return;}
+  let n=h.want?step(h.c,h.want):-1;if(n>=0){h.dir=h.want;h.to=n;return;}
+  if(h.dir&&h.want){n=step(h.c,h.dir);if(n>=0){h.to=n;return;}}
+  h.to=h.c;if(!G.held)h.want=null;
+}
+function fogNext(f){
+  const opt=[...G.open[f.c]].filter(n=>!G.ans.some(a=>a.cell===n)),fwd=opt.filter(n=>n!==f.prev);let n;
+  if(G.t>G.safe&&Math.random()<G.S.smart){const p=path(f.c,G.hero.to,new Set(G.ans.map(a=>a.cell)));if(p&&p.length&&!G.ans.some(a=>a.cell===p[0]))n=p[0];}
+  if(n===undefined)n=Q.any(fwd.length?fwd:opt.length?opt:[f.c]);f.prev=f.c;f.to=n;
+}
+function tick(now){
+  requestAnimationFrame(tick);const dt=Math.min(.05,(now-(tick.l||now))/1000);tick.l=now;if(!G||!G.on||!G.run||document.hidden)return;G.t=(G.t||0)+dt;
+  const h=G.hero;let go=dt*G.S.hero;
+  while(go>0){if(h.to===h.c){heroNext(h);if(h.to===h.c)break;}const r=1-h.t;if(go<r){h.t+=go;go=0;}else{go-=r;h.c=h.to;h.t=0;if(arrive())return;}}
+  put($('hero'),h);
+  const ice=G.t<G.ice;G.fog.forEach((f,i)=>{const e=$('fog'+i);e.classList.toggle('ice',ice);if(!ice){f.t+=dt*G.S.fog;if(f.t>=1||f.to===f.c){f.c=f.to;f.t=0;fogNext(f);}}put(e,f);});
+  if(!ice&&G.t>G.safe&&G.fog.some(f=>Math.hypot(f.x-h.x,f.y-h.y)<.58))hurt();
+}
+requestAnimationFrame(tick);
+function arrive(){
+  const h=G.hero;if(h.c===G.lamp){G.lamp=-1;$('lampy').remove();G.ice=G.t+5;sfx.good(3);Q.tip('laugh','The light stops the fog!','光(ひかり)で モンスターが とまった！');$('pj').hidden=false;later(1900,()=>ask('neutral'));}
+  const a=G.ans.find(a=>a.cell===h.c&&!a.off);if(!a)return false;
+  const el=$('field').querySelector(`[data-g="${G.ans.indexOf(a)}"]`);put($('hero'),h);
+  if(a.ok){G.run=false;Q.pips($('pips'),G.i+1,ROUNDS);sfx.good(G.i);Q.ringAt(el);HP.sparkle(el,12);Q.tip('laugh',Q.any(['Great!','You did it!','Wonderful!'])+' '+a.t,G.q[1]);$('pj').hidden=false;if(a.ic)Q.word(a.t);else Q.tts(a.t);
+    const g=G;G.w=setTimeout(()=>{if(G!==g)return;G.i++;if(G.i>=ROUNDS)return finish(true);if(AREAS[G.i]!==AREAS[G.i-1]){const N={forest:['TO THE FOREST!','森(もり)へ！'],mountain:['TO THE MOUNTAIN!','山(やま)へ！'],sky:['TO THE SKY!','空(そら)へ！']}[AREAS[G.i]];Q.cast(N[0],N[1],()=>{if(G===g)next();});}else next();},2100);return true;}
+  a.off=true;el.classList.add('no');G.wrong++;miss();sfx.soft();h.path=[];h.want=null;h.dir=null;h.to=h.c;Q.tip('heheh','Not that one. Try again!','それじゃ ないみたい。もういちど！');$('pj').hidden=false;later(2000,()=>{G.jp=true;ask('neutral');});return false;
+}
+const miss=()=>{if(!G.miss.includes(G.q))G.miss.push(G.q);};
+function later(ms,f){const g=G,r=G.i;clearTimeout(G.l);G.l=setTimeout(()=>{if(G===g&&G.run&&G.i===r)f();},ms);}
+function hurt(){
+  G.hearts--;G.hits++;Q.hearts($('hearts'),G.hearts,G.S.hearts);sfx.soft();const e=$('hero');e.classList.remove('hurt');void e.offsetWidth;e.classList.add('hurt');
+  if(G.hearts<=0){G.run=false;const g=G;Q.tip('troubled','Oh no! The fog got you.','きりに つかまっちゃった！');$('pj').hidden=false;G.w=setTimeout(()=>{if(G===g)finish(false);},1700);return;}
+  const h=G.hero;h.c=h.to=h.start;h.t=0;h.path=[];h.want=null;h.dir=null;G.fog.forEach(f=>{f.c=f.to=f.home;f.t=0;f.prev=-1;});G.safe=G.t+2.2;
+  Q.tip('shock','Watch out! Run!','あぶない！ にげて！');$('pj').hidden=false;later(1700,()=>ask('neutral'));
+}
+function finish(won){
+  const bad=G.wrong+G.hits,stars=!won?1:bad<=1?3:bad<=4?2:1,k=bestKey();G.on=false;if(won&&stars>store.get(k,0))store.set(k,stars);Q.hush();
+  if(!won)miss();const list=(G.miss.length?G.miss:G.qs).map(q=>({en:q[0]+' → '+(cfg.lv==='talk'?q[2]:q[2].split(':')[1]),jp:q[1],say:q[0]+' '+(cfg.lv==='talk'?q[2]:q[2].split(':')[1]),play:Q.tts}));
+  Q.result({stars,en:won?'You escaped the maze!':'So close! Try one more time?',jp:won?'めいろから だっしゅつ できたね！':'おしい！もういちど やってみる？',title:won?'MAZE CLEAR!':'ALMOST!',titleJp:won?'めいろ クリア！':'あと すこし！',
+    note:`${won?ROUNDS:G.i} / ${ROUNDS}`,list,listEn:G.miss.length?'Look at these again':'Your answers',listJp:G.miss.length?undefined:'きみの こたえ（タップで 音(おと)）',again:begin,menu:quit});
+}
+function quit(){if(G){clearTimeout(G.w);clearTimeout(G.l);}G=null;Q.leave();draw();}
+/* ── controls: arrow buttons, arrow keys, swipe, or tap where to go ── */
+const pad=$('pad');pad.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();G.held=true;b.classList.add('on');steer(b.dataset.d);});
+addEventListener('pointerup',()=>{if(G)G.held=false;pad.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));});addEventListener('pointercancel',()=>{if(G)G.held=false;pad.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));});
+pad.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)steer(b.dataset.d);});pad.addEventListener('contextmenu',e=>e.preventDefault());
+const KEYS={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'};
+addEventListener('keydown',e=>{const d=KEYS[e.key];if(!d||!G||!G.on)return;e.preventDefault();G.held=true;if(!e.repeat)steer(d);});addEventListener('keyup',e=>{if(G&&KEYS[e.key])G.held=false;});
+const F=$('field');let p0=null;
+F.addEventListener('pointerdown',e=>{if(!G||!G.on)return;p0={x:e.clientX,y:e.clientY,m:false};try{F.setPointerCapture(e.pointerId);}catch(_){}});
+F.addEventListener('pointermove',e=>{if(!p0||!G)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;G.held=true;steer(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));p0={x:e.clientX,y:e.clientY,m:true};});
+F.addEventListener('pointerup',e=>{if(p0&&!p0.m&&G&&G.on){const r=F.getBoundingClientRect(),x=Math.floor((e.clientX-r.left-4)/G.s),y=Math.floor((e.clientY-r.top-4)/G.s);if(x>=0&&y>=0&&x<G.w0&&y<G.h0)goTo(y*G.w0+x);}p0=null;});
+$('key').onclick=e=>{const b=e.target.closest('button');if(b&&G){const a=G.ans[+b.dataset.i];a.ic?Q.word(a.t):Q.tts(a.t);}};
+$('hear').onclick=()=>G&&Q.tts(G.q[0]);$('hint').onclick=()=>{if(G&&G.on){G.jp=!G.jp;ask('happy');}};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(G&&G.on)layout(false);},150);});
+$('go').onclick=begin;$('quit').onclick=quit;draw();
+if(/[?&]debug/.test(location.search))window.__maze={g:()=>G,goTo,cfg};
+})();
+</script>
+<script src="/quest-kit/shell.js?v=1" defer></script>
+<script src="/quest-kit/more.js?v=1" defer></script>
+</body>
+</html>

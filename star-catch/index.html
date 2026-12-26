@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<script src="/icons/icons.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Catch · ほしを キャッチ — Hero's Proof</title>
+<meta name="description" content="Listen and catch falling stars in Lumi's hat! 音をよく聞いて、星をキャッチ！">
+<meta name="theme-color" content="#3a2558">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/quest-kit/kit.css?v=2">
+<link rel="stylesheet" href="/quest-kit/quest.css?v=1">
+<link rel="stylesheet" href="/quest-kit/shell.css?v=2">
+<link rel="stylesheet" href="/quest-kit/glow.css?v=1">
+<style>
+#game{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+#ask{width:100%;display:flex;align-items:center;gap:10px;justify-content:center}
+#hear{min-height:54px;padding:4px 20px;font-size:1.1rem;border-radius:27px;background:linear-gradient(#ffe98a,#f5c132);color:#5c2810;border-color:#5c2810}
+#want{font:700 1.7rem/1.2 Fredoka,sans-serif;color:#ffe680;text-shadow:0 2px 8px #1e0a40;letter-spacing:.04em;text-align:center}
+#want small{display:block;font:700 .84rem/1.5 'Zen Maru Gothic',sans-serif;color:#fff;letter-spacing:0}
+#sky{position:relative;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;border-radius:22px;border:3px solid rgba(240,208,96,.75);background:linear-gradient(rgba(28,12,66,.55),rgba(70,35,130,.35));cursor:pointer}
+.st{position:absolute;left:0;top:0;width:var(--z);height:var(--z);margin-left:calc(var(--z)/-2);margin-top:calc(var(--z)/-2);display:grid;place-items:center;will-change:transform;pointer-events:none}
+.st svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 10px rgba(255,226,110,.75))}
+.st b{position:relative;font:700 var(--f,1.3rem)/1 Fredoka,sans-serif;color:#3a2558;margin-top:6%;text-align:center;white-space:nowrap;text-shadow:0 0 4px #fff8d0,0 0 4px #fff8d0}
+.st.dk b{color:#fff;text-shadow:0 0 5px #000,0 0 3px #000}
+.st img{position:relative;width:46%;height:46%;margin-top:5%}
+.st.gone{transition:opacity .25s;opacity:0}.st.dim{filter:grayscale(1);opacity:.4}
+#cat{position:absolute;left:0;bottom:0;width:132px;height:150px;margin-left:-66px;pointer-events:none;will-change:transform}
+#cat .lum{position:absolute;left:50%;bottom:-6px;width:104px;height:104px;margin-left:-52px;object-fit:contain}
+#cat svg{position:absolute;left:6px;top:0;width:120px;height:70px;filter:drop-shadow(0 4px 8px rgba(15,0,40,.6));z-index:1}
+#cat.yay{animation:none}#cat.yay svg{animation:hop .4s}#cat.oops svg{animation:shake .4s}
+#lanes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}
+@media(min-width:700px){#want{font-size:2.2rem}.tip{height:98px}.tip b{font-size:1.2rem}#cat{width:170px;height:190px;margin-left:-85px}#cat .lum{width:132px;height:132px;margin-left:-66px}#cat svg{width:154px;height:90px;left:8px}}
+@media(max-height:620px){.tip{height:70px}.tip img{height:80px;width:80px}.tip>div{min-height:54px;margin-bottom:4px}}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div><canvas id="dust" aria-hidden="true"></canvas>
+<main class="wrap" id="title">
+  <a class="hp-home" href="/" aria-label="Home / ホーム">🏠<span class="w">ホーム</span></a>
+  <a class="hero" href="/" aria-label="Hero's Proof home">
+    <img class="logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><img class="ring" src="/memory-quest/img/circle.webp" alt="">
+    <span class="pg" style="left:5%;top:35%;--r:-14deg;--t:7s">⭐</span><span class="pg" style="right:5%;top:31%;--r:12deg;--t:8.5s;--dl:-3s"><b>light</b></span><span class="pg" style="left:13%;top:63%;--r:9deg;--t:6.4s;--dl:-2s;--z:3"><b>right</b></span><span class="pg" style="right:10%;top:60%;--r:-10deg;--t:7.6s;--dl:-5s;--z:3">🌟</span>
+    <img class="lumi" src="/memory-quest/img/lumi.webp" alt="Lumi">
+    <div class="ttl"><h1>STAR CATCH</h1><div class="jp">ほしを キャッチ</div></div>
+  </a>
+  <div class="say"><div><b>The stars are falling! Listen, and catch the right ones in my hat!</b><div class="jp" data-ruby>星(ほし)が 落(お)ちてくる！よく聞(き)いて、ぼうしで キャッチしてね！</div></div></div>
+  <section class="sec"><h2>What will you catch?<span class="jp" data-ruby>なにを キャッチする？</span></h2><div class="opts" id="o-mode"></div></section>
+  <section class="sec" id="sec-pair"><h2>Sound twins<span class="jp">にている <ruby>音<rt>おと</rt></ruby></span></h2><div class="opts" id="o-pair"></div></section>
+  <section class="sec" id="sec-abc"><h2>Letters<span class="jp">アルファベット</span></h2><div class="opts" id="o-abc"></div></section>
+  <section class="sec" id="sec-th"><h2>Words<span class="jp">ことば</span></h2><div class="opts" id="o-th"></div></section>
+  <section class="sec"><h2>Speed<span class="jp" data-ruby>はやさ</span></h2><div class="opts" id="o-sp"></div></section>
+
+  <div class="row" id="snd"></div>
+  <a class="ghost" href="/">🏠 Home / ホーム</a>
+  <footer>Hero's Proof 勇者の証<br>Made with 💜 for English learners, Grade 5 and up</footer>
+  <div class="dock"><div class="best" id="best"></div><button class="btn" id="go">START<span class="jp">はじめる</span></button></div>
+</main>
+<main class="wrap" id="play" hidden>
+  <div class="bar"><button class="ghost" id="quit" aria-label="Quit やめる">✕</button><div class="pips" id="pips" role="status"></div><span class="hearts" id="hearts" role="img"></span></div>
+  <div class="tip" aria-live="polite"><img id="pl" alt=""><div><b id="pe"></b><div class="jp" id="pj"></div></div></div>
+  <div id="game">
+    <div id="ask"><button class="tool" id="hear">🔊 Listen</button><div id="want"></div></div>
+    <div id="sky" role="application" aria-label="Move Lumi left and right. Arrow keys work too."></div>
+  </div>
+  <div class="panel" id="panel" hidden></div>
+</main>
+<script src="/quest-kit/words.js?v=4"></script>
+<script src="/quest-kit/kit.js?v=4"></script>
+<script src="/quest-kit/quest.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const{$,ruby,shuffle,store,sfx}=HP,Q=HPQ;
+const MODE=[['abc','🔤','ABC stars','アルファベット'],['color','🎨','Color stars','色(いろ)の 星(ほし)'],['word','👂','Word stars','きいて えを キャッチ'],['twin','👯','Sound twins','light と right、どっち？']];
+const ABC=[['up','','A → a','小文字(こもじ)を さがす'],['low','','a → A','大文字(おおもじ)を さがす'],['ord','','A B C …','じゅんばんに']];
+const SP=[['slow','🐢','Slow','ゆっくり'],['mid','🐰','Normal','ふつう'],['fast','⚡','Fast','はやい']],FALL={slow:.13,mid:.2,fast:.29};
+/* sound twins: [word, 日本語, word, 日本語] */
+const TWIN={
+ lr:['L / R','「ラ行(ぎょう)」の 音(おと)',[['light','光(ひかり)','right','右(みぎ)'],['long','長(なが)い','wrong','まちがった'],['lock','カギをかける','rock','岩(いわ)'],['lead','みちびく','read','読(よ)む'],['play','遊(あそ)ぶ','pray','いのる'],['glass','コップ','grass','草(くさ)'],['fly','飛(と)ぶ','fry','油(あぶら)であげる'],['cloud','雲(くも)','crowd','人(ひと)ごみ']]],
+ bv:['B / V','「バ行(ぎょう)」の 音(おと)',[['best','いちばん良(よ)い','vest','ベスト（ふく）'],['boat','ボート','vote','投票(とうひょう)する'],['berry','ベリー','very','とても'],['ban','禁止(きんし)する','van','ワゴン車(しゃ)'],['base','ベース','vase','花(か)びん']]],
+ th:['TH / S','「サ行(ぎょう)」の 音(おと)',[['think','考(かんが)える','sink','しずむ'],['mouth','口(くち)','mouse','ネズミ'],['thick','あつい（ぶあつい）','sick','病気(びょうき)の'],['path','道(みち)','pass','通(とお)る'],['thing','もの','sing','歌(うた)う']]],
+ vo:['Vowels','「ア・イ・ウ」の 音(おと)',[['ship','船(ふね)','sheep','ヒツジ'],['hat','ぼうし','hot','暑(あつ)い'],['cap','ぼうし（キャップ）','cup','カップ'],['walk','歩(ある)く','work','働(はたら)く'],['food','食(た)べ物(もの)','foot','足(あし)'],['cat','ネコ','cut','切(き)る'],['bag','かばん','bug','虫(むし)']]],
+ num:['Numbers','13 と 30',[['thirteen','13','thirty','30'],['fourteen','14','forty','40'],['fifteen','15','fifty','50'],['sixteen','16','sixty','60'],['eighteen','18','eighty','80']]]};
+/* only when BOTH words of a pair have Lumi's voice do we use it, so the voice never gives the answer away */
+const REC=new Set('light right cloud mouth mouse path pass ship sheep hat hot cap cup walk work food foot thirteen thirty'.split(' '));
+const COLORS=['red','blue','yellow','green','pink','purple','orange','brown','black','white'],COLJ={red:'赤(あか)',blue:'青(あお)',yellow:'黄色(きいろ)',green:'みどり',pink:'ピンク',purple:'むらさき',orange:'オレンジ',brown:'茶色(ちゃいろ)',black:'黒(くろ)',white:'白(しろ)'},HEX={red:'#e8383c',blue:'#2f6fe0',yellow:'#ffd92e',green:'#35a84c',pink:'#ff9cc8',purple:'#8a4ad0',orange:'#ff8f1f',brown:'#8a5a32',black:'#2a2630',white:'#ffffff'};
+const AREA={abc:'classroom',color:'castle',word:'forest',twin:'sky'},ROUNDS=12;
+const cfg=Object.assign({mode:'abc',abc:'up',pair:'lr',th:'animals',sp:'slow'},store.get('hp-star-cfg',{}));let G=null;
+const THEMES=HP_THEMES.filter(t=>!['colors','numbers'].includes(t.id)).map(t=>({...t,l:t.w.map(i=>HP_WORDS[i]).filter(o=>o&&o.p)})).filter(t=>t.l.length>5);
+const sub=()=>({abc:cfg.abc,color:'c',word:cfg.th,twin:cfg.pair})[cfg.mode],bestKey=()=>['hp-star-best',cfg.mode,sub(),cfg.sp].join('-');
+function draw(){
+  Q.opts($('o-mode'),MODE,cfg,'mode',draw);Q.opts($('o-abc'),ABC,cfg,'abc',draw);Q.opts($('o-sp'),SP,cfg,'sp',draw);Q.opts($('o-pair'),Object.entries(TWIN).map(([k,v])=>[k,'',v[0],v[1]]),cfg,'pair',draw);Q.opts($('o-th'),THEMES.map(t=>[t.id,t.ic,t.en,t.jp]),cfg,'th',draw);
+  $('sec-abc').hidden=cfg.mode!=='abc';$('sec-pair').hidden=cfg.mode!=='twin';$('sec-th').hidden=cfg.mode!=='word';
+  const b=store.get(bestKey(),0);$('best').hidden=!b;$('best').textContent=b?'🏆 Best: '+'⭐'.repeat(b):'';store.set('hp-star-cfg',cfg);Q.ahead(AREA[cfg.mode]);
+}
+const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),NEAR={B:'DPR',D:'BPO',P:'BDQ',Q:'OPG',M:'NW',N:'MU',U:'VN',V:'UW',W:'VM',E:'FC',F:'ET',C:'GO',G:'CQ',O:'CQ',I:'JT',L:'KT',J:'IG'};
+const some=(a,n)=>shuffle(a).slice(0,n);
+/* each round: the right star, the other stars, what Lumi says, what is written */
+function rounds(){
+  const m=cfg.mode;
+  if(m==='abc'){const o=cfg.abc,half=Q.any([0,13]),run=o==='ord'?A.slice(half,half+13):some(A,ROUNDS);
+    return run.map((L,i)=>{const bad=(o==='ord'?A.slice(half,half+13):A).filter(x=>x!==L&&!((L==='I'&&x==='L')||(L==='L'&&x==='I'))),near=[...(NEAR[L]||'')].filter(x=>bad.includes(x)),w=[...new Set([...some(near,1),...shuffle(bad)])].slice(0,2),f=o==='up'?x=>x.toLowerCase():x=>x;
+      return{ok:{t:f(L)},no:w.map(x=>({t:f(x)})),say:()=>Q.tts(L.toLowerCase()+'.',.8),want:o==='ord'?(i?run.slice(Math.max(0,i-3),i).join(' ')+' ':'')+'<u>?</u>':`${o==='up'?L:L.toLowerCase()} → ?`,hide:false,en:L+' '+L.toLowerCase(),jp:''};});}
+  if(m==='color')return some([...COLORS,...some(COLORS,2)],ROUNDS).map(c=>({ok:{c},no:some(COLORS.filter(x=>x!==c),2).map(c=>({c})),say:()=>Q.word(c),want:c,en:c,jp:COLJ[c],sw:HEX[c]}));
+  if(m==='word'){const l=THEMES.find(t=>t.id===cfg.th).l,uniq=l.filter((o,i)=>l.findIndex(x=>x.en===o.en)===i),run=some(uniq,ROUNDS);while(run.length<ROUNDS)run.push(Q.any(uniq.filter(x=>x!==run[run.length-1])));
+    return run.map(o=>{const w=[];for(const x of shuffle(uniq))if(w.length<2&&!HP.clash(x,o)&&!w.some(y=>HP.clash(x,y)))w.push(x);return{ok:{o},no:w.map(o=>({o})),say:()=>Q.word(o.en),want:o.en,hide:true,en:o.en,jp:o.jp,o};});}
+  const P=TWIN[cfg.pair][2],run=[];while(run.length<ROUNDS)run.push(...shuffle(P));
+  return run.slice(0,ROUNDS).map(p=>{const k=Math.random()<.5?0:2,j=2-k,rec=REC.has(p[0])&&REC.has(p[2]),v=t=>rec?Q.word(t):Q.tts(t,.8);return{ok:{t:p[k]},no:[{t:p[j]}],say:()=>v(p[k]),both:()=>v(p[j]),want:p[k],hide:true,en:p[k],jp:p[k+1],other:p[j]};});
+}
+const STAR='M50 4l13.5 28.5 31 4-22.8 21.6L77.600 89 50 73.800 22.400 89l5.900-30.900L5.500 36.500l31-4z';
+function star(x,i){const e=document.createElement('div'),z=G.z;let fill='#ffe04a',inn='',dk='';if(x.c){fill=HEX[x.c];dk=/black|brown|purple|blue|red|green/.test(x.c)?' dk':'';inn=`<b style="--f:${z*.13}px">${COLJ[x.c].replace(/[\u4e00-\u9fff]+\(([^)]+)\)/g,'$1')}</b>`;}else if(x.o){fill='#fff6d0';const m=String(x.o.p).match(/⟦(.+?)⟧/);inn=m?`<img src="/icons/${m[1]}.svg" alt="">`:`<b style="--f:${z*.36}px">${x.o.p}</b>`;}else inn=`<b style="--f:${x.t.length<2?z*.42:Math.min(z*.25,z*1.05/x.t.length)}px">${x.t}</b>`;
+  e.className='st'+dk;e.innerHTML=`<svg viewBox="0 0 100 100"><path d="${STAR}" fill="${fill}" stroke="${x.c==='white'?'#8a6ab0':'#7a4a10'}" stroke-width="4" stroke-linejoin="round"/><path d="M50 14l-9 20" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg>${inn}`;$('sky').append(e);return e;}
+function begin(){
+  Q.enter(AREA[cfg.mode],.07);$('hearts').hidden=true;
+  $('sky').innerHTML=`<div id="cat"><img class="lum" src="/story-mode/assets/char/story/lumi-chibi.png" alt="Lumi"><svg viewBox="0 0 120 70"><path d="M20 16c4 34 18 50 44 52 22-2 34-20 38-52z" fill="#6a35a0" stroke="#2a1150" stroke-width="3"/><path d="M25 32c20 9 50 9 73 0l-3 11c-18 8-47 8-66 0z" fill="#ffd23a" stroke="#2a1150" stroke-width="2"/><path d="M60 33l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#fff6c0" stroke="#7a4a10" stroke-width="1.500"/><ellipse cx="60" cy="15" rx="56" ry="11" fill="#7d45ba" stroke="#2a1150" stroke-width="3"/><ellipse cx="60" cy="14" rx="40" ry="6" fill="#1e0d3c"/></svg></div>`;
+  G={rs:rounds(),i:0,bad:0,drop:0,miss:[],stars:[],x:.5,tx:.5,on:true,run:false,t:0};G.n=G.rs.length;size();next();
+}
+function size(){const top=$('sky').offsetTop+$('game').offsetTop,h=Math.max(250,Math.min(760,innerHeight-(document.querySelector('.bar').offsetHeight+$('ask').offsetHeight+$('play').querySelector('.tip').offsetHeight+52)));$('sky').style.height=h+'px';G.W=$('sky').clientWidth;G.H=h-6;G.z=Math.max(88,Math.min(150,G.W*.27));$('sky').style.setProperty('--z',G.z+'px');G.cw=G.W>650?85:66;G.line=G.H-(G.W>650?170:134);}
+function want(show){const r=G.r;$('want').innerHTML=r.hide&&!show?'?':r.want;}
+function next(){
+  const r=G.r=G.rs[G.i];Q.pips($('pips'),G.i,G.n);want(false);
+  const T={abc:cfg.abc==='ord'?['What comes next?','つぎは なに？']:['Catch the same letter!','同(おな)じ 文字(もじ)を キャッチ！'],color:['Catch the color you hear!','聞(き)こえた 色(いろ)を キャッチ！'],word:['Listen, and catch it!','よく聞(き)いて キャッチ！'],twin:['Listen carefully!','よーく 聞(き)いてね！']}[cfg.mode];
+  Q.tip('neutral',T[0],T[1]);wave();
+}
+/* a wave = the right star and its rivals, each in its own lane and at its own height */
+function wave(){
+  G.stars.forEach(s=>s.e.remove());const r=G.r,all=shuffle([r.ok,...r.no]),n=all.length,ln=shuffle([0,1,2].slice(0,Math.max(n,2)));
+  if(all.length>1&&ln.length===3&&G.lane===undefined)G.lane=1;
+  G.stars=all.map((x,i)=>{const s={x:(ln[i]+.5)/Math.max(n,2),y:-.16-i*(n>2?.27:.34),w:Math.random()*6,ok:x===r.ok,d:x};s.e=star(x);return s;});
+  G.stars.forEach(put);G.run=false;const g=G;clearTimeout(G.w);G.w=setTimeout(()=>{if(G===g){r.say();G.run=true;}},350);
+}
+const put=s=>{s.e.style.transform=`translate(${s.x*G.W}px,${s.y*G.H}px) rotate(${Math.sin(G.t*1.6+s.w)*9}deg)`;};
+function tick(now){
+  requestAnimationFrame(tick);const dt=Math.min(.05,(now-(tick.l||now))/1000);tick.l=now;if(!G||!G.on||document.hidden)return;G.t+=dt;
+  if(G.key)G.tx+=G.key*dt*1.25;const lim=G.cw/G.W*.75;G.tx=Math.max(lim,Math.min(1-lim,G.tx));G.x+=(G.tx-G.x)*Math.min(1,dt*13);$('cat').style.transform=`translateX(${G.x*G.W}px)`;
+  if(!G.run)return;const line=G.line/G.H;
+  for(const s of G.stars){if(s.off)continue;const py=s.y;s.y+=dt*FALL[cfg.sp];put(s);
+    if(py<line&&s.y>=line-.03&&Math.abs(s.x-G.x)*G.W<G.cw*.95){if(s.y>=line-.03){caught(s);if(!G.run)return;}}
+    else if(s.y>1.06){s.off=true;if(s.ok){lost();return;}}}
+  if(G.stars.every(s=>s.off))wave();
+}
+requestAnimationFrame(tick);
+function caught(s){
+  s.off=true;const c=$('cat'),r=G.r;c.className='';void c.offsetWidth;
+  if(s.ok){G.run=false;c.className='yay';s.e.classList.add('gone');sfx.good(G.i);HP.sparkle(c,12);want(true);if(r.o)$('want').innerHTML=`${r.want}<small>${ruby(r.jp)}</small>`;else if(r.jp)$('want').innerHTML=`${r.want}<small>${ruby(r.jp)}</small>`;else $('want').textContent=r.en;Q.pips($('pips'),G.i+1,G.n);
+    Q.tip('laugh',Q.any(['Nice catch!','Great ears!','You got it!'].filter(x=>cfg.mode!=='abc'||x!=='Great ears!')),'ナイスキャッチ！');G.stars.forEach(x=>{if(x!==s)x.e.classList.add('dim');});r.say();
+    const g=G;G.w=setTimeout(()=>{if(G!==g)return;G.i++;G.i>=G.n?finish():next();},1700);return;}
+  c.className='oops';s.e.classList.add('gone');sfx.soft();G.bad++;miss();G.run=false;
+  const g=G,what=s.d.t||s.d.c||s.d.o.en;Q.tip('heheh',r.other?`That was "${r.other}". Listen again!`:`That was "${what}". Try again!`,'おしい！もういちど！');
+  if(r.both){r.both();G.w=setTimeout(()=>{if(G===g)wave();},1500);}else G.w=setTimeout(()=>{if(G===g)wave();},1200);
+}
+function lost(){G.drop++;if(G.lastDrop===G.i)miss();G.lastDrop=G.i;Q.tip('happy','Here it comes again!','もういちど 落(お)ちてくるよ！');wave();}
+const miss=()=>{if(!G.miss.includes(G.r))G.miss.push(G.r);};
+function finish(){
+  const bad=G.bad+G.drop*.5,stars=bad<=1.5?3:bad<=4?2:1,k=bestKey();G.on=false;if(stars>store.get(k,0))store.set(k,stars);const L=G.miss.length?G.miss:G.rs;
+  Q.result({stars,en:'My hat is full of stars!',jp:'ぼうしが 星(ほし)で いっぱい！',title:'STAR CATCHER!',titleJp:'星(ほし)を あつめたよ！',list:L.map(r=>({en:r.en,jp:r.jp,pic:r.sw?`<span class="sw" style="background:${r.sw}"></span>`:r.o?HP.pic(r.o):'',play:r.say})),listEn:G.miss.length?'Listen to these again':'Your stars',listJp:G.miss.length?'もういちど 聞(き)いてみよう（タップで 音(おと)）':'あつめた 星(ほし)（タップで 音(おと)）',again:begin,menu:quit});
+}
+function quit(){if(G)clearTimeout(G.w);G=null;Q.leave();draw();}
+/* slide a finger (or mouse), tap a side, or use the arrow keys */
+const K=$('sky'),aim=e=>{if(!G||!G.on)return;const r=K.getBoundingClientRect();G.tx=(e.clientX-r.left)/r.width;};
+K.addEventListener('pointerdown',e=>{aim(e);try{K.setPointerCapture(e.pointerId);}catch(_){}});K.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)aim(e);});
+const KEY={ArrowLeft:-1,ArrowRight:1,a:-1,d:1};addEventListener('keydown',e=>{if(!G||!G.on)return;if(KEY[e.key]){e.preventDefault();G.key=KEY[e.key];}else if((e.key===' '||e.key==='ArrowUp')&&e.target===document.body){e.preventDefault();G.r.say();}});addEventListener('keyup',e=>{if(G&&KEY[e.key]===G.key)G.key=0;});
+$('hear').onclick=e=>{if(G&&G.on){G.r.say();e.currentTarget.blur();}};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(G&&G.on)size();},150);});
+$('go').onclick=begin;$('quit').onclick=quit;draw();
+if(/[?&]debug/.test(location.search))window.__star={g:()=>G,cfg,THEMES,TWIN};
+})();
+</script>
+<script src="/quest-kit/shell.js?v=1" defer></script>
+<script src="/quest-kit/more.js?v=1" defer></script>
+</body>
+</html>
