@@ -92,7 +92,7 @@ footer{color:#e6d6f5;padding-bottom:6px}.ghost{background:rgba(30,14,58,.66);col
 .list{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px}
 .li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.72);border:1px solid #d9b96a;border-radius:12px;padding:7px 12px;text-align:left;min-height:50px;width:100%;transition:transform .1s}
 .li:active{transform:scale(.97);background:#fff3a8}
-.li .em,.li .num{font-size:1.6rem;width:36px;text-align:center;flex:none;font-weight:700;color:#6a35a0}.li .sw{width:28px;height:28px;border-radius:50%;border:2px solid #3a2558;margin:0 4px;flex:none}
+.li .em,.li .num{font-size:1.6rem;min-width:56px;text-align:center;flex:none;font-weight:700;color:#6a35a0}.li .sw{width:28px;height:28px;border-radius:50%;border:2px solid #3a2558;margin:0 4px;flex:none}
 .li b{font-weight:600;font-size:1.08rem;line-height:1.2}.li .jp{font-size:.86rem;font-weight:700;color:var(--brown);line-height:1.8;display:block}.li u{margin-left:auto;text-decoration:none}
 .big{font-size:2.6rem;font-weight:700;color:#7a3aa8;line-height:1}
 .win{height:min(46vw,210px);margin:-6px 0 -10px;filter:drop-shadow(0 4px 12px rgba(120,60,190,.5));animation:hop .6s 2}
