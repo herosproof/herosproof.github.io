@@ -1,0 +1,108 @@
+/* Hero's Proof arcade: the game screen every arcade game shares */
+:root{--ink:#1c1636;--ink2:#120e24;--line:#6a52a8;--gold:#ffd34a;--cream:#fffcf0;--pxs:0 0 0 3px #120e24}
+html,body{height:100%}
+body{margin:0;padding:0;overflow:hidden;background:#3a2558;color:var(--cream);font-family:Fredoka,'Zen Maru Gothic',sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pxf{font-family:var(--px);font-weight:400}
+.top{width:100%;max-width:640px;display:flex;align-items:center;gap:8px;flex:none}
+.top .nm{flex:1;text-align:center;font:400 .72rem/1.3 var(--px);color:var(--gold);letter-spacing:.06em}
+.ib{width:44px;height:44px;padding:0;border-radius:10px;border:2px solid var(--line);background:#2a1f4e;color:var(--cream);display:grid;place-items:center;font-size:1.15rem;text-decoration:none;cursor:pointer;flex:none}
+.ib.off{opacity:.4}.ib:active{transform:translateY(2px)}
+canvas.game{display:block}
+.crt{position:relative;border-radius:10px;border:4px solid #4a3690;box-shadow:0 0 0 3px #120e24,0 0 0 5px #8a6fd0,0 10px 34px rgba(5,0,25,.6);overflow:hidden;background:var(--ink);flex:none}
+/* title */
+.menu{width:100%;max-width:430px;display:flex;flex-direction:column;gap:7px;flex:none}
+.sel{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;background:#2a1f4e;border:2px solid var(--line);border-radius:12px;min-height:50px}
+.sel button{height:50px;border:0;background:none;color:var(--gold);font:400 1rem/1 var(--px);cursor:pointer}
+.sel button:active{transform:scale(.85)}
+.sel div{text-align:center;font-weight:600;font-size:1.06rem;line-height:1.25;color:var(--cream)}
+.sel .jp{display:block;font:700 .78rem/1.35 var(--jp);color:#cdbcf2}
+.go{min-height:62px;border:0;border-radius:12px;background:linear-gradient(#ffe37a,#ffc62e);box-shadow:0 5px 0 #a86f10,0 0 0 3px #120e24;color:#5c2810;font:400 1.15rem/1.3 var(--px);cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+.go .jp{display:block;font:700 .84rem/1.3 var(--jp)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #a86f10,0 0 0 3px #120e24}
+@keyframes pulse{50%{filter:brightness(1.1);box-shadow:0 5px 0 #a86f10,0 0 0 3px #120e24,0 0 26px rgba(255,214,90,.75)}}
+.scores{display:flex;justify-content:space-between;font:400 .62rem/1.6 var(--px);color:#cdbcf2;padding:0 4px}.scores b{color:var(--gold);font-weight:400}
+/* question board (while playing) */
+.board{width:100%;max-width:640px;flex:none;display:flex;flex-direction:column;gap:6px}
+.ask{display:flex;align-items:center;gap:8px;width:100%;background:var(--cream);color:#2b1a1e;border-radius:12px;border:3px solid #2b1a1e;box-shadow:0 0 0 2px var(--gold);padding:3px 6px;min-height:56px;cursor:pointer;font-family:inherit;text-align:left}
+.ask img{width:50px;height:50px;object-fit:contain;flex:none}.ask b{flex:1;min-width:0;font-weight:600;font-size:1.16rem;line-height:1.2}
+.ask i{font-style:normal;font-size:1.1rem;background:linear-gradient(#ffe37a,#ffc62e);border:2px solid #2b1a1e;border-radius:10px;padding:4px 8px;text-align:center;flex:none}.ask i .jp{display:block;font:700 .62rem/1.3 var(--jp)}
+.signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.pics .signs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sign{min-width:0;overflow:hidden;display:flex;align-items:center;gap:5px;min-height:42px;border-radius:10px;border:3px solid #2b1a1e;background:var(--c);color:#fff;font-weight:600;font-size:.94rem;line-height:1.1;padding:2px 5px;text-align:left;cursor:pointer;font-family:inherit}
+.sign img{width:30px;height:30px;background:#fffdf6;border-radius:7px;padding:1px;flex:none}.sign span{flex:1;min-width:0}.sign em{font-style:normal;font-size:.8rem}
+.sign u,.an u{text-decoration:none;font:400 .8rem/1 var(--px);background:#fffcf0;color:var(--c);border-radius:5px;padding:5px 4px 4px 6px;flex:none}
+.pics .sign{justify-content:center;gap:12px}.pics .sign img{width:34px;height:34px}
+@media(max-width:560px){.board:not(.pics):not(.long) .sign{font-size:clamp(.8rem,3.7vw,.95rem);gap:5px;padding:2px 6px}.board:not(.pics):not(.long) .sign img{width:26px;height:26px}.board:not(.pics):not(.long) .sign u{font-size:.7rem;padding:5px 3px 4px 5px}}
+.long .signs{grid-auto-rows:auto}.long .sign{min-height:32px;font-size:1.02rem}
+.sign.no{opacity:.4;text-decoration:line-through}.sign.ok{box-shadow:0 0 0 3px var(--gold)}
+/* the listening card before each round */
+.card{position:absolute;inset:0;z-index:4;margin:auto;width:min(94%,520px);height:fit-content;max-height:calc(100% - 20px);overflow:auto;box-sizing:border-box;background:var(--cream);color:#2b1a1e;border:4px solid #2b1a1e;border-radius:18px;box-shadow:0 0 0 3px var(--gold),0 18px 60px rgba(10,0,30,.7);padding:12px;display:flex;flex-direction:column;gap:9px;animation:rise .3s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(30px) scale(.94);opacity:0}}
+.card .jp{font:700 .84rem/1.6 var(--jp);color:#6b4a2e}.cn{text-align:center;font:400 .86rem/1.4 var(--px);color:#7a3aa8}.cn .jp{display:block}
+.cq{display:flex;align-items:center;gap:8px}.cq img{width:108px;height:108px;object-fit:contain;flex:none}.cq>div{flex:1;background:#fff;border:2px solid #e2cfae;border-radius:14px;padding:10px 12px;min-height:64px;display:flex;flex-direction:column;justify-content:center}.cq b{font-weight:600;font-size:1.42rem;line-height:1.2}.cq b.xl{font-size:2.1rem;text-align:center}.cq .jp{text-align:center}
+.ct{display:grid;grid-template-columns:1fr auto;gap:8px}.rep{min-height:56px;border:3px solid #2b1a1e;border-radius:13px;background:linear-gradient(#ffe37a,#ffc62e);box-shadow:0 4px 0 #a86f10;color:#2b1a1e;font:600 1.15rem/1.2 Fredoka,sans-serif;cursor:pointer}.rep .jp{display:block;line-height:1.3}.rep.h{background:linear-gradient(#e8dcff,#cdb8f4);box-shadow:0 4px 0 #6d55a8;padding:0 14px}.rep:active{transform:translateY(3px);box-shadow:none}
+.ca{display:grid;gap:7px}.an{display:flex;align-items:center;gap:10px;min-height:54px;border:3px solid var(--c);border-radius:13px;background:#fff;padding:3px 12px 3px 8px;font:600 1.2rem/1.15 Fredoka,sans-serif;color:#2b1a1e;text-align:left;box-sizing:border-box}button.an{cursor:pointer;box-shadow:0 3px 0 var(--c)}button.an:active{transform:translateY(3px);box-shadow:none}
+.an u{background:var(--c);color:#fff;font-size:1rem;padding:8px 7px 7px 9px}.an img{width:42px;height:42px}.an span{flex:1}.an em{font-style:normal}
+.ca.pic{grid-template-columns:repeat(4,minmax(0,1fr))}.ca.pic .an{flex-direction:column;padding:8px 4px;gap:6px}.ca.pic .an img{width:min(16vw,92px);height:min(16vw,92px)}
+.tipx{text-align:center;font:700 .78rem/1.7 var(--jp);color:#8a6a4a}.card .go{font-size:1.3rem;min-height:60px;margin:2px 3px 5px}
+/* on the field */
+.field{position:relative}.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 9px;font:400 .72rem/1.3 var(--px);color:var(--gold);background:var(--ink)}.hud #hq{color:var(--cream)}.hud img{width:15px;height:15px;vertical-align:middle;margin-left:2px}.hud img.off{opacity:.35}
+.msg{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;background:rgba(28,14,50,.92);border:3px solid var(--gold);border-radius:12px;padding:7px 14px 5px;white-space:nowrap;z-index:2;animation:popin .25s cubic-bezier(.2,1.6,.4,1)}.msg{display:block;width:max-content;max-width:96%;box-sizing:border-box}.msg b{display:block;font:400 .92rem/1.4 var(--px);color:var(--gold)}.msg .jp{display:block;font:700 .86rem/1.5 var(--jp);color:#fff}.msg.mid{top:36%}.msg.ok b{font:600 1.5rem/1.2 Fredoka,sans-serif}
+@keyframes popin{from{opacity:0}}
+.pop{position:absolute;transform:translate(-50%,-50%);font:400 .62rem/1 var(--px);color:#fff;text-shadow:0 2px 0 #2b1a1e,2px 0 0 #2b1a1e,-2px 0 0 #2b1a1e,0 -2px 0 #2b1a1e;pointer-events:none;white-space:nowrap;animation:up .9s ease-out forwards;z-index:3}.pop.big{font-size:1.15rem;color:var(--gold);animation-duration:1.3s}@keyframes up{to{margin-top:-30px;opacity:0}}
+.logo{position:absolute;top:5%;left:0;right:0;text-align:center;pointer-events:none}.logo h1{margin:0;font:400 clamp(1.6rem,8.6vw,3rem)/1.12 var(--px);color:#fff;text-shadow:0 4px 0 #40242a,4px 0 0 #40242a,-4px 0 0 #40242a,0 -4px 0 #40242a,0 8px 0 rgba(20,40,20,.5)}.logo i{font-style:normal;color:var(--gold)}
+.res .rl .jp{font-size:.76rem;line-height:1.5}.res .rl span{min-width:0}.res .rl span span{display:block}
+/* thumb pad */
+#pad{display:none;flex:none;position:relative;width:190px;height:150px;touch-action:none}
+@media(pointer:coarse){.playing #pad{display:block}}
+#pad i{position:absolute;width:60px;height:60px;border-radius:14px;border:2px solid rgba(255,211,74,.6);background:rgba(255,252,240,.08);display:grid;place-items:center}
+#pad i::after{content:"";border:11px solid transparent}
+#pad .up{left:65px;top:0;height:54px}#pad .up::after{border-bottom-color:var(--gold);margin-top:-11px}
+#pad .down{left:65px;bottom:0;height:54px}#pad .down::after{border-top-color:var(--gold);margin-bottom:-11px}
+#pad .left{left:0;top:45px}#pad .left::after{border-right-color:var(--gold);margin-left:-11px}
+#pad .right{right:0;top:45px}#pad .right::after{border-left-color:var(--gold);margin-right:-11px}
+#pad i.on{background:rgba(255,211,74,.42);border-color:var(--gold)}
+#stage{flex:1;min-height:0;width:100%;display:grid;place-items:center;touch-action:none}
+/* result */
+.res{width:100%;max-width:460px;margin:auto;max-height:100%;overflow:auto;background:var(--cream);color:#2b1a1e;border:4px solid #2b1a1e;border-radius:14px;box-shadow:0 0 0 3px var(--gold);padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;align-items:center;text-align:center}
+.res h2{margin:0;font:400 1.1rem/1.4 var(--px);color:#7a3aa8}.res .jp{font:700 .88rem/1.6 var(--jp);color:#6b4a2e;display:block}
+.res .big{font:400 1.7rem/1.2 var(--px);color:#c4480c}.res .nb{font:400 .74rem/1.4 var(--px);color:#fff;background:#d8402f;border-radius:8px;padding:7px 10px 5px;animation:pulse2 .6s infinite alternate}@keyframes pulse2{to{transform:scale(1.06)}}
+.res .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}.res .go{animation:none;font-size:.8rem;min-height:56px}.res .go.b{background:linear-gradient(#c9b2f4,#a488e0);box-shadow:0 5px 0 #5a3f98,0 0 0 3px #120e24}
+
+.rl{width:100%;display:grid;gap:5px}.rl button{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #e2cfae;background:#fff;border-radius:10px;padding:6px 10px;font:600 .98rem/1.25 Fredoka,sans-serif;color:inherit;cursor:pointer;min-height:46px}.rl span{flex:1}.rl em{font-style:normal;color:#1f7a4a}
+.pause{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,14,36,.86);z-index:5}.pause>div{display:grid;gap:12px;width:min(300px,86%)}
+@media(max-height:650px){#app{gap:5px;padding-top:5px}.ask{min-height:48px}.ask img{width:42px;height:42px}.ask b{font-size:1rem}.cq img{width:82px;height:82px}.an{min-height:46px}.rep{min-height:48px}.card{gap:6px;padding:8px}.cq b{font-size:1.2rem}.sign{min-height:34px}.long .sign{min-height:29px;font-size:.94rem}#pad{height:122px}#pad i{height:50px}#pad .up,#pad .down{height:44px}#pad .left,#pad .right{top:36px}.sel,.sel button{min-height:42px;height:42px}.go{min-height:54px}}
+@media(min-width:700px) and (min-height:700px){.ask b{font-size:1.5rem}.sign{font-size:1.25rem;min-height:50px}.long .sign{min-height:42px;font-size:1.25rem}.menu{max-width:520px}}
+@media(pointer:coarse) and (min-width:760px) and (orientation:landscape){.playing #pad{position:fixed;right:26px;bottom:60px}}
+@media(prefers-reduced-motion:reduce){.go,.res .nb{animation:none}}
+@media(max-height:650px) and (max-width:700px){.long .sign{min-height:26px;font-size:.9rem;border-width:2px}#pad{height:112px}#pad i{height:46px}#pad .left,#pad .right{top:33px}}
+/* wide screens: question on the left, the maze as tall as the screen on the right */
+@media(min-width:760px) and (orientation:landscape){.playing #game{display:grid!important;grid-template-columns:minmax(300px,38%) 1fr;grid-template-rows:auto auto 1fr;gap:12px 22px;max-width:1180px;align-items:start;justify-items:center}.playing #stage{grid-column:2;grid-row:1/4;height:100%}.playing .signs{grid-template-columns:1fr}.playing .sign{min-height:56px;font-size:1.25rem}.playing .sign:not(.x) img+span+em{display:inline}.playing .pics .signs{grid-template-columns:repeat(2,1fr)}.playing .ask{min-height:84px}.playing #stage{min-width:0}.playing #pad{position:relative!important;right:auto!important;bottom:auto!important;align-self:end;transform:scale(1.15);margin-bottom:22px}}
+/* short phones: the pause button moves beside the question, so the maze gets the room */
+@media(max-height:660px) and (max-width:700px){.playing:not(.fun) .top{position:absolute;left:10px;top:8px;width:44px}.playing:not(.fun) .top .nm,.playing:not(.fun) .top [data-snd]{display:none}.playing .ask{margin-left:52px;width:calc(100% - 52px)}.msg{padding:4px 10px 2px}.msg b{font-size:.72rem}.msg .jp{font-size:.74rem}}
+.long .sign{font-size:clamp(.78rem,3.6vw,1.02rem);min-height:38px}.pics .sign{gap:7px;padding:2px 3px}
+.card .go{position:sticky;bottom:0;flex:none}
+@media(max-height:660px) and (max-width:700px){.long .sign{min-height:32px;font-size:.76rem}.an{min-height:40px;font-size:1.02rem;padding:1px 10px 1px 6px}.an img{width:32px;height:32px}.ca{gap:5px}.tipx{display:none}.cq img{width:68px;height:68px}.cq>div{min-height:48px;padding:5px 10px}.card .go{min-height:48px;font-size:1.05rem}.rep{min-height:44px;font-size:1rem}.cn .jp{display:none}}
+@media(min-width:760px) and (orientation:landscape){.playing .board:not(.pics) .signs{grid-template-columns:1fr}.long .sign{font-size:1.2rem;min-height:52px}}
+
+/* Lumi on the result page, the item guide, the big SAFE! */
+.res .lm{width:min(190px,44vw);height:auto}
+.scores{align-items:center}.scores button,.lnk{border:2px solid var(--line);background:#2a1f4e;color:var(--gold);border-radius:10px;font:400 .62rem/1.4 var(--px);padding:10px 12px 8px;min-height:40px;cursor:pointer}.lnk .jp{font:700 .8rem/1.3 var(--jp);color:#cdbcf2}
+.pop.big .jp{display:block;font:700 1rem/1.6 var(--jp)}.pop.safe{color:#8dffa8;font-size:1.9rem;text-align:center;animation:safe 1.3s ease-out forwards}@keyframes safe{0%{transform:translate(-50%,-50%) scale(.3)}18%{transform:translate(-50%,-50%) scale(1.15)}28%,75%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.how{z-index:9}.how ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.how li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #e2cfae;border-radius:13px;padding:6px 10px 6px 6px}.how i{flex:none;width:58px;height:58px;border-radius:10px;background:#efe6ff;display:grid;place-items:center}.how i>*{width:50px;height:50px;object-fit:contain}.how b{font-weight:600;font-size:1.08rem}.how em{font:600 .72rem/1 Fredoka,sans-serif;color:#fff;background:#2fa35a;border-radius:6px;padding:3px 6px;margin-left:7px;vertical-align:2px;white-space:nowrap}.how p{margin:1px 0;font-size:.95rem;line-height:1.3}.how .jp{display:block;font-size:.76rem;line-height:1.7}.how .go{animation:none}
+@media(prefers-reduced-motion:reduce){.pop.safe{animation-name:up}}
+/* shard counter; a bigger, calmer thumb pad (touches beside it count too); the sky holds still while playing */
+.gm{display:inline-block;width:8px;height:8px;margin:0 5px 0 6px;background:var(--g);transform:rotate(45deg);box-shadow:0 0 0 1.5px #fff}
+#pad::before{content:"";position:absolute;inset:-14px -110px -10px}#pad i{pointer-events:none}
+.playing .starfield span{animation:none;opacity:.5}
+@media(min-height:720px) and (max-width:700px){#pad{width:216px;height:168px}#pad i{width:68px;height:68px}#pad .up,#pad .down{left:74px;height:62px}#pad .left,#pad .right{top:50px}}
+/* phones, question games: pause sits beside the question and the picture strip goes (the pictures stand in the maze's corners), so the map gets the room */
+.snds{display:none;justify-content:center;gap:14px}
+@media(max-width:700px) and (orientation:portrait){.playing:not(.fun) #title~#game{gap:6px}.playing:not(.fun) .top{position:absolute;left:10px;top:8px;width:44px}.playing:not(.fun) .top .nm,.playing:not(.fun) .top [data-snd]{display:none}.playing .ask{margin-left:52px;width:calc(100% - 52px);min-height:46px}.playing:not(.fun) .snds{display:flex}
+.playing .pics .signs{display:none}.playing:not(.fun) #pad{width:200px;height:144px}.playing:not(.fun) #pad i{width:62px;height:58px}.playing:not(.fun) #pad .up,.playing:not(.fun) #pad .down{left:69px;height:54px}.playing:not(.fun) #pad .left,.playing:not(.fun) #pad .right{top:43px}}
+@media(max-width:700px) and (max-height:620px) and (orientation:portrait){.playing:not(.fun) #pad{width:180px;height:112px}.playing:not(.fun) #pad i{width:58px;height:46px}.playing:not(.fun) #pad .up,.playing:not(.fun) #pad .down{left:61px;height:42px}.playing:not(.fun) #pad .left,.playing:not(.fun) #pad .right{top:33px}}
+@media(max-width:560px){.long .sign img~em{display:none}.long .sign img{width:28px;height:28px}}
+/* Lumi's voice switch: one slim row on the menu, a little box in the pause */
+.menu .mv{grid-template-columns:auto 1fr 1.35fr;align-items:center;max-width:none;width:100%;padding:4px;background:#2a1f4e;border:2px solid var(--line)}.menu .mv b{grid-column:auto;font-size:.78rem;padding:0 6px}.menu .mv b small{display:block;margin:0}.menu .mv button{min-height:42px;font-size:.86rem}
+@media(max-height:650px){.menu .mv button{min-height:36px}.menu .mv button small{display:none}}

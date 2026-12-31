@@ -1,0 +1,7 @@
+:root{--tb:calc(74px + env(safe-area-inset-bottom,0px))}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--tb);padding:0 6px env(safe-area-inset-bottom,0px);background:#2a1845;border-top:3px solid #6b4a9c;box-shadow:0 -6px 20px #1a0c3055}
+#tabs>div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:100%;padding:5px 0}
+#tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:15px;color:#e6d8f7;text-decoration:none;font:600 .95rem/1.05 Fredoka,'Zen Maru Gothic',sans-serif;text-align:center;-webkit-tap-highlight-color:transparent}
+#tabs img{width:32px;height:32px;object-fit:contain;flex:none}#tabs .jp{display:block;font:700 .66rem/1.25 'Zen Maru Gothic',sans-serif;color:#cdb8ea;white-space:nowrap}
+#tabs a[aria-current]{background:linear-gradient(#ffe98c,#f7c23c);color:#33160a}#tabs a[aria-current] .jp{color:#5c2810}#tabs a:active{transform:translateY(2px)}#tabs a:focus-visible{outline:3px solid #fff;outline-offset:-2px}
+@media(max-height:520px){:root{--tb:calc(50px + env(safe-area-inset-bottom,0px))}#tabs a{flex-direction:row;gap:8px;text-align:left}#tabs img{width:28px;height:28px}#tabs>div{max-width:720px;padding:3px 0}}

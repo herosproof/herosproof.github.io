@@ -1,0 +1,54 @@
+/* Maze Quest in the new look: start pages, and softer lettering in the game */
+:root{--px:Fredoka,'Zen Maru Gothic',sans-serif}
+body{background:radial-gradient(120% 50% at 50% 0,#4d3278,transparent),#3a2558}
+#title,#game{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pg{flex:1;min-height:0;width:100%;max-width:460px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:18px;padding:4px 6px 14px;box-sizing:border-box;scrollbar-width:none}.pg::-webkit-scrollbar{display:none}
+.pg>*{flex:none}.pg .lk-bar{max-width:none}
+#p-home{gap:14px}#tstage{width:100%;display:grid;place-items:center;aspect-ratio:264/172;position:relative;flex:0 1 auto;min-height:120px}
+#title .crt{border:4px solid var(--edge);border-radius:20px;box-shadow:none;background:none}
+.hero.lk-c{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;min-height:92px;font-size:1.02rem}.hero .jp{line-height:1.3}
+.spr{display:block;width:76px;height:76px;flex:none}#heroes .hero>div{min-width:0;overflow-wrap:anywhere;text-align:left}
+.best{display:flex;justify-content:center;gap:26px;margin:0;font:500 1rem/1.4 var(--fd);color:#ddcdf4}.best b{color:var(--goldp);font-weight:600}
+.lk-link .jp{font:700 .84rem/1.3 var(--mg);color:#ddcdf4}
+/* in the game */
+.top .nm{font:600 1.15rem/1.3 var(--fd);letter-spacing:.02em}
+.hud{font-weight:600;font-size:1rem;padding:3px 10px}.msg b{font-weight:700;font-size:1.35rem;line-height:1.25}.pop{font-weight:700;font-size:1rem}.pop.big{font-size:1.6rem}.pop.safe{font-size:2.4rem}
+.sign u,.an u{font-weight:700;font-size:1rem;padding:3px 7px;border-radius:7px}.an u{font-size:1.25rem;padding:5px 9px}
+.cn{font-weight:600;font-size:1.25rem}
+.ask,.rep,.sign,.an{border-radius:14px}
+.card,.res{background:var(--paper),linear-gradient(150deg,#fffaf0,#f3e6c6);border-width:3px;border-color:#fff6e0;box-shadow:0 0 0 3px #c09010,0 18px 60px rgba(10,0,30,.7);border-radius:22px;color:var(--inkp)}
+.card .go,.card .rep{font-family:var(--fd)}.go{font-weight:700;font-size:1.4rem;border:3px solid #5c2810;border-radius:20px;background:var(--sheet-go);box-shadow:0 5px 0 #b57d12;animation:none}.go:active{box-shadow:0 1px 0 #b57d12}
+.rep{border-color:#5c2810;border-radius:16px;background:var(--sheet-go);box-shadow:0 4px 0 #b57d12}.rep.h{background:var(--sheet-fun);box-shadow:0 4px 0 #5a3f98}
+.res{gap:10px;padding:16px}.res h2{font:700 1.7rem/1.2 var(--fd);color:#6a35a0}.res .big{font:700 2.6rem/1.1 var(--fd);color:#b0400a}.res .nb{font:700 1rem/1.4 var(--fd);background:#c4354f;padding:5px 14px;border-radius:20px}.res .lk-go{font-size:1.2rem;padding:9px;min-height:62px}.res .lk-go .jp{font-size:.82rem;color:inherit}
+.tk{display:flex;align-items:center;gap:12px;background:#e6d8f7;border-radius:16px;padding:7px 18px 7px 12px;font:600 1.1rem/1.25 var(--fd);color:#3c2563;text-align:left}.tk img{width:44px;height:44px;object-fit:contain}.tk .jp{font-size:.82rem;line-height:1.5;color:#3c2563}
+.cn1{width:26px;height:26px;vertical-align:-5px;margin-left:8px}
+.pause>div{gap:14px}.pause .lk-link{justify-content:center}
+.h1st{margin:0;text-align:center;font:600 1.05rem/1.35 var(--fd)}.h1st .jp{display:block}
+.how li{background:#fffdf6}
+@media(max-height:700px){.pg{gap:12px}.lk-bar .lk-logo{width:min(100%,220px)}.lk-row{min-height:64px;padding:8px 12px}.lk-say img{width:52px;height:52px}#p-home{gap:10px}#tstage{aspect-ratio:264/150}}
+@media(min-width:700px) and (min-height:900px){.pg{max-width:560px;gap:24px}.lk-bar .lk-logo{width:min(100%,340px)}}
+/* wide, short screens (tablets on their side, laptops): the picture on the left, the choices on the right */
+@media(min-width:600px) and (orientation:landscape) and (max-height:900px){#p-home{max-width:980px;display:grid;grid-template-columns:1.15fr 1fr;align-content:center;column-gap:30px;row-gap:16px}#p-home .lk-bar{grid-column:1/-1}#p-home [data-wallet]{grid-column:2;grid-row:2}#p-home #tstage{grid-column:1;grid-row:2/6}#p-home .lk-say{grid-column:2}#p-home .lk-go{grid-column:2}}
+@media(min-width:760px) and (orientation:landscape){.playing.fun #pad{grid-row:3;align-self:end!important}}
+@media(max-width:374px){.lk-lv{font-size:.92rem}.lk-lv .jp{font-size:.7rem;letter-spacing:-.02em}}
+#p-home .lk-h1{margin:-6px 0 0}#p-home .lk-title{width:min(86%,320px)}
+#p-home #tstage{flex:0 1 auto;min-height:104px}
+@media(max-height:700px){#p-home .lk-title{width:min(66%,240px)}#p-home{gap:8px}#p-home #tstage{aspect-ratio:264/118}}
+@media(min-width:600px) and (orientation:landscape) and (max-height:900px){#p-home .lk-h1{grid-column:1/-1}#p-home [data-wallet]{grid-row:3}#p-home #tstage{grid-row:3/7}}
+.top .lk-finb{justify-self:center;margin:0 auto;padding:5px 14px}.board.gap .signs .sign,.card .ca.gp .an{justify-content:center}.board.gap .signs .sign span{font-size:1.25em;font-weight:700}
+/* on phones the Finish button sits in the corner beside the arrows */
+@media(max-width:700px) and (orientation:portrait),(max-height:660px) and (max-width:700px){.playing:not(.fun) .top .lk-finb{position:fixed;left:10px;bottom:12px;z-index:6;flex-direction:column;gap:1px;padding:7px 10px;border-radius:16px;margin:0;font-size:.95rem;min-width:62px}.playing:not(.fun) .top .lk-finb .jp{font-size:.74rem}}
+.lk-len{padding:9px 8px;text-align:center;font-weight:600;min-height:58px}#lenbox[hidden]{display:none}
+.lk-len{min-height:50px;padding:5px 8px}#p-level{gap:13px}
+@media(max-height:700px){.lk-len{min-height:44px;padding:3px 6px;font-size:.98rem}.lk-len .jp{line-height:1.2}#p-level{gap:8px}#p-level .lk-h{margin-bottom:4px;font-size:1.05rem}#p-level .lk-lv{min-height:54px;padding:3px}#p-level .hero.lk-c{min-height:64px;padding:3px}#p-level .spr{zoom:.42}#p-level .lk-go{min-height:56px;padding:6px}#p-level .lk-row{min-height:54px;padding:4px 12px}#p-level .lk-row img{width:40px;height:40px}}
+/* the title picture is seen from close by, as wide as the page */
+#p-home #tstage{aspect-ratio:160/104!important;min-height:180px;flex:0 1 auto}
+@media(min-width:600px) and (orientation:landscape) and (max-height:560px){#p-home{gap:6px 18px!important;align-content:start!important}#p-home .lk-logo{width:120px!important}#p-home .lk-title{width:180px!important}#p-home #tstage{min-height:0;height:calc(100vh - 150px);aspect-ratio:auto!important}#p-home .lk-go,#p-home .lk-row{min-height:56px;padding-block:4px}}
+/* Easy: four named pictures, laid out like the four corners of the maze */
+.ca.pic.named{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ca.pic.named .an{position:relative;gap:2px;padding:6px 6px 5px}.ca.pic.named .an u{position:absolute;left:5px;top:5px}.ca.pic.named .an img{width:min(19vw,10.5dvh,96px);height:min(19vw,10.5dvh,96px)}.ca.pic.named .an span{font:600 1.15rem/1.15 var(--fd);text-align:center}
+@media(min-width:760px) and (orientation:landscape){.ca.pic.named{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qwhat{margin:7px 0 0;text-align:center;font:700 .92rem/1.6 var(--mg);color:#ffe9a0}#sizes i img{display:block;width:40px;height:40px;image-rendering:pixelated}
+#sizes i{display:grid;place-items:center;width:100%}
+/* START stays in reach on small screens */
+#p-level #go{position:sticky;bottom:10px;z-index:3}
+.mini{width:min(68px,17vw)!important;height:auto!important;aspect-ratio:1;border-radius:7px;border:2px solid #3c5c2c;image-rendering:pixelated}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no" class="notranslate"><head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv-voice.js?v=1"></script><script src="/sneak-peek/pv.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hero's Proof – Word Quest</title>
+<meta name="google" content="notranslate">
+<meta name="description" content="Pick the missing letters and bounce Lumi's spells back. ぬけている文字をえらんで、ルミのまほうをはじき返そう！">
+<meta name="theme-color" content="#3a2558">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=5"><link rel="stylesheet" href="game.css?v=2"></head>
+<body data-page="word">
+<main id="title"><div class="tl">
+  <header class="lk-bar"><a class="lk-ib" id="hm" href="/sneak-peek/" aria-label="Home ホーム"></a><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" id="snd" aria-label="Sound おと"></button></header>
+  <h1 class="lk-h1"><img class="lk-title" src="/sneak-peek/quest-kit/titles/word.webp" alt="Word Quest ワードクエスト"></h1>
+  <div id="show"></div>
+  </div><div class="tr">
+  <div class="lk-say"><img src="/sneak-peek/quest-kit/lumi/heheh.webp" alt="Lumi"><div><b>Can you block my spells?</b><span class="jp" data-r="わたしの まほうを はじき返(かえ)せる？"></span></div></div>
+  <section><h2 class="lk-h">Level<span class="jp">むずかしさ</span></h2><div class="lk-g four" id="o-lv"></div></section>
+  <section><h2 class="lk-h">Length<span class="jp" data-r="長(なが)さ"></span></h2><div class="lk-g three" id="o-len"></div></section>
+  <section><h2 class="lk-h">Hero<span class="jp">ヒーロー</span></h2><div class="lk-g two" id="o-hero"></div></section>
+  <button class="lk-go" id="go">START<span class="jp">はじめる</span></button>
+  <div class="hbs"><button class="hb" id="hb"><img data-ui="question" alt=""><span>How to play<span class="jp">あそびかた</span></span></button><button class="hb" id="sb"><img data-ui="trophy" alt=""><span>Scores<span class="jp">スコア</span></span></button></div>
+  </div>
+</main>
+<main id="game" hidden>
+  <div class="gbar"><span data-finish="fin"></span><span id="round" role="img"></span><span id="clk"><img id="ti" alt=""><b id="sec" role="timer"></b></span><b id="score">0</b></div>
+  <div id="gauge"><img id="gi" alt=""><i><u></u></i><b id="gp">0%</b></div>
+  <div id="field"><canvas id="cv" role="img" aria-label="The Hero and Lumi in a practice duel"></canvas><span id="combo"></span><div id="judge" aria-live="polite"></div><div id="msg" hidden aria-live="polite"></div></div>
+  <div class="word" id="word"><button id="say" aria-label="Listen きく"></button><img id="pic" alt=""><div class="wt"><div id="w"></div><div id="jp"></div></div></div>
+  <div id="fast"><span>PERFECT</span><i><u></u></i></div>
+  <div id="opts"></div>
+</main>
+<main id="res" hidden></main>
+<div id="how" class="ov" hidden role="dialog" aria-modal="true" aria-label="How to play あそびかた"><div class="hs"><h2>How to play<span class="jp">あそびかた</span></h2>
+  <ul><li><img data-ui="swords" alt=""><span>It's a friendly practice duel with Lumi!<span class="jp" data-r="Lumiとの 練習(れんしゅう)バトルだよ。勇者(ゆうしゃ)の 力(ちから)を 見(み)せてね！"></span></span></li>
+  <li><b class="Aa">c<u>?</u>t</b><span>Listen to the sound. Pick the missing letters!<span class="jp" data-r="Lumiが 音(おと)を 2回(かい)、それから ことばを 言(い)うよ。ぬけている 文字(もじ)を えらぼう！"></span></span></li>
+  <li><img data-ui="stopwatch" alt=""><span>The clock starts with the word. Gold means PERFECT!<span class="jp" data-r="ことばが 聞(き)こえたら タイマー スタート。金色(きんいろ)の うちなら PERFECT！"></span></span></li>
+  <li><img data-ui="star" alt=""><span>Battle: fill the gauge before time runs out.<span class="jp" data-r="バトルは、時間内(じかんない)に ゲージを いっぱいに しよう。"></span></span></li></ul>
+  <button class="lk-go" id="howx">OK!</button></div></div>
+<div id="scores" class="ov" hidden role="dialog" aria-modal="true" aria-label="High scores ハイスコア"><div class="hs"><h2>High scores<span class="jp">ハイスコア</span></h2><div class="lk-g four" id="sm"></div><div class="lk-g three" id="sl"></div><ol id="st"></ol><button class="lk-go" id="sx">OK!</button></div></div>
+<div id="load">Loading… よみこみちゅう…</div>
+<script src="/sneak-peek/icons/icons.js?v=5"></script>
+<script src="/sneak-peek/quest-kit/kit.js?v=4"></script>
+<script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
+<script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
+<script src="/sneak-peek/arcade-kit/art.js?v=19" data-need="lumi"></script>
+<script src="/sneak-peek/arcade-kit/chip.js?v=2"></script>
+<script src="/sneak-peek/arcade-kit/pix.js?v=8"></script>
+<script src="words.js?v=1"></script>
+<script src="game.js?v=5"></script>
+
+</body></html>

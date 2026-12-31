@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv-voice.js?v=1"></script><script src="/sneak-peek/pv.js?v=1"></script>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<script src="/sneak-peek/icons/icons.js?v=5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maze Quest · めいろの ぼうけん — Hero's Proof</title>
+<meta name="description" content="Run through the foggy maze to the right answer. きりのめいろで、正しい答えまで走ろう！">
+<meta name="theme-color" content="#3a2558">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sneak-peek/quest-kit/kit.css?v=2">
+<link rel="stylesheet" href="/sneak-peek/arcade-kit/arcade.css?v=9">
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=3">
+<link rel="stylesheet" href="/sneak-peek/maze-quest/maze.css?v=10">
+</head>
+<body>
+<div id="app">
+  <div id="title">
+    <section class="pg" id="p-home">
+      <header class="lk-bar"><a class="lk-ib" href="/sneak-peek/" aria-label="Home ホーム">🏠</a><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" data-snd="all" aria-label="Sound おと">🔊</button></header>
+      <h1 class="lk-h1"><img class="lk-title" src="/sneak-peek/quest-kit/titles/maze.webp" alt="Maze Quest"></h1>
+      <div data-wallet></div>
+      <div id="tstage"><div class="crt" id="crt"><div class="hud" id="hud" hidden><span id="hs">0</span><span id="hq"></span><span id="hh" role="img"></span></div><div class="field" id="field"><canvas class="game" id="cv" role="img" aria-label="Maze Quest"></canvas><div class="msg" id="msg" hidden aria-live="polite"></div></div><span id="logo" hidden></span></div></div>
+      <div class="lk-say"><img src="/sneak-peek/quest-kit/lumi/happy.webp" alt="Lumi"><div><b>Run to the right answer!</b><span class="jp" data-r="正(ただ)しい 答(こた)えまで 走(はし)って！"></span></div></div>
+      <button class="lk-go row" data-go="quest"><img data-i="study" alt=""><div>Quest<span class="jp">えいごに ちょうせん</span></div><span class="lk-pill free">FREE</span></button>
+      <button class="lk-go fun row" id="funb"><img data-i="playinggames" alt=""><div>Just for fun<span class="jp">もんだい なし！</span></div><span class="lk-pill"><img data-i="coin1" alt="coin">1</span></button>
+    </section>
+    <section class="pg" id="p-quest" hidden>
+      <header class="lk-bar"><button class="lk-ib" data-go="home" aria-label="Back もどる"><svg viewBox="0 0 16 16" width="22" height="22" fill="#ffd96a"><path d="M11 2v12L3 8z"/></svg></button><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" data-snd="all" aria-label="Sound おと">🔊</button></header>
+      <div><h2 class="lk-h">Choose a quest<span class="jp">クエストを えらぼう</span></h2><div class="lk-g" id="quests"></div></div>
+    </section>
+    <section class="pg" id="p-level" hidden>
+      <header class="lk-bar"><button class="lk-ib" data-go="back" aria-label="Back もどる"><svg viewBox="0 0 16 16" width="22" height="22" fill="#ffd96a"><path d="M11 2v12L3 8z"/></svg></button><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" data-snd="all" aria-label="Sound おと">🔊</button></header>
+      <div id="picked"></div>
+      <div id="qbox"><h2 class="lk-h">Questions<span class="jp">もんだい</span></h2><div class="lk-g four" id="levels"></div><p class="qwhat jp" id="qwhat"></p></div>
+      <div><h2 class="lk-h">Maze<span class="jp">メイロ</span></h2><div class="lk-g four" id="sizes"></div></div>
+      <div id="lenbox"><h2 class="lk-h">Length<span class="jp" data-r="長(なが)さ"></span></h2><div class="lk-g two" id="lens"></div></div>
+      <div><h2 class="lk-h">Hero<span class="jp">ヒーロー</span></h2><div class="lk-g two" id="heroes"></div></div>
+      <button class="lk-go" id="go">START<span class="jp">はじめる</span></button>
+      <p class="best"><span>Your best <b id="hi">0</b></span><span>Lumi <b id="lu">0</b></span></p>
+      <div class="lk-links"><button class="lk-link" id="howb">❓ How to play<span class="jp">あそびかた</span></button></div>
+    </section>
+    <section class="pg" id="p-coins" hidden>
+      <header class="lk-bar"><button class="lk-ib" data-go="back" aria-label="Back もどる"><svg viewBox="0 0 16 16" width="22" height="22" fill="#ffd96a"><path d="M11 2v12L3 8z"/></svg></button><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" data-snd="all" aria-label="Sound おと">🔊</button></header>
+      <div data-wallet></div>
+      <div><h2 class="lk-h">Get coins<span class="jp">コインの もらいかた</span></h2><div class="lk-g">
+        <a class="lk-c lk-row" href="/sneak-peek/story-mode/"><img data-i="book" alt=""><div>Beat a story boss<span class="jp">ストーリーの ボスを たおそう</span></div><span class="lk-pill">+1</span></a>
+        <div class="lk-c lk-row"><img data-i="sunrise" alt=""><div>Today's coin<span class="jp" data-r="今日(きょう)だけ つかえるよ"></span></div><span class="lk-pill" id="dcoin">+1</span></div></div></div>
+    </section>
+  </div>
+  <div id="game" hidden>
+    <div class="top"><button class="ib" id="quit" aria-label="Pause ちょっと まって"><svg viewBox="0 0 16 16" width="20" height="20" fill="#ffd34a"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button><span data-finish="fin"></span><button class="ib" data-snd="music" aria-label="Music おんがく">🎵</button><button class="ib" data-snd="sfx" aria-label="Sound おと">🔊</button></div>
+    <div class="board" id="board"><button class="ask" id="ask"><img src="/sneak-peek/quest-kit/lumi/happy.webp" alt="Lumi"><b id="qe"></b><i>🔊<span class="jp">もういちど</span></i></button><div class="signs" id="signs"></div></div>
+    <div id="stage"></div>
+    <div id="pad" aria-hidden="true"><i class="up"></i><i class="left"></i><i class="right"></i><i class="down"></i></div>
+    <div class="card" id="card" hidden></div>
+    <div class="pause" id="pause" hidden><div><button class="lk-go" id="resume">CONTINUE<span class="jp">つづける</span></button><button class="lk-go fun" id="leave">FINISH<span class="jp">おわる ・ スコアは のこるよ</span></button><div class="snds"><button class="ib" data-snd="music" aria-label="Music おんがく">🎵</button><button class="ib" data-snd="sfx" aria-label="Sound おと">🔊</button></div><button class="lk-link" id="howp">❓ How to play<span class="jp">あそびかた</span></button></div></div>
+  </div>
+  <div class="res" id="res" hidden></div>
+  <div class="card how" id="how" hidden></div>
+</div>
+<script src="/sneak-peek/quest-kit/words.js?v=5"></script>
+<script src="/sneak-peek/quest-kit/kit.js?v=4"></script>
+<script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
+<script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
+<script src="/sneak-peek/quest-kit/quest.js?v=1"></script>
+<script src="/sneak-peek/arcade-kit/art.js?v=19" data-need="foes lumi"></script>
+<script src="/sneak-peek/arcade-kit/chip.js?v=2"></script>
+<script src="/sneak-peek/arcade-kit/pix.js?v=8"></script>
+<script src="/sneak-peek/maze-quest/questions.js?v=7"></script>
+<script src="/sneak-peek/maze-quest/maze.js?v=26"></script>
+</body>
+</html>

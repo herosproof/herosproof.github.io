@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no">
+<head><meta name="robots" content="noindex,nofollow"><base href="/classroom/"><script src="/sneak-peek/pv.js?v=1"></script>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<script src="/sneak-peek/icons/icons.js?v=4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classroom · 教室 — Hero's Proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Kosugi+Maru&family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#3a2558;--bg2:#2a1845;--panel2:#1e1235;
+  --cream:#f5eedc;--card-bg:rgba(245,238,220,0.97);--border-gold:rgba(245,158,11,0.25);
+  --purple:#9060c0;--purple-light:#c8a0e0;--purple-pale:#ede0f8;--purple-dark:#4a3870;
+  --gold:#c9a030;--gold-light:#f0d060;--gold-pale:#f8f0c0;
+  --brown:#5c2810;--text-dark:#1e1235;--text-soft:#3a2558;--text-muted:rgba(200,160,224,.75);
+  --green:#4a9040;--green-pale:#d0e8b0;--red:#c83030;--red-pale:#fee2e2;
+  --shadow:rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+[hidden]{display:none!important;}
+html{min-height:100%;}
+body{font-family:'Fredoka','Kosugi Maru','Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--cream);min-height:100vh;overflow-x:hidden;overflow-x:clip;}
+body.no-furi rt{display:none;}
+.starfield{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.starfield span{position:absolute;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);display:flex;align-items:center;justify-content:center;font-size:var(--sz,1rem);color:var(--col,#fde68a);text-shadow:0 0 6px var(--col,#fde68a);line-height:1;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:.9;transform:scale(1) rotate(20deg)}}
+.wrap{position:relative;z-index:1;max-width:940px;margin:0 auto;padding:18px 16px 80px;}
+.top-head{text-align:center;padding:12px 0 20px;}
+.top-eyebrow{font-weight:600;font-family:Fredoka,'Zen Maru Gothic',sans-serif;font-size:0.83rem;color:var(--gold-light);letter-spacing:.01em;text-shadow:0 0 14px rgba(240,208,96,.4);}
+.top-title{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:700;color:var(--cream);margin-top:8px;text-shadow:0 2px 12px rgba(0,0,0,.5);}
+.top-title .jp{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.55em;color:var(--purple-light);margin-top:2px;}
+.top-sub{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.85rem;color:var(--text-muted);margin-top:8px;line-height:1.7;}
+.mini-row{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.mini-btn{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-weight:700;font-size:.76rem;background:rgba(30,18,53,.7);border:1px solid var(--border-gold);color:var(--gold-pale);border-radius:30px;padding:8px 14px;cursor:pointer;text-decoration:none;transition:background .2s;}
+.mini-btn:hover{background:var(--purple-dark);}
+.mini-btn.on{background:var(--purple-dark);border-color:var(--purple-light);}
+
+/* ── screens ── */
+.scr{display:none;}
+.scr.on{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* wing cards on title */
+.wing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:10px;}
+.wing{background:var(--card-bg);border:2px solid var(--border-gold);border-radius:20px;padding:22px 18px;color:var(--text-dark);cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 6px 24px var(--shadow);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;}
+.wing:hover{transform:translateY(-4px);box-shadow:0 12px 32px var(--shadow);}
+.wing .ic{font-size:2.2rem;display:block;margin-bottom:8px;}
+.wing .t{font-size:1.15rem;font-weight:700;}
+.wing .t .jp{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.8rem;color:var(--text-soft);font-weight:600;}
+.wing .d{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.76rem;color:var(--text-soft);line-height:1.7;margin-top:8px;}
+.wing .go{position:absolute;right:14px;bottom:12px;font-weight:700;color:var(--purple);}
+
+/* shared panel + buttons */
+.panel{background:var(--card-bg);border:2px solid var(--border-gold);border-radius:20px;padding:18px;color:var(--text-dark);box-shadow:0 6px 24px var(--shadow);margin-bottom:16px;}
+.panel h2{font-size:1.1rem;margin-bottom:10px;}
+.panel h2 .jp{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.8rem;color:var(--text-soft);font-weight:600;margin-left:8px;}
+.btn{font-family:'Fredoka','Kosugi Maru',sans-serif;font-weight:700;font-size:1rem;padding:12px 20px;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,var(--purple-pale),#d8c8f0);color:var(--text-dark);border:2px solid var(--purple);box-shadow:0 4px 0 #6840a0;transition:transform .07s,box-shadow .07s;}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6840a0;}
+.btn.gold{background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));border-color:var(--gold);box-shadow:0 4px 0 #a07820;color:var(--brown);}
+.btn.gold:active{box-shadow:0 1px 0 #a07820;}
+.btn.small{font-size:.82rem;padding:8px 14px;border-radius:10px;}
+.btn-back{margin-bottom:14px;}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;}
+.pickchip{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-weight:700;font-size:.8rem;padding:8px 12px;border-radius:30px;border:2px solid rgba(144,96,192,.4);background:#fff;color:var(--text-soft);cursor:pointer;transition:all .12s;}
+.pickchip.on{background:var(--purple);color:#fff;border-color:var(--purple-dark);}
+.pickchip.goldon.on{background:var(--gold);border-color:#a07820;color:#fff;}
+label.inline{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.82rem;font-weight:700;color:var(--text-soft);}
+input.num{width:70px;font-family:inherit;font-size:1rem;font-weight:700;padding:8px;border-radius:10px;border:2px solid rgba(144,96,192,.4);text-align:center;}
+.hint-line{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.74rem;color:var(--text-soft);opacity:.85;line-height:1.7;margin-top:8px;}
+
+/* codex spell cards */
+.sp{background:#fff;border:2px solid rgba(144,96,192,.3);border-left:8px solid var(--sc,#9060c0);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.sp .sen{font-size:1.2rem;font-weight:700;color:var(--text-dark);}
+.sp .sjp{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.85rem;color:var(--text-soft);margin-top:2px;}
+.sp ul{margin:8px 0 0 18px;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.78rem;color:var(--text-soft);line-height:1.8;}
+.sp .warn{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.76rem;background:var(--red-pale);color:var(--red);border-radius:8px;padding:6px 10px;margin-top:8px;font-weight:700;}
+.sp.fold{padding:0;overflow:hidden;}
+.sp-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;font-family:inherit;text-align:left;padding:13px 14px;cursor:pointer;}
+.sp-head .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.sp-head .sen{font-size:1.05rem;font-weight:700;color:var(--text-dark);line-height:1.35;}
+.sp-head .sjp{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.78rem;color:var(--text-soft);line-height:1.6;}
+.sp-head .badge{white-space:nowrap;flex:0 0 auto;}
+.sp-head .chev{color:var(--purple);font-weight:700;transition:transform .2s;flex:0 0 auto;}
+.sp.open .chev{transform:rotate(90deg);}
+.sp-body{display:none;padding:0 16px 14px;}
+.sp.open .sp-body{display:block;animation:fadeUp .2s ease;}
+.sp-ex.mean{background:#fdf6e3;}
+.warn .we{display:block;font-weight:700;}
+.dj{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.85em;opacity:.88;margin-top:3px;line-height:1.8;font-weight:400;}
+.warn .wj{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.78rem;margin-top:2px;line-height:1.8;}
+.sp-ex{background:var(--purple-pale);border-radius:10px;padding:8px 12px;margin-bottom:6px;}
+.sp-ex .e{display:block;font-weight:700;font-size:.98rem;color:var(--text-dark);}
+.sp-ex .j{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.76rem;color:var(--text-soft);line-height:1.7;margin-top:2px;}
+.sp-head .badge{float:none;order:0;}
+.sp .badge{float:right;font-weight:600;font-family:Fredoka,'Zen Maru Gothic',sans-serif;font-size:0.68rem;background:var(--sc,#9060c0);color:#fff;border-radius:8px;padding:5px 8px;letter-spacing:.01em;}
+
+/* ══════════ PRINT SHEETS ══════════
+   Real borders only (no background-image) so everything survives printers. */
+.preview{background:var(--panel2);border-radius:16px;padding:14px;overflow:auto;}
+.sheet{width:210mm;min-height:280mm;background:#fff;color:#111;margin:0 auto 18px;padding:12mm 14mm;box-shadow:0 6px 24px rgba(0,0,0,.5);font-family:'Fredoka','Kosugi Maru','Zen Maru Gothic',sans-serif;position:relative;}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.2px solid #333;padding-bottom:3mm;margin-bottom:5mm;}
+.sh-brand{font-weight:700;font-size:11pt;color:#111;}
+.sh-logo{height:13mm;display:block;margin-bottom:1mm;}
+.sh-brand small{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:7.5pt;color:#666;font-weight:500;}
+.sh-fields{font-size:10pt;color:#111;}
+.sh-fields span{display:inline-block;margin-left:6mm;}
+.sh-fields i{display:inline-block;border-bottom:.4mm solid #333;width:28mm;font-style:normal;}
+.sh-title{font-size:14pt;font-weight:700;margin:0 0 1mm;}
+.sh-title .jp{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:10pt;color:#444;margin-left:4mm;font-weight:600;}
+.sh-inst{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:9pt;color:#333;margin-bottom:4mm;}
+.sh-foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#888;border-top:.3mm solid #ccc;padding-top:2mm;}
+.qnum{font-weight:700;font-size:11pt;margin-right:3mm;}
+.qitem{margin-bottom:6mm;break-inside:avoid;}
+.qjp{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:9.5pt;color:#333;}
+/* word tiles for unscramble */
+.tiles{display:flex;flex-wrap:wrap;gap:2.5mm;margin:2mm 0;}
+.tile{border:.4mm solid #333;border-radius:2mm;padding:1.6mm 3.2mm;font-size:12pt;font-weight:600;}
+/* 4-line English paper — borders only (survives printing).
+   Geometry derived from Comic Relief's real metrics at F=9.73mm (70% size):
+   baseline (red) at 7.65mm · x-height dash at 2.40mm · row 10.5mm.
+   Long sentences word-wrap across rows at FIXED size — never shrink-to-fit. */
+.rule4{position:relative;height:10.5mm;margin:1.6mm 0 3.4mm;}
+.rule4 i{position:absolute;left:0;right:0;top:0;border-top:.28mm solid #b0c4d8;font-style:normal;}
+.rule4 i:nth-child(2){top:2.40mm;border-top-style:dashed;}
+.rule4 i:nth-child(3){top:7.65mm;border-top:.5mm solid #d95f5f;}
+.rule4 i:nth-child(4){top:10.5mm;}
+.rule4 span{position:absolute;line-height:1;font-family:'Comic Relief','Fredoka',sans-serif;white-space:nowrap;}
+.rule4 .lead{font-weight:700;color:#111;}
+.rule4 .trace{color:#c9c9c9;}
+.rule4 .ans{color:var(--red);display:none;}
+/* fill-in choices */
+.opts{display:flex;flex-wrap:wrap;gap:3mm 8mm;font-size:11.5pt;margin-top:1.5mm;}
+.opts .opt{position:relative;padding:0 1mm;}
+.opts .opt.ok::after{content:'';position:absolute;inset:-1.6mm -2.2mm;border:.55mm solid var(--red);border-radius:50%;display:none;}
+.blankline{display:inline-block;border-bottom:.5mm solid #333;min-width:26mm;position:relative;height:5.5mm;vertical-align:baseline;}
+.blankline .ans{position:absolute;left:2mm;bottom:.4mm;color:var(--red);font-weight:700;display:none;font-size:12pt;}
+.fixmark{position:relative;padding:0 .5mm;}
+.fixmark::after{content:'';position:absolute;inset:-1.2mm -1.6mm;border:.55mm solid var(--red);border-radius:45%;display:none;}
+.bigsen{font-size:13.5pt;font-weight:600;margin:1mm 0;}
+/* answer mode: the red overlay (decision #3) */
+.answer-mode .ans{display:block!important;}
+.answer-mode .blankline .ans{display:inline-block!important;}
+.answer-mode .opts .opt.ok::after{display:block;}
+.answer-mode .fixmark::after{display:block;}
+.answer-mode .sheet::after{content:'ANSWER KEY · こたえ';position:absolute;top:6mm;right:14mm;color:var(--red);font-weight:700;font-size:9pt;border:.4mm solid var(--red);border-radius:2mm;padding:1mm 2.5mm;}
+
+/* ── MY HERO CARD ── */
+.hc-logo{display:block;height:17mm;margin:0 auto 2.5mm;}
+.hc-title{text-align:center;font-size:20pt;font-weight:700;letter-spacing:.04em;border:.8mm solid #111;border-radius:4mm;padding:2.5mm;margin-bottom:2mm;}
+.hc-title .jp{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:9pt;font-weight:600;color:#444;}
+.hc-cols{display:flex;gap:6mm;margin-top:4mm;}
+.hc-left{width:80mm;flex:0 0 auto;}
+.hc-right{flex:1;}
+.drawbox{border:.6mm solid #111;border-radius:3mm;height:92mm;position:relative;}
+.drawbox .dhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;color:#c9c9c9;font-size:10pt;text-align:center;line-height:1.8;}
+.statboxes{display:flex;gap:3mm;margin-top:3mm;}
+.statbox{flex:1;border:.5mm solid #111;border-radius:2.5mm;padding:2mm;text-align:center;font-weight:700;font-size:11pt;}
+.statbox small{display:block;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:7pt;color:#555;font-weight:500;}
+.statbox .fill{display:block;height:8mm;}
+.hc-label{font-weight:700;font-size:10.5pt;margin:3mm 0 1mm;}
+.hc-label .jp{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:8pt;color:#555;font-weight:500;margin-left:2.5mm;}
+.classrow{display:flex;flex-wrap:wrap;gap:2mm 4mm;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:9pt;}
+.classrow span{border:.35mm solid #333;border-radius:6mm;padding:1.2mm 3mm;}
+.hc-sent{margin-top:4mm;}
+.pentawrap{text-align:center;margin-top:2mm;}
+.pentawrap svg{width:64mm;height:65mm;}
+.pentanote{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:8pt;color:#555;}
+
+/* ── stage-clear stickers ── */
+.stk-grid{display:grid;grid-template-columns:repeat(4,42mm);gap:4.5mm;justify-content:center;margin-top:3mm;}
+.stk{width:42mm;height:42mm;border-radius:50%;border:.35mm dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:2mm;break-inside:avoid;background:#fff;}
+.stk::before{content:'';position:absolute;inset:1.7mm;border-radius:50%;border:1mm solid var(--sa,#9060c0);}
+.stk .em{font-size:8.6mm;line-height:1;}
+.stk svg.arc{position:absolute;inset:0;width:100%;height:100%;}
+.stk .a-top{font-weight:600;font-family:Fredoka,'Zen Maru Gothic',sans-serif;font-size:9.6px;fill:var(--sa,#9060c0);letter-spacing:.01em;}
+.stk .a-btm{font-family:'Zen Maru Gothic','Fredoka',sans-serif;font-weight:700;font-size:5.6px;fill:#666;letter-spacing:.03em;}
+.stk .ci{width:47%;height:47%;object-fit:contain;}
+.stk .st{font-weight:600;font-family:Fredoka,'Zen Maru Gothic',sans-serif;font-size:5.4pt;letter-spacing:.01em;color:#111;margin-top:1.4mm;}
+.stk .cl{font-weight:700;font-size:9pt;color:var(--sa,#9060c0);line-height:1.2;}
+.stk .nm{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:4.8pt;color:#555;max-width:33mm;line-height:1.35;}
+/* ── vocab mini-cards (8-up) ── */
+.mc-grid{display:grid;grid-template-columns:repeat(2,88mm);grid-auto-rows:60mm;justify-content:center;margin-top:2mm;}
+.mc{border:.3mm dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4mm;break-inside:avoid;background:#fff;}
+.mc .w{font-family:'Comic Relief','Fredoka',sans-serif;font-weight:700;color:#111;line-height:1.1;}
+.mc .k{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:9pt;color:#888;margin-top:1.5mm;}
+.mc .m{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:12.5pt;font-weight:700;color:#333;margin-top:1mm;}
+.mc .cat{font-size:6.5pt;color:#999;margin-top:1.6mm;letter-spacing:.05em;font-family:'Zen Maru Gothic',sans-serif;}
+/* card backs: night-sky crest, forced to print in color */
+.mcb{border:.3mm dashed #999;position:relative;display:flex;align-items:center;justify-content:center;background:#2a1b45;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;}
+.mcb::before{content:'';position:absolute;inset:3mm;border:.5mm solid #c9a030;border-radius:3mm;}
+.mcb::after{content:'✦ ✧ ✦';position:absolute;top:5.5mm;left:0;right:0;text-align:center;color:#c9a030;font-size:8pt;letter-spacing:.5em;}
+.mcb .crest{width:20mm;height:20mm;border-radius:50%;border:.6mm solid #c9a030;display:flex;align-items:center;justify-content:center;font-size:11mm;color:#f5d76e;background:rgba(245,238,220,.08);}
+.mcb .bt{position:absolute;bottom:5mm;left:0;right:0;text-align:center;color:#e8d9a8;font-family:'Fredoka',sans-serif;font-weight:700;font-size:8pt;letter-spacing:.12em;}
+.mcb .bt small{display:block;font-family:'Zen Maru Gothic',sans-serif;font-size:6.5pt;letter-spacing:.3em;color:#bfa8e0;margin-top:.5mm;}
+.mcb .cbi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;}
+.mcb-empty{border:none;background:none;-webkit-print-color-adjust:exact;}
+/* ── JHS codex tables ── */
+.jhs-table{width:100%;border-collapse:collapse;font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.78rem;margin-top:10px;background:#fff;border-radius:8px;overflow:hidden;}
+.jhs-table th,.jhs-table td{border:1px solid #a99;padding:6px 8px;text-align:center;color:var(--text-dark);}
+.jhs-table th{background:var(--purple-pale);}
+.jhs-note{font-family:'Zen Maru Gothic','Kosugi Maru',sans-serif;font-size:.76rem;background:#fff;border:2px dashed rgba(144,96,192,.4);border-radius:12px;padding:10px 14px;color:var(--text-soft);line-height:1.8;margin-top:12px;}
+@media (max-width:640px){
+  .sheet{transform-origin:top left;}
+}
+/* ══════════ PRINT ══════════ */
+@page{size:A4;margin:0;}
+@media print{
+  body{background:#fff;}
+  #stars,.starfield,.no-print{display:none!important;}
+  .wrap{max-width:none;padding:0;}
+  .scr{display:none!important;}
+  #print-root{display:block!important;}
+  .preview{background:none;padding:0;border-radius:0;overflow:visible;}
+  .sheet{box-shadow:none;margin:0;width:auto;min-height:296mm;height:auto;page-break-after:always;padding:12mm 14mm;}
+  .sheet:last-child{page-break-after:auto;}
+  .sp-body{display:block!important;}
+  .sp-head .chev{display:none;}
+  .sp-head{cursor:default;}
+}
+#print-root{display:none;} /* only ever visible to the printer (see @media print) */
+/* touch sizes: every control at least 44px (fingers on school tablets) */
+.mini-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;}
+</style>
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=4">
+</head>
+<body data-page="classroom">
+<div class="starfield" id="starfield"></div>
+<div class="wrap">
+
+  <header class="top-head no-print">
+    <header class="lk-bar"><a class="lk-ib" href="/sneak-peek/" aria-label="Home ホーム">🏠</a><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><span></span></header><h1 class="lk-h1"><img class="lk-title" src="/sneak-peek/quest-kit/titles/classroom.webp" alt="Classroom"></h1><p class="lk-sub"><ruby>教室<rt>きょうしつ</rt></ruby></p><p class="top-sub" id="top-sub">Grammar book · Worksheet Forge · Hero Cards!<br>Print it, write it, level up!<br><span class="dj">ぶんぽうの本(ほん)・プリント工房(こうぼう)・ヒーローカード！プリントして、書(か)いて、レベルアップしよう！</span></p>
+    <div class="mini-row">
+      <button class="mini-btn on" id="furi-btn" type="button">Furigana ふりがな：ON</button>
+    </div>
+  </header>
+
+  <!-- ══ TITLE ══ -->
+  <section class="scr on" id="scr-title">
+    <div class="wing-grid">
+      <button class="wing" data-go="codex">
+        <span class="ic">📜</span>
+        <span class="t">Grammar Codex<span class="jp">魔法文法大全(まほうぶんぽうたいぜん)</span></span>
+        <span class="d">Every spell card from the story — browse by stage or by grammar type!<span class="dj">ストーリーの呪文(じゅもん)カードぜんぶ！ステージべつ・ぶんぽうべつで見(み)られるよ。</span></span>
+        <span class="go">▶</span>
+      </button>
+      <button class="wing" data-go="forge">
+        <span class="ic">🖨</span>
+        <span class="t">Worksheet Forge<span class="jp">プリント工房(こうぼう)</span></span>
+        <span class="d">Reorder · fill-in · mistake hunt · copywork · free writing. Answer keys included!<span class="dj">ならべかえ・あなうめ・まちがいさがし・写(うつ)して書(か)こう・英作文(えいさくぶん)。こたえつき！</span></span>
+        <span class="go">▶</span>
+      </button>
+      <button class="wing" data-go="prints">
+        <span class="ic">🦸</span>
+        <span class="t">Hero Printouts<span class="jp">ヒーローの紙(かみ)アイテム</span></span>
+        <span class="d">Make your very own Hero Card — draw yourself and introduce yourself in English!<span class="dj">きみだけのヒーローカードを作(つく)ろう！えをかいて、英語(えいご)でじこしょうかい！</span></span>
+        <span class="go">▶</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══ CODEX ══ -->
+  <section class="scr" id="scr-codex">
+    <button class="btn small btn-back no-print" data-go="title">← もどる</button>
+    <div class="panel no-print">
+      <h2>📜 Grammar Codex<span class="jp">Pick a stage or grammar type · 見(み)たいステージ・ぶんぽうをえらんでね</span></h2>
+      <div class="chiprow" id="codex-mode">
+        <button class="pickchip on" data-cm="stage">By Stage・ステージべつ</button>
+        <button class="pickchip" data-cm="type">By Grammar・ぶんぽうべつ</button>
+        <button class="pickchip" data-cm="jhs">🚀 その先(さき)へ！中(ちゅう)2・中(ちゅう)3</button>
+      </div>
+      <div class="chiprow" id="codex-chips"></div>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn gold small" id="codex-print">🖨 このページを いんさつ</button>
+      </div>
+    </div>
+    <div id="codex-list"></div>
+  </section>
+
+  <!-- ══ FORGE ══ -->
+  <section class="scr" id="scr-forge">
+    <button class="btn small btn-back no-print" data-go="title">← もどる</button>
+    <div class="panel no-print">
+      <h2>🖨 Worksheet Forge<span class="jp">プリントを作(つく)ろう！</span></h2>
+      <p class="hint-line">① ステージをえらぶ（いくつでも）</p>
+      <div class="chiprow" id="forge-stages"></div>
+      <p class="hint-line">② プリントのしゅるいをえらぶ</p>
+      <div class="chiprow" id="forge-types">
+        <button class="pickchip goldon on" data-t="unscramble">🧩 ならべかえ</button>
+        <button class="pickchip goldon" data-t="blank">✏️ あなうめ</button>
+        <button class="pickchip goldon" data-t="fix">🔍 まちがいさがし</button>
+        <button class="pickchip goldon" data-t="copy">📝 写(うつ)して書(か)こう</button>
+        <button class="pickchip goldon" data-t="prod">🖊 英作文(えいさくぶん)</button>
+      </div>
+      <p class="hint-line" style="margin-top:10px;">③ もんだいのかず と シード（おなじ番号(ばんごう)＝おなじプリント）</p>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px;">
+        <label class="inline">Questions もんだい数(すう) <input class="num" id="forge-n" type="number" min="3" max="12" value="6"></label>
+        <label class="inline">Seed シード <input class="num" id="forge-seed" type="number" min="1" max="9999" value="1"></label>
+        <button class="btn" id="forge-gen">🎲 Make Worksheets!・プリントを作(つく)る！</button>
+      </div>
+      <div id="forge-actions" style="margin-top:12px;display:none;gap:10px;flex-wrap:wrap;">
+        <button class="btn gold small" id="forge-print">🖨 Print・いんさつ（もんだい）</button>
+        <button class="btn gold small" id="forge-print-ans">🖨 Print Answers・いんさつ（こたえ・赤(あか)）</button>
+        <label class="inline"><input type="checkbox" id="forge-show-ans"> Show answers on screen・がめんで こたえを見(み)る</label>
+      </div>
+    </div>
+    <div class="preview" id="forge-preview" style="display:none;"></div>
+  </section>
+
+  <!-- ══ PRINTOUTS ══ -->
+  <section class="scr" id="scr-prints">
+    <button class="btn small btn-back no-print" data-go="title">← もどる</button>
+
+    <div class="panel no-print">
+      <h2>🎲 Sugoroku Board<span class="jp">すごろくボード</span></h2>
+      <p class="hint-line">Print the class board game and play at home!<br><span class="dj">クラスでやった すごろくを おうちでも！A4よこ1まいで印刷(いんさつ)できるよ。大(おお)きくしたいときは ポスター用(よう)の画像(がぞう)を使(つか)ってね。</span></p>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="sugoroku_board_A4.pdf" download style="text-decoration:none;">📄 A4 Board (PDF)・A4ボード</a>
+        <a class="btn gold small" href="sugoroku_board_print.jpg" download style="text-decoration:none;">🖼 Poster Size (JPG)・ポスターサイズ</a>
+      </div>
+    </div>
+
+    <div class="panel no-print">
+      <h2>🎴 Sugoroku Encounter Cards<span class="jp">すごろく であいカード</span></h2>
+      <p class="hint-line">Print all 56 cards, or change the questions and print your own set! 9 cards on each A4 page.<br><span class="dj">56まいのカードを印刷(いんさつ)しよう！質問(しつもん)を変(か)えて、自分(じぶん)だけのカードも作(つく)れるよ。A4・1ページに9まい。</span></p>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="sugoroku_encounter_cards_A4.pdf" download style="text-decoration:none;">📄 All 56 Cards (PDF)・全(ぜん)カード</a>
+        <a class="btn gold small" href="/sneak-peek/sugoroku/digital/#cards" style="text-decoration:none;">✏️ Make Your Own・自分(じぶん)で作(つく)る</a>
+      </div>
+      <p class="hint-line" style="margin-top:8px;opacity:.75;">Print at 100%, on both sides, and flip on the long edge.<br><span class="dj">100%・両面(りょうめん)印刷(いんさつ)・長辺(ちょうへん)とじで印刷(いんさつ)してね。</span></p>
+    </div>
+
+    <div class="panel no-print">
+      <h2>🦸 My Hero Card<span class="jp">きみだけのヒーローカード！</span></h2>
+      <p class="hint-line">えをかいて、クラスをえらんで、ステータスをぬって、英語(えいご)でじこしょうかい！ぜんぶA4・1まいだよ。</p>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="hc-gen">🦸 Open the Card・カードを ひらく</button>
+        <button class="btn gold small" id="hc-print" style="display:none;">🖨 Print・いんさつ</button>
+      </div>
+    </div>
+    <div class="preview" id="hc-preview" style="display:none;"></div>
+
+    <div class="panel no-print">
+      <h2>⭐ Stage-Clear Stickers<span class="jp">ステージクリア・シール</span></h2>
+      <p class="hint-line">クリアした子(こ)へのごほうびシール！ふつうの紙(かみ)に印刷(いんさつ)して切(き)ってもいいし、丸(まる)シール用紙(ようし)でもOK。</p>
+      <div class="chiprow" id="stk-chips"></div>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="stk-gen">⭐ Make Sticker Sheet・シールシートを作(つく)る</button>
+        <button class="btn gold small" id="stk-print" style="display:none;">🖨 Print・いんさつ</button>
+      </div>
+    </div>
+    <div class="preview" id="stk-preview" style="display:none;"></div>
+
+    <div class="panel no-print">
+      <h2>🎴 Vocab Mini-Cards<span class="jp">たんごミニカード（1ページ8まい）</span></h2>
+      <p class="hint-line">Pick stages and make cut-out vocab cards!<br><span class="dj">ステージをえらんで、切(き)りとり式(しき)のたんごカードを作(つく)ろう！</span></p>
+      <div class="chiprow" id="mc-stages"></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+        <label class="inline">カードのかず <input class="num" id="mc-n" type="number" min="8" max="48" value="24"></label>
+        <button class="btn" id="mc-gen">🎴 Make Cards・カードを作(つく)る</button>
+        <button class="btn gold small" id="mc-print" style="display:none;">🖨 Print・いんさつ</button>
+      </div>
+    </div>
+    <div class="preview" id="mc-preview" style="display:none;"></div>
+  </section>
+
+</div>
+
+<!-- print-only root: whatever is being printed gets cloned here -->
+<div id="print-root"></div>
+
+<script>
+/* iPad/remote debugging: add ?debug=1 to the URL to see errors on screen */
+if(location.search.indexOf('debug')>-1){(function(){
+  var box=null;
+  function show(msg){
+    if(!box){box=document.createElement('pre');
+      box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-height:45%;overflow:auto;background:#7a1f1f;color:#fff;font:12px/1.5 monospace;padding:10px 12px;border-radius:10px;z-index:99999;white-space:pre-wrap;margin:0;';
+      (document.body||document.documentElement).appendChild(box);}
+    box.textContent+=msg+'\n';}
+  window.addEventListener('error',function(e){
+    show('❌ '+(e.message||'error')+(e.filename?'\n   @ line '+e.lineno:'')); },true);
+  window.addEventListener('unhandledrejection',function(e){
+    show('❌ promise: '+(e.reason&&e.reason.message?e.reason.message:e.reason)); });
+  window.addEventListener('load',function(){ if(!box)show('✅ loaded with no errors — UA: '+navigator.userAgent.slice(0,80)); });
+})();}
+
+const DATA={"stages":[{"id":0,"nameEn":"The Voice at Morning Break","nameJp":"中休(なかやす)みの声(こえ)","gram":"あいさつ・アルファベット・自己紹介(じこしょうかい)のきほん","accent":"#8a5a30","hasPool":true},{"id":1,"nameEn":"Arrival","nameJp":"到着(とうちゃく)","gram":"I am 〜 / Are you 〜? / I can 〜 の魔法","accent":"#9060c0","hasPool":true},{"id":2,"nameEn":"The Guardian Dossiers","nameJp":"守護者(しゅごしゃ)ファイル","gram":"This is 〜 / He is・She is 〜 / What is 〜? の魔法","accent":"#9060c0","hasPool":true},{"id":3,"nameEn":"The Castle Town","nameJp":"お城下町(じょうかまち)","gram":"Do you 〜? / What 〜 do you like? / How many 〜?","accent":"#c9a030","hasPool":true},{"id":4,"nameEn":"The Treasure Room","nameJp":"宝物(ほうもつ)の部屋(へや)","gram":"めいれい文(ぶん) / Don't 〜 / Let's 〜 / What time 〜?","accent":"#c9a030","hasPool":true},{"id":5,"nameEn":"Forest Reports","nameJp":"森(もり)からのほうこく","gram":"He・She + 動詞(どうし)s / does・doesn't","accent":"#4a9040","hasPool":true},{"id":6,"nameEn":"The Seed and the Giant","nameJp":"たねと巨人(きょじん)","gram":"Whose 〜? / Which 〜? / him・her・it","accent":"#4a9040","hasPool":true},{"id":7,"nameEn":"Three Loud Personalities","nameJp":"三(みっ)つの大(おお)きな声(こえ)","gram":"現在進行形(げんざいしんこうけい)（be + 〜ing）","accent":"#d05a3a","hasPool":true},{"id":8,"nameEn":"The Dragon's Questions","nameJp":"ドラゴンの質問(しつもん)","gram":"want to 〜 / like 〜ing / look + けいようし","accent":"#d05a3a","hasPool":true},{"id":9,"nameEn":"The Sky Mages","nameJp":"空(そら)の魔法使(まほうつか)いたち","gram":"過去形(かこけい)（〜ed・不規則動詞(ふきそくどうし)）","accent":"#3a78c0","hasPool":true},{"id":10,"nameEn":"General Winter","nameJp":"冬将軍(ふゆしょうぐん)","gram":"過去(かこ)のまとめ：was / were・How was ~?・思(おも)い出(で)を語(かた)る","accent":"#3a78c0","hasPool":true},{"id":11,"nameEn":"The Last Spell","nameJp":"最後(さいご)の魔法(まほう)","gram":"そうふくしゅう＋フィナーレ","accent":"#9060c0","hasPool":true}],"spells":[{"stage":0,"en":"Nice to meet you.","jp":"はじめまして。","lines":["はじめて会(あ)った人(ひと)へのあいさつ！返事(へんじ)は Nice to meet you, too.（too をつけて返(かえ)す）","時間(じかん)のあいさつ: Good morning（朝）/ Good afternoon（昼）/ Good evening（夕方）","わかれるとき: See you later! / See you! / Goodbye!"],"warn":"⚠️ Good night は「おやすみ」！寝(ね)るとき・夜(よる)わかれるときだけ"},{"stage":0,"en":"How are you? — I'm fine, thank you.","jp":"元気(げんき)ですか？——元気(げんき)です、ありがとう。","lines":["返事(へんじ)はいろいろ: I'm fine. / I'm good. / I'm great! / I'm sleepy... / I'm hungry...","聞(き)き返(かえ)すとカンペキ: How are you? / And you?","I'm は I am の合体形(がったいけい)（' = アポストロフィ）"],"warn":"⚠️ 丸暗記(まるあんき)の棒読(ぼうよ)みじゃなくて、今日(きょう)の本当(ほんとう)の気持(きも)ちを選(えら)ぼう！"},{"stage":0,"en":"What's your name? — My name is Lumi.","jp":"名前(なまえ)は？——ルミです。","lines":["What's = What is の合体形(がったいけい)","答(こた)え方(かた)は2つ: My name is ~. / I'm ~.","your（あなたの）と my（わたしの）はペアで変身(へんしん)！"],"warn":"⚠️ よくあるミス: What's you name?（you ではなく your！）"},{"stage":0,"en":"I am eleven years old.","jp":"わたしは11さいです。","lines":["How old are you?（何(なん)さい？）に答(こた)える文(ぶん)","years old は2語(ご)セット。短(みじか)く I'm eleven. でもOK","数(かず)の英語(えいご): ten / eleven / twelve をチェック！"],"warn":"⚠️ よくあるミス: eleven year old（years の s を忘(わす)れない！）"},{"stage":1,"en":"I am a hero.","jp":"わたしはヒーローです。","lines":["be動詞(どうし)は主語(しゅご)で変身(へんしん): I am / You are / He・She・It is / We・They are","合体形(がったいけい): I'm / You're / He's / She's / It's","質問(しつもん): Are you a hero? — Yes, I am. / No, I'm not.","否定(ひてい): I am not scared. = I'm not scared."],"warn":"⚠️ よくあるミス: I is ~ / You is ~（主語(しゅご)と be動詞(どうし)のペアをまちがえない！）"},{"stage":1,"en":"I like volleyball.","jp":"バレーボールが好(す)きです。","lines":["like（好き）・play（する）・have（持っている）＝「一般動詞(いっぱんどうし)」","自己(じこ)しょうかい無限大(むげんだい): I like ~. / I play ~. / I have ~.","否定(ひてい)は don't: I don't like big dogs. / I don't play baseball."],"warn":"⚠️ よくあるミス: I am like volleyball.（be動詞(どうし)と一般動詞(いっぱんどうし)は同時(どうじ)に使(つか)わない！）"},{"stage":1,"en":"I can run fast.","jp":"速(はや)く走(はし)れます。","lines":["can + 動詞(どうし)のもとの形(かたち) = 「できる」","できない: can't（= cannot）: I can't fly.","質問(しつもん): Can you swim? — Yes, I can. / No, I can't.","can のうしろの動詞(どうし)は変身(へんしん)しない: I can run ○ / I can runs ✕"],"warn":"⚠️ よくあるミス: I can to run（to はいらない！）"},{"stage":1,"en":"Are you ready? — Yes, I am!","jp":"準備(じゅんび)はいい？——はい！","lines":["be動詞(どうし)の質問(しつもん)は、be動詞(どうし)を前(まえ)に！ You are ready. → Are you ready?","答(こた)えは 主語(しゅご)+be動詞(どうし): Yes, I am. / Yes, we are. / No, I'm not.","Is she scary? — No, she isn't. も同(おな)じ形(かたち)"],"warn":"⚠️ よくあるミス: Are you ready? — Yes, I do.（Are~? には am / is / are で答(こた)える！）"},{"stage":2,"en":"This is Mimic.","jp":"これはミミックです。","lines":["This = これ・この（近(ちか)く）/ That = あれ・あの（遠(とお)く）","人(ひと)のしょうかいにも: This is my friend, Lumi.","質問(しつもん): Is this your bag? — Yes, it is. / No, it isn't."],"warn":"⚠️ 名前(なまえ)に a はつけない: This is a Mimic. ✕ → This is Mimic. ○"},{"stage":2,"en":"He is the guardian. She is strong.","jp":"彼(かれ)は守護者(しゅごしゃ)。彼女(かのじょ)は強(つよ)い。","lines":["He = 彼(かれ)（男(おとこ)の人(ひと)）/ She = 彼女(かのじょ)（女(おんな)の人(ひと)）/ It = 物(もの)・動物(どうぶつ)","2文目(ぶんめ)から He / She に置(お)きかえるとプロっぽい: This is Golem. He is kind.","否定(ひてい): He isn't scary. / She is not small."],"warn":"⚠️ He と She の言(い)いまちがいは超(ちょう)あるある！ゆっくり選(えら)ぼう"},{"stage":2,"en":"What is that? — It is a map.","jp":"あれは何(なに)？——地図(ちず)です。","lines":["What + be動詞(どうし) = 「何(なに)？」: What's that light?","答(こた)えは It is ~.（= It's ~.）","a と an: a map / an apple / an egg（ア・イ・ウ・エ・オの音(おと)の前(まえ)は an）"],"warn":"⚠️ What~? に Yes / No では答(こた)えられない！中身(なかみ)を答(こた)えよう"},{"stage":2,"en":"Is she scary? — No, she isn't.","jp":"彼女(かのじょ)はこわい？——ううん、こわくないよ。","lines":["Is / Are を前(まえ)に出(だ)して質問(しつもん)","短(みじか)い答(こた)え: Yes, she is. / No, she isn't.（isn't = is not）","Are they cute? — Yes, they are!"],"warn":"⚠️ よくあるミス: No, she doesn't.（be動詞(どうし)の質問(しつもん)には be動詞(どうし)で答(こた)える！）"},{"stage":3,"en":"Do you like bread? — Yes, I do.","jp":"パンは好(す)き？——はい、好(す)きです。","lines":["一般動詞(いっぱんどうし)の質問(しつもん)は Do を前(まえ)に！","答(こた)え: Yes, I do. / No, I don't.","2つの世界(せかい): Are you ~? → am/is/are で答(こた)える ／ Do you ~? → do/don't で答(こた)える"],"warn":"⚠️ よくあるミス: Do you are hungry?（Do と Are は混(ま)ぜない！）"},{"stage":3,"en":"What food do you like?","jp":"何(なん)の食(た)べ物(もの)が好(す)き？","lines":["What + 名詞(めいし) = 「何(なん)の〜」: What color / What sport / What subject / What animal","語順(ごじゅん): What food ＋ do you like?","答(こた)えはフルセンテンスで: I like hamburger steak and pork cutlet!"],"warn":"⚠️ よくあるミス: What do you like food?（What food はセットで前(まえ)に！）"},{"stage":3,"en":"How many gates does the castle have?","jp":"お城(しろ)には門(もん)がいくつある？","lines":["How many + 複数形(ふくすうけい)！: How many books / How many friends / How many rooms","答(こた)え: I have ten books. / It has four gates.","※ does は Stage 5 で正式(せいしき)に学(まな)ぶ「3人称(にんしょう)」のチラ見(み)せ！"],"warn":"⚠️ よくあるミス: How many book（複数(ふくすう)の s を忘(わす)れずに！）"},{"stage":3,"en":"I don't like scary places.","jp":"こわい場所(ばしょ)は好(す)きじゃないです。","lines":["否定(ひてい)は don't + 動詞(どうし)のもとの形(かたち)","I don't play baseball. / I don't have a pet.","「あまり〜ない」は I don't really like ~. でやわらかく"],"warn":"⚠️ よくあるミス: I don't likes（don't のうしろは、もとの形(かたち)！）"},{"stage":4,"en":"Hold the lamp high!","jp":"ランプを高(たか)くかかげて！","lines":["命令文(めいれいぶん) = 主語(しゅご)なし、動詞(どうし)のもとの形(かたち)からスタート！","Open the door. / Look at this. / Listen! / Run!","ていねいに: please をつける（前(まえ)でも後(うし)ろでもOK): Please help me. / Help me, please."],"warn":"⚠️ よくあるミス: You hold the lamp.（命令(めいれい)に You はつけない！）"},{"stage":4,"en":"Don't touch the crack!","jp":"ひびにさわらないで！","lines":["「〜しないで」= Don't + 動詞(どうし)","be動詞(どうし)の命令(めいれい)も Don't be ~: Don't be late! / Don't be scared.","Don't worry.（心配(しんぱい)しないで）/ Don't run in the hallway.（ろうかを走(はし)らない）"],"warn":"⚠️ よくあるミス: Not touch! / Don't touching!（Don't ＋ もとの形(かたち)！）"},{"stage":4,"en":"Let's seal the crack!","jp":"ひびを封印(ふういん)しよう！","lines":["「いっしょに〜しよう」= Let's + 動詞(どうし)","返事(へんじ): Yes, let's! / OK! / Sorry, I can't.","Let's = Let us の合体形(がったいけい)"],"warn":"⚠️ よくあるミス: Let's played（Let's のうしろも、もとの形(かたち)！）"},{"stage":4,"en":"What time do we start? — We start at 9 p.m.","jp":"何時(なんじ)にはじめる？——夜(よる)9時(じ)だよ。","lines":["時間(じかん)を聞(き)く2パターン: What time is it?（今(いま)何時(なんじ)？）/ What time do you ~?（何時(なんじ)に〜する？）","答(こた)えは at: at nine / at 9 p.m. / at noon（正午(しょうご)）","a.m. = 午前(ごぜん) / p.m. = 午後(ごご)"],"warn":"⚠️ よくあるミス: We start 9 p.m.（at を忘(わす)れない！）"},{"stage":5,"en":"She helps the fairy.","jp":"彼女(かのじょ)は妖精(ようせい)を助(たす)けます。","lines":["主語(しゅご)が He・She・It（3人称(にんしょう)・単数(たんすう)）→ 動詞(どうし)に s！","help→helps / play→plays / like→likes / know→knows","特別(とくべつ)な変身(へんしん): go→goes / watch→watches / study→studies / fly→flies / have→has"],"warn":"⚠️ よくあるミス: He like ~ / She haves ~（has！）"},{"stage":5,"en":"He doesn't sleep.","jp":"彼(かれ)はねむりません。","lines":["3人称(にんしょう)の否定(ひてい)は doesn't + もとの形(かたち)","doesn't が s を吸(す)い取(と)る！: He doesn't sleeps ✕ → He doesn't sleep ○","I / You / We / They は don't のまま: I don't know."],"warn":"⚠️ s の二重(にじゅう)づけに注意(ちゅうい)！ doesn't ＋ もとの形(かたち)"},{"stage":5,"en":"Does Golem sleep? — Yes, he does.","jp":"ゴーレムはねむる？——うん、ねむるよ。","lines":["質問(しつもん)は Does を前(まえ)に、動詞(どうし)はもとの形(かたち)","答(こた)え: Yes, he does. / No, he doesn't.","Do と Does の使(つか)い分(わ)け = 主語(しゅご)で決(き)まる: Do you ~? / Does she ~?"],"warn":"⚠️ よくあるミス: Does he sleeps?（Does が s を引(ひ)き受(う)ける！）"},{"stage":5,"en":"The Fairy watches him every night.","jp":"妖精(ようせい)は毎晩(まいばん)彼(かれ)を見守(みまも)ります。","lines":["3人称(にんしょう)の -s は「いつもの習慣(しゅうかん)」を語(かた)るのが得意(とくい)","時(とき)のことば: every day / every morning / always / usually / sometimes","He cuts wood every morning. / She flies all around every day."],"warn":"⚠️ 「今(いま)している」は Stage 7 の 〜ing！「いつも」と「今(いま)」のちがいに注目(ちゅうもく)"},{"stage":6,"en":"Whose axe is this? — It's the Woodcutter's.","jp":"このおのは、だれの？——木(き)こりさんのです。","lines":["Whose = 「だれの」","答(こた)え方(かた): 名前(なまえ) + 's: Wumble's turnip / Lumi's wand / the Fairy's bag","「わたしのもの」チームでも答(こた)えられる: It's mine. / yours / his / hers"],"warn":"⚠️ Whose と Who's（= Who is）は音(おと)が同(おな)じ！スペルに注意(ちゅうい)"},{"stage":6,"en":"Give it to him.","jp":"彼(かれ)にわたしてあげて。","lines":["動詞(どうし)のうしろでは変身(へんしん)！: I→me / he→him / she→her / we→us / they→them","Give it to me! / Look at her. / Help us! / I know them.","主語(しゅご)の形(かたち)と使(つか)い分(わ)け: He is kind. ↔ I like him."],"warn":"⚠️ よくあるミス: Give it to he.（to のうしろは him！）"},{"stage":6,"en":"Which path is safe?","jp":"どっちの道(みち)が安全(あんぜん)？","lines":["Which = 「どっち・どれ」（選(えら)ぶ質問(しつもん)）","Which do you like, A or B? — I like A.","Which is real, this chest or that one?"],"warn":"⚠️ A or B? の読(よ)み方(かた): A は上(あ)げ調子(ちょうし)↗、B は下(さ)げ調子(ちょうし)↘"},{"stage":6,"en":"This is my wand. That turnip is his.","jp":"これはわたしの杖(つえ)。あのカブは彼(かれ)のもの。","lines":["「〜の」チーム（名詞(めいし)とセット）: my / your / his / her / our / their + もの","「〜のもの」チーム（1語(ご)で使(つか)える）: mine / yours / his / hers / ours / theirs","同(おな)じ意味(いみ)の2つの言(い)い方(かた): My wand is purple. = The purple wand is mine."],"warn":"⚠️ her（彼女(かのじょ)の〜）と hers（彼女(かのじょ)のもの）のちがい！"},{"stage":7,"en":"I am guarding this bridge!","jp":"この橋(はし)を守(まも)ってるんだ！","lines":["「今(いま)まさに！」= be動詞(どうし) + 動詞(どうし)ing（現在進行形(げんざいしんこうけい)）","be動詞(どうし)は主語(しゅご)で変身(へんしん): I am ~ing / He is ~ing / They are ~ing","ing のつけ方(かた): play→playing / make→making（e を取(と)る）/ run→running（重(かさ)ねる）/ swim→swimming"],"warn":"⚠️ よくあるミス: I am guard ~ / I guarding ~（be動詞(どうし) と ing、両方(りょうほう)必要(ひつよう)！）"},{"stage":7,"en":"What are you doing? — I am cooking.","jp":"何(なに)をしているの？——料理(りょうり)してるよ。","lines":["質問(しつもん)の形(かたち): What + be動詞(どうし) + 主語(しゅご) + doing?","What is Golem doing? — He is throwing rocks!","Yes/No 質問(しつもん)は be動詞(どうし)を前(まえ)に: Are you listening? — Yes, I am."],"warn":"⚠️ よくあるミス: What do you doing?（do じゃなくて are！）"},{"stage":7,"en":"She isn't eating anything.","jp":"彼女(かのじょ)は何(なに)も食(た)べていません。","lines":["否定(ひてい)は be動詞(どうし) + not + ing: isn't sleeping / aren't running","「いつも」と「今(いま)」のちがい: She eats steak every day.（習慣(しゅうかん)）↔ She isn't eating now.（今(いま)）","She isn't coming down. — 今(いま)の状況(じょうきょう)の実況(じっきょう)！"],"warn":"⚠️ doesn't と混(ま)ぜない！: She doesn't eating ✕ → She isn't eating ○"},{"stage":7,"en":"The crack is growing!","jp":"ひびが広(ひろ)がっている！","lines":["物(もの)も主語(しゅご)になれる: The ground is shaking. / The wind is blowing.","実況中継(じっきょうちゅうけい)の魔法(まほう)＝進行形(しんこうけい)。ピンチの場面(ばめん)はぜんぶこれ！"],"warn":"⚠️ like・want・know は ing にしにくい動詞(どうし)（I am wanting ✕）"},{"stage":8,"en":"I want to eat steak.","jp":"ステーキが食(た)べたいです。","lines":["want to + 動詞(どうし) = 「〜したい」","I want to go home. / We want to help our friend.","3人称(にんしょう)は wants: She wants to see you.","名詞(めいし)なら want だけ: I want a cat.（ルミの誕生日(たんじょうび)！）"],"warn":"⚠️ よくあるミス: I want eat steak.（to を忘(わす)れない！）"},{"stage":8,"en":"I like eating steak.","jp":"ステーキを食(た)べるのが好(す)きです。","lines":["like ~ing = 「〜するのが好(す)き」","仲間(なかま): enjoy ~ing（楽しむ）/ be good at ~ing（得意(とくい)）: I'm good at running.","She likes flying. — 3人称(にんしょう)は likes"],"warn":"⚠️ よくあるミス: I like eat ~ / I'm good at run（ing の形(かたち)に！）"},{"stage":8,"en":"You look tired.","jp":"つかれて見(み)えます。","lines":["look + 形容詞(けいようし) = 「〜に見(み)える」","You look happy / hungry / sleepy / brave / cold.","3人称(にんしょう): She looks a little lonely.","「〜を見(み)る」の look at とはちがう！: Look at me!（見(み)て）↔ You look cold.（見(み)える）"],"warn":"⚠️ よくあるミス: You look like tired.（like は名詞(めいし)のとき: You look like a hero.）"},{"stage":8,"en":"What do you want? — I want to save both worlds.","jp":"何(なに)がしたい？——両方(りょうほう)の世界(せかい)を救(すく)いたい。","lines":["気持(きも)ちを聞(き)く・伝(つた)える表現(ひょうげん)セット","夢(ゆめ)を語(かた)る: I want to be a karuta queen.（〜になりたい = want to be）","ドラゴンはフルセンテンスの気持(きも)ちしか受(う)け取(と)らない！"],"warn":"⚠️ 短(みじか)いことばじゃなく、文(ぶん)まるごとで気持(きも)ちを！"},{"stage":9,"en":"We helped the fairy.","jp":"わたしたちは妖精(ようせい)を助(たす)けました。","lines":["過去(かこ) = 動詞(どうし) + ed: help→helped / play→played / call→called / visit→visited","スペル注意(ちゅうい): like→liked（d だけ）/ study→studied / stop→stopped","発音(はつおん)は3種類(しゅるい): helped（トゥ）/ played（ドゥ）/ wanted（イド）"],"warn":"⚠️ きのうの話(はなし)なのに ed を忘(わす)れるのが No.1 ミス！"},{"stage":9,"en":"Dragon ate it in one bite.","jp":"ドラゴンはひと口(くち)で食(た)べました。","lines":["不規則動詞(ふきそくどうし)は「変身(へんしん)」する！","eat→ate / go→went / see→saw / say→said / give→gave / make→made","find→found / hear→heard / meet→met / have→had / get→got / come→came","変身表(へんしんひょう)は呪文(じゅもん)のように音読(おんどく)しよう！"],"warn":"⚠️ eated / goed / maked は ✕！変身(へんしん)をおぼえよう"},{"stage":9,"en":"Did you defeat Mimic? — No, we didn't. We saved him!","jp":"ミミックを倒(たお)した？——いいえ！助(たす)けました！","lines":["過去(かこ)の質問(しつもん) = Did + 主語(しゅご) + もとの形(かたち)","答(こた)え: Yes, we did. / No, we didn't.","否定(ひてい)も didn't + もとの形(かたち): I didn't cry."],"warn":"⚠️ よくあるミス: Did you defeated ~?（Did が過去(かこ)を引(ひ)き受(う)けるので、動詞(どうし)はもとの形(かたち)！）"},{"stage":9,"en":"We met the King yesterday.","jp":"わたしたちはきのう、王様(おうさま)に会(あ)いました。","lines":["過去(かこ)の時(とき)ことばセット: yesterday / last night / last week / two days ago / then","文(ぶん)の最初(さいしょ)でも最後(さいご)でもOK: Yesterday, we met the King.","時(とき)ことばがあったら過去形(かこけい)のサイン！"],"warn":"⚠️ Yesterday, I play games. ✕ → played！"},{"stage":10,"en":"The mountain was cold.","jp":"山(やま)は寒(さむ)かった。","lines":["be動詞(どうし)の過去(かこ): is・am → was ／ are → were","It was scary. / I was eleven then. / They were brave.","場所(ばしょ)にも: We were on the mountain top.","選(えら)び方(かた)は主語(しゅご)で: I・He・She・It → was ／ You・We・They → were"],"warn":"⚠️ よくあるミス: We was together.（We は were！）"},{"stage":10,"en":"Were you alone? — No, we weren't.","jp":"ひとりだったか？——いいえ、ちがいます。","lines":["質問(しつもん)は Was / Were を前(まえ)に: Was it fun? / Were you scared?","短(みじか)い答(こた)え: Yes, it was. / No, we weren't.","wasn't = was not ／ weren't = were not"],"warn":"⚠️ よくあるミス: Did you alone?（「〜だった？」は Was / Were！）"},{"stage":10,"en":"How was it? — It was wonderful!","jp":"どうだった？——最高(さいこう)でした！","lines":["感想(かんそう)を聞(き)く魔法(まほう)のことば: How was ~?","How was the steak? / How was your day? / How was the journey?","感想(かんそう)ことば: great / fun / exciting / wonderful / delicious / hard / long / scary"],"warn":"⚠️ 答(こた)えは It was + 感想(かんそう)ことば！ It was great!"},{"stage":10,"en":"My best memory was the steak.","jp":"いちばんの思(おも)い出(で)はステーキでした。","lines":["思(おも)い出(で)を語(かた)るパターン（小(しょう)6のまとめ！）: My best memory was ~.","過去形(かこけい)ミックスで語(かた)ろう: We made a steak. Dragon ate it in one bite. It was the best!","Did you have fun? — Yes, we did!","was / were と did / 〜ed を混(ま)ぜて使(つか)えたら、過去(かこ)マスター！"],"warn":"⚠️ この最終試練(さいしゅうしれん)は「過去(かこ)のまとめ」！Stage 9 の変身表(へんしんひょう)も総動員(そうどういん)！"},{"stage":11,"en":"We are heroes, and we are not alone.","jp":"ぼくたちはヒーロー——そして、ひとりじゃない。","lines":["最終(さいしゅう)ステージ＝ぜんぶの魔法(まほう)の合体(がったい)！","be動詞(どうし)・can・命令(めいれい)・does・Whose・〜ing・want to・過去形(かこけい)…全部(ぜんぶ)使(つか)うよ","2文(ぶん)を and / but でつなぐと大人(おとな)の文(ぶん): It was cold, but we were together."],"warn":"⚠️ ボスは全(ぜん)ステージから出題(しゅつだい)！"},{"stage":11,"en":"Together, we can do everything.","jp":"いっしょなら、ぜんぶできる。","lines":["「ヒーローの本当(ほんとう)の力(ちから)」をフルセンテンスで！","The true power of heroes is working together.","Thank you for everything.（for + こと・もの）"],"warn":"⚠️ 最後(さいご)の魔法(まほう)は、大(おお)きな声(こえ)で、みんなで！"},{"stage":11,"en":"Will we see you again?","jp":"また、会(あ)える？","lines":["will = 「〜でしょう」未来(みらい)のことば（JHS2年(ねん)のチラ見(み)せ！）","物語(ものがたり)のわかれの一文(いちぶん)として、まるごとおぼえよう","返事(へんじ)は…ルミを信(しん)じて！ Maybe in a book?"],"warn":"⚠️ 正式(せいしき)には中(ちゅう)2で学(まな)ぶよ（今(いま)は呪文(じゅもん)としてどうぞ）"}],"pool":[{"stage":0,"en":"Nice to meet you.","jp":"はじめまして。","chunks":["Nice","to","meet","you."],"traps":["meets","me"],"blank":{"i":2,"opts":["meet","meets","meeting","met"]},"broken":"Nice to meets you.","fixIdx":2,"fix":"meet","fixOpts":["meets","meeting","met"],"accept":["nice to meet you"],"speak":true,"hint":"はじめて会(あ)った人(ひと)への あいさつ！"},{"stage":0,"en":"I'm fine, thank you.","jp":"元気(げんき)です、ありがとう。","chunks":["I'm","fine,","thank","you."],"traps":["thanks","is"],"blank":{"i":0,"opts":["I'm","Im","Is","Me"]},"broken":"I'm fine, thanks you.","fixIdx":2,"fix":"thank","fixOpts":["thanks","thanking","thanked"],"accept":["i am fine thank you"],"speak":true,"hint":"「How are you?」に ていねいに 答(こた)えよう！"},{"stage":0,"en":"My name is Lumi.","jp":"わたしの名前(なまえ)はルミです。","chunks":["My","name","is","Lumi."],"traps":["are","am"],"blank":{"i":2,"opts":["is","am","are","be"]},"broken":"My name are Lumi.","fixIdx":2,"fix":"is","fixOpts":["are","am","be"],"accept":["my name is lumi"],"speak":true},{"stage":0,"en":"How are you?","jp":"元気(げんき)ですか？","chunks":["How","are","you?"],"traps":["is"],"blank":{"i":1,"opts":["are","is","am","do"]},"broken":"How is you?","fixIdx":1,"fix":"are","fixOpts":["is","am","do"],"accept":["how are you"],"speak":true,"hint":"あいてに「元気(げんき)？」と 聞(き)いてみよう！"},{"stage":0,"en":"Good morning, Lumi!","jp":"おはよう、ルミ！","chunks":["Good","morning,","Lumi!"],"traps":["night,"],"blank":{"i":1,"opts":["morning,","night,","evening,","afternoon,"]},"accept":["good morning lumi","good morning"],"speak":true,"hint":"朝(あさ)の あいさつ！"},{"stage":0,"en":"What's your name?","jp":"あなたの名前(なまえ)は？","chunks":["What's","your","name?"],"traps":["you"],"blank":{"i":1,"opts":["your","you","my","me"]},"broken":"What's you name?","fixIdx":1,"fix":"your","fixOpts":["you","yours","me"],"accept":["what is your name"],"speak":true,"hint":"名前(なまえ)を 聞(き)いてみよう！"},{"stage":0,"en":"I'm ready!","jp":"準備(じゅんび)オッケー！","chunks":["I'm","ready!"],"blank":{"i":0,"opts":["I'm","Me","My","Is"]},"accept":["i am ready"],"speak":true,"hint":"「準備(じゅんび)はいい？」→ ばっちり！と 答(こた)えよう"},{"stage":0,"en":"Thank you very much.","jp":"どうも ありがとうございます。","chunks":["Thank","you","very","much."],"traps":["many.","thanks"],"blank":{"i":3,"opts":["much.","many.","more.","lot."]},"broken":"Thank you very many.","fixIdx":3,"fix":"much.","fixOpts":["many.","more.","lot."],"accept":["thank you very much"],"speak":true},{"stage":0,"en":"You're welcome.","jp":"どういたしまして。","chunks":["You're","welcome."],"blank":{"i":0,"opts":["You're","Your","You","Yours"]},"accept":["you are welcome"],"speak":true,"hint":"「Thank you!」と 言(い)われたら？"},{"stage":0,"en":"See you later!","jp":"またあとでね！","chunks":["See","you","later!"],"traps":["Sees"],"blank":{"i":0,"opts":["See","Sees","Saw","Sea"]},"broken":"Sees you later!","fixIdx":0,"fix":"See","fixOpts":["Sees","Saw","Seeing"],"accept":["see you later","see you"],"speak":true,"hint":"わかれる ときの あいさつ！"},{"stage":0,"en":"I'm sorry.","jp":"ごめんなさい。","chunks":["I'm","sorry."],"blank":{"i":1,"opts":["sorry.","happy.","fine.","ready."]},"accept":["i am sorry"],"speak":true,"hint":"あやまる ときは？"},{"stage":0,"en":"That's OK.","jp":"だいじょうぶだよ。","chunks":["That's","OK."],"blank":{"i":0,"opts":["That's","Thats","That","This"]},"accept":["that is ok","that is okay"],"speak":true,"hint":"「I'm sorry.」と 言(い)われたら、やさしく…"},{"stage":0,"en":"Please help me!","jp":"たすけてください！","chunks":["Please","help","me!"],"traps":["helps"],"blank":{"i":1,"opts":["help","helps","helping","helped"]},"broken":"Please helps me!","fixIdx":1,"fix":"help","fixOpts":["helps","helping","helped"],"accept":["please help me","help me"],"speak":true,"hint":"ルミの さいしょの ことば！"},{"stage":0,"en":"I am eleven years old.","jp":"わたしは11さいです。","chunks":["I","am","eleven","years","old."],"traps":["year","is"],"blank":{"i":3,"opts":["years","year","olds","age"]},"broken":"I am eleven year old.","fixIdx":3,"fix":"years","fixOpts":["year","olds","age"],"accept":["i am eleven years old","i am eleven","i am twelve years old","i am twelve","i am ten years old","i am ten"],"speak":true,"hint":"「How old are you?」に 答(こた)えよう！（自分(じぶん)の年(とし)でOK）"},{"stage":1,"en":"I am a hero from Japan.","jp":"わたしは日本(にほん)から来(き)たヒーローです。","chunks":["I","am","a","hero","from","Japan."],"traps":["is","are"],"blank":{"i":1,"opts":["am","is","are","be"]},"broken":"I is a hero from Japan.","fixIdx":1,"fix":"am","fixOpts":["is","are","be"],"accept":["i am a hero from japan","i am a hero"],"speak":true,"hint":"自己(じこ)しょうかい しよう！"},{"stage":1,"en":"I like volleyball.","jp":"わたしはバレーボールが好(す)きです。","chunks":["I","like","volleyball."],"traps":["likes"],"blank":{"i":1,"opts":["like","likes","liking","liked"]},"broken":"I likes volleyball.","fixIdx":1,"fix":"like","fixOpts":["likes","liking","liked"],"accept":["i like volleyball"],"speak":true},{"stage":1,"en":"I can run fast.","jp":"わたしは速(はや)く走(はし)れます。","chunks":["I","can","run","fast."],"traps":["runs","cans"],"blank":{"i":1,"opts":["can","cans","do","am"]},"broken":"I can runs fast.","fixIdx":2,"fix":"run","fixOpts":["runs","running","ran"],"accept":["i can run fast"],"speak":true},{"stage":1,"en":"I can't fly.","jp":"わたしは飛(と)べません。","chunks":["I","can't","fly."],"traps":["flying"],"blank":{"i":1,"opts":["can't","can","don't","not"]},"broken":"I can't flying.","fixIdx":2,"fix":"fly.","fixOpts":["flying.","flies.","flew."],"accept":["i can not fly"],"speak":true},{"stage":1,"en":"Are you ready?","jp":"準備(じゅんび)はいい？","chunks":["Are","you","ready?"],"traps":["Is"],"blank":{"i":0,"opts":["Are","Is","Am","Do"]},"broken":"Is you ready?","fixIdx":0,"fix":"Are","fixOpts":["Is","Am","Does"],"accept":["are you ready"],"speak":true},{"stage":1,"en":"Yes, I am!","jp":"はい、そうです！","chunks":["Yes,","I","am!"],"traps":["is!"],"blank":{"i":2,"opts":["am!","is!","do!","are!"]},"accept":["yes i am"],"speak":true,"hint":"「Are you ready?」に 元気(げんき)よく 答(こた)えよう！"},{"stage":1,"en":"You are a hero, too.","jp":"きみもヒーローだよ。","chunks":["You","are","a","hero,","too."],"traps":["is","am"],"blank":{"i":1,"opts":["are","is","am","be"]},"broken":"You is a hero, too.","fixIdx":1,"fix":"are","fixOpts":["is","am","be"],"accept":["you are a hero too"],"speak":true},{"stage":1,"en":"I play soccer every day.","jp":"わたしは毎日(まいにち)サッカーをします。","chunks":["I","play","soccer","every","day."],"traps":["plays"],"blank":{"i":1,"opts":["play","plays","playing","played"]},"broken":"I plays soccer every day.","fixIdx":1,"fix":"play","fixOpts":["plays","playing","played"],"accept":["i play soccer every day"],"speak":true},{"stage":1,"en":"Can you jump?","jp":"ジャンプできる？","chunks":["Can","you","jump?"],"traps":["Do"],"blank":{"i":0,"opts":["Can","Do","Are","Is"]},"broken":"Can you jumps?","fixIdx":2,"fix":"jump?","fixOpts":["jumps?","jumping?","jumped?"],"accept":["can you jump"],"speak":true},{"stage":1,"en":"Yes, I can!","jp":"うん、できるよ！","chunks":["Yes,","I","can!"],"traps":["do!"],"blank":{"i":2,"opts":["can!","am!","do!","is!"]},"accept":["yes i can"],"speak":true,"hint":"「Can you run?」→ できるよ！と 答(こた)えよう"},{"stage":1,"en":"No, I can't.","jp":"ううん、できないよ。","chunks":["No,","I","can't."],"blank":{"i":2,"opts":["can't.","can.","don't.","not."]},"accept":["no i can not"],"speak":true,"hint":"「Can you fly?」→ できない！と 答(こた)えよう"},{"stage":1,"en":"I am not scared.","jp":"わたしは こわくないよ。","chunks":["I","am","not","scared."],"traps":["no"],"blank":{"i":2,"opts":["not","no","never","don't"]},"broken":"I am no scared.","fixIdx":2,"fix":"not","fixOpts":["no","never","none"],"accept":["i am not scared"],"speak":true},{"stage":1,"en":"We are heroes.","jp":"わたしたちはヒーローです。","chunks":["We","are","heroes."],"traps":["is","am"],"blank":{"i":1,"opts":["are","is","am","be"]},"broken":"We is heroes.","fixIdx":1,"fix":"are","fixOpts":["is","am","be"],"accept":["we are heroes"],"speak":true},{"stage":2,"en":"This is Mimic.","jp":"これはミミックです。","chunks":["This","is","Mimic."],"traps":["These","are"],"blank":{"i":0,"opts":["This","These","Them","It's"]},"broken":"This are Mimic.","fixIdx":1,"fix":"is","fixOpts":["are","am","be"],"accept":["this is mimic"],"speak":true,"hint":"ルミの ファイルを 見(み)せながら…"},{"stage":2,"en":"He is the guardian of the Castle Area.","jp":"彼(かれ)はお城(しろ)エリアの守護者(しゅごしゃ)です。","chunks":["He","is","the","guardian","of","the","Castle","Area."],"traps":["am"],"blank":{"i":1,"opts":["is","am","are","be"]},"broken":"He are the guardian of the Castle Area.","fixIdx":1,"fix":"is","fixOpts":["are","am","be"],"accept":["he is the guardian of the castle area"],"speak":true},{"stage":2,"en":"She is proud and strong.","jp":"彼女(かのじょ)は誇(ほこ)り高(たか)くて、強(つよ)い。","chunks":["She","is","proud","and","strong."],"traps":["are"],"blank":{"i":0,"opts":["She","He","It","They"]},"broken":"She are proud and strong.","fixIdx":1,"fix":"is","fixOpts":["are","am","be"],"accept":["she is proud and strong"],"speak":true},{"stage":2,"en":"He is very big and very kind.","jp":"彼(かれ)はとっても大(おお)きくて、とってもやさしい。","chunks":["He","is","very","big","and","very","kind."],"traps":["much"],"blank":{"i":2,"opts":["very","much","many","more"]},"broken":"He is very big and very kindly.","fixIdx":6,"fix":"kind.","fixOpts":["kindly.","kinds.","kindness."],"accept":["he is very big and very kind"],"speak":true},{"stage":2,"en":"What is that light?","jp":"あの光(ひかり)は何(なに)？","chunks":["What","is","that","light?"],"traps":["are"],"blank":{"i":1,"opts":["is","are","am","do"]},"broken":"What is that lights?","fixIdx":3,"fix":"light?","fixOpts":["lights?","lighting?","lighted?"],"accept":["what is that light","what is that"],"speak":true,"hint":"遠(とお)くの光(ひかり)を指(ゆび)さして 聞(き)こう！"},{"stage":2,"en":"Is she scary?","jp":"彼女(かのじょ)はこわいの？","chunks":["Is","she","scary?"],"traps":["Are"],"blank":{"i":0,"opts":["Is","Are","Am","Do"]},"broken":"Are she scary?","fixIdx":0,"fix":"Is","fixOpts":["Are","Am","Do"],"accept":["is she scary"],"speak":true},{"stage":2,"en":"No, she isn't.","jp":"ううん、こわくないよ。","chunks":["No,","she","isn't."],"blank":{"i":2,"opts":["isn't.","aren't.","don't.","not."]},"accept":["no she is not"],"speak":true,"hint":"「Is she scary?」→ こわくないよ！と 答(こた)えよう"},{"stage":2,"en":"That is General Winter.","jp":"あれは冬将軍(ふゆしょうぐん)です。","chunks":["That","is","General","Winter."],"traps":["Those"],"blank":{"i":0,"opts":["That","Those","Them","These"]},"broken":"That am General Winter.","fixIdx":1,"fix":"is","fixOpts":["am","are","be"],"accept":["that is general winter"],"speak":true},{"stage":2,"en":"He is quiet and cool.","jp":"彼(かれ)は静(しず)かで、クール。","chunks":["He","is","quiet","and","cool."],"traps":["She"],"blank":{"i":1,"opts":["is","am","are","do"]},"broken":"He is quiets and cool.","fixIdx":2,"fix":"quiet","fixOpts":["quiets","quietly","quieting"],"accept":["he is quiet and cool"],"speak":true},{"stage":2,"en":"It is a map.","jp":"それは地図(ちず)です。","chunks":["It","is","a","map."],"traps":["am"],"blank":{"i":2,"opts":["a","an","the","two"]},"broken":"It are a map.","fixIdx":1,"fix":"is","fixOpts":["are","am","be"],"accept":["it is a map"],"speak":true,"hint":"「What is this?」に 答(こた)えよう！（地図(ちず)だよ）"},{"stage":2,"en":"She is Lumi.","jp":"彼女(かのじょ)はルミです。","chunks":["She","is","Lumi."],"traps":["He"],"blank":{"i":0,"opts":["She","He","It","This"]},"broken":"She am Lumi.","fixIdx":1,"fix":"is","fixOpts":["am","are","be"],"accept":["she is lumi"],"speak":true,"hint":"「Who is she?」に 答(こた)えよう！"},{"stage":2,"en":"This is my wand.","jp":"これはわたしの杖(つえ)です。","chunks":["This","is","my","wand."],"traps":["me"],"blank":{"i":2,"opts":["my","me","I","mine"]},"broken":"This is me wand.","fixIdx":2,"fix":"my","fixOpts":["me","I","mine"],"accept":["this is my wand"],"speak":true},{"stage":2,"en":"He is my friend.","jp":"彼(かれ)はわたしの友達(ともだち)です。","chunks":["He","is","my","friend."],"traps":["are"],"blank":{"i":1,"opts":["is","am","are","do"]},"broken":"He is I friend.","fixIdx":2,"fix":"my","fixOpts":["I","me","mine"],"accept":["he is my friend"],"speak":true},{"stage":3,"en":"Do you like bread?","jp":"パンは好(す)きですか？","chunks":["Do","you","like","bread?"],"traps":["Does"],"blank":{"i":0,"opts":["Do","Does","Are","Is"]},"broken":"Does you like bread?","fixIdx":0,"fix":"Do","fixOpts":["Does","Are","Is"],"accept":["do you like bread"],"speak":true,"hint":"あいてに「パンは好(す)き？」と 聞(き)こう！"},{"stage":3,"en":"Yes, I do!","jp":"はい、好(す)きです！","chunks":["Yes,","I","do!"],"traps":["does!"],"blank":{"i":2,"opts":["do!","does!","am!","is!"]},"accept":["yes i do"],"speak":true,"hint":"「Do you like flowers?」→ 好(す)き！と 答(こた)えよう"},{"stage":3,"en":"No, I don't.","jp":"いいえ、好(す)きじゃないです。","chunks":["No,","I","don't."],"blank":{"i":2,"opts":["don't.","doesn't.","am not.","aren't."]},"accept":["no i do not"],"speak":true,"hint":"「Do you like natto?」→ 好(す)きじゃない ときは…"},{"stage":3,"en":"I like pink, too.","jp":"わたしもピンクが好(す)きです。","chunks":["I","like","pink,","too."],"traps":["likes"],"blank":{"i":1,"opts":["like","likes","liking","liked"]},"broken":"I likes pink, too.","fixIdx":1,"fix":"like","fixOpts":["likes","liking","liked"],"accept":["i like pink too"],"speak":true},{"stage":3,"en":"What color do you like?","jp":"何色(なにいろ)が好(す)きですか？","chunks":["What","color","do","you","like?"],"traps":["does"],"blank":{"i":2,"opts":["do","does","are","is"]},"broken":"What color does you like?","fixIdx":2,"fix":"do","fixOpts":["does","are","is"],"accept":["what color do you like"],"speak":true},{"stage":3,"en":"What food do you like?","jp":"何(なん)の食(た)べ物(もの)が好(す)きですか？","chunks":["What","food","do","you","like?"],"traps":["foods"],"blank":{"i":1,"opts":["food","foods","eat","meal"]},"broken":"What food do you likes?","fixIdx":4,"fix":"like?","fixOpts":["likes?","liking?","liked?"],"accept":["what food do you like"],"speak":true},{"stage":3,"en":"I like hamburger steak.","jp":"ハンバーグが好(す)きです。","chunks":["I","like","hamburger","steak."],"traps":["likes"],"blank":{"i":1,"opts":["like","likes","liking","liked"]},"accept":["i like hamburger steak"],"speak":true,"hint":"コックさんに 好(す)きな食(た)べ物(もの)を 教(おし)えよう！"},{"stage":3,"en":"Can you make them?","jp":"それ、作(つく)れますか？","chunks":["Can","you","make","them?"],"traps":["Do"],"blank":{"i":0,"opts":["Can","Do","Are","Is"]},"broken":"Can you makes them?","fixIdx":2,"fix":"make","fixOpts":["makes","making","made"],"accept":["can you make them"],"speak":true},{"stage":3,"en":"How many gates does the castle have?","jp":"お城(しろ)には門(もん)がいくつありますか？","chunks":["How","many","gates","does","the","castle","have?"],"traps":["do"],"blank":{"i":3,"opts":["does","do","is","are"]},"broken":"How many gates do the castle have?","fixIdx":3,"fix":"does","fixOpts":["do","is","are"],"accept":["how many gates does the castle have"],"speak":true,"hint":"王様(おうさま)の おきまりの 質問(しつもん)！"},{"stage":3,"en":"How many friends do you have?","jp":"友達(ともだち)は何人(なんにん)いますか？","chunks":["How","many","friends","do","you","have?"],"traps":["much"],"blank":{"i":1,"opts":["many","much","lot","more"]},"broken":"How many friends does you have?","fixIdx":3,"fix":"do","fixOpts":["does","is","are"],"accept":["how many friends do you have"],"speak":true},{"stage":3,"en":"I have many friends.","jp":"友達(ともだち)がたくさんいます。","chunks":["I","have","many","friends."],"traps":["has"],"blank":{"i":1,"opts":["have","has","haves","had"]},"broken":"I has many friends.","fixIdx":1,"fix":"have","fixOpts":["has","haves","had"],"accept":["i have many friends"],"speak":true},{"stage":3,"en":"I have a few friends.","jp":"友達(ともだち)は少(すこ)しいます。","chunks":["I","have","a","few","friends."],"blank":{"i":3,"opts":["few","little","much","lot"]},"accept":["i have a few friends"],"speak":true},{"stage":3,"en":"Do you like reading?","jp":"読書(どくしょ)は好(す)きですか？","chunks":["Do","you","like","reading?"],"traps":["Does"],"blank":{"i":3,"opts":["reading?","read?","reads?","readed?"]},"broken":"Do you like reads?","fixIdx":3,"fix":"reading?","fixOpts":["reads?","read?","readed?"],"accept":["do you like reading"],"speak":true},{"stage":3,"en":"I like comic books.","jp":"マンガが好(す)きです。","chunks":["I","like","comic","books."],"traps":["book"],"blank":{"i":3,"opts":["books.","book.","bookes.","booking."]},"accept":["i like comic books","i like comics"],"speak":true,"hint":"図書館(としょかん)で 小(ちい)さな声(こえ)で…"},{"stage":3,"en":"Where is the castle?","jp":"お城(しろ)はどこですか？","chunks":["Where","is","the","castle?"],"traps":["are"],"blank":{"i":0,"opts":["Where","What","Who","When"]},"broken":"Where are the castle?","fixIdx":1,"fix":"is","fixOpts":["are","am","do"],"accept":["where is the castle"],"speak":true,"hint":"道(みち)をたずねてみよう！"},{"stage":3,"en":"Turn left at the library.","jp":"図書館(としょかん)で左(ひだり)に曲(ま)がって。","chunks":["Turn","left","at","the","library."],"traps":["Turns"],"blank":{"i":1,"opts":["left","right","up","down"]},"broken":"Turns left at the library.","fixIdx":0,"fix":"Turn","fixOpts":["Turns","Turning","Turned"],"accept":["turn left at the library"],"speak":true},{"stage":3,"en":"You can see it on your right.","jp":"右手(みぎて)に見(み)えますよ。","chunks":["You","can","see","it","on","your","right."],"traps":["sees"],"blank":{"i":4,"opts":["on","in","at","by"]},"broken":"You can sees it on your right.","fixIdx":2,"fix":"see","fixOpts":["sees","seeing","saw"],"accept":["you can see it on your right"],"speak":true},{"stage":4,"en":"Hold the lamp high!","jp":"ランプを高(たか)くかかげて！","chunks":["Hold","the","lamp","high!"],"traps":["Holds"],"blank":{"i":0,"opts":["Hold","Holds","Holding","Held"]},"broken":"Holds the lamp high!","fixIdx":0,"fix":"Hold","fixOpts":["Holds","Holding","Held"],"accept":["hold the lamp high"],"speak":true,"hint":"ルミの さくせん、スタート！"},{"stage":4,"en":"Don't be late!","jp":"おくれないでね！","chunks":["Don't","be","late!"],"traps":["Not"],"blank":{"i":0,"opts":["Don't","Doesn't","Not","Isn't"]},"broken":"Don't is late!","fixIdx":1,"fix":"be","fixOpts":["is","are","am"],"accept":["do not be late"],"speak":true},{"stage":4,"en":"Let's meet at the door.","jp":"とびらの前(まえ)で会(あ)おう。","chunks":["Let's","meet","at","the","door."],"traps":["meets"],"blank":{"i":0,"opts":["Let's","Let","Lets","Do"]},"broken":"Let's meets at the door.","fixIdx":1,"fix":"meet","fixOpts":["meets","meeting","met"],"accept":["let us meet at the door"],"speak":true},{"stage":4,"en":"What time do we start?","jp":"何時(なんじ)にはじめる？","chunks":["What","time","do","we","start?"],"traps":["does"],"blank":{"i":2,"opts":["do","does","are","is"]},"broken":"What time does we start?","fixIdx":2,"fix":"do","fixOpts":["does","is","are"],"accept":["what time do we start"],"speak":true},{"stage":4,"en":"We start at 9 p.m.","jp":"夜(よる)9時(じ)スタートだよ。","chunks":["We","start","at","9","p.m."],"traps":["starts"],"blank":{"i":1,"opts":["start","starts","starting","started"]},"broken":"We starts at 9 p.m.","fixIdx":1,"fix":"start","fixOpts":["starts","starting","started"],"accept":["we start at 9 p.m.","we start at 9 pm","we start at nine pm","we start at nine p.m."],"speak":true},{"stage":4,"en":"Don't touch the crack!","jp":"ひびにさわらないで！","chunks":["Don't","touch","the","crack!"],"traps":["touches"],"blank":{"i":0,"opts":["Don't","Doesn't","Not","No"]},"broken":"Don't touches the crack!","fixIdx":1,"fix":"touch","fixOpts":["touches","touching","touched"],"accept":["do not touch the crack"],"speak":true},{"stage":4,"en":"Stay behind me.","jp":"わたしのうしろにいて。","chunks":["Stay","behind","me."],"traps":["Stays"],"blank":{"i":2,"opts":["me.","I.","my.","mine."]},"broken":"Stay behind I.","fixIdx":2,"fix":"me.","fixOpts":["I.","my.","mine."],"accept":["stay behind me"],"speak":true},{"stage":4,"en":"Give it to me!","jp":"それをよこせ！（ミミックのさけび！）","chunks":["Give","it","to","me!"],"traps":["I!"],"blank":{"i":3,"opts":["me!","I!","my!","mine!"]},"broken":"Give it to I!","fixIdx":3,"fix":"me!","fixOpts":["I!","my!","mine!"],"accept":["give it to me"],"speak":true},{"stage":4,"en":"Let's seal the crack!","jp":"ひびを封印(ふういん)しよう！","chunks":["Let's","seal","the","crack!"],"traps":["seals"],"blank":{"i":0,"opts":["Let's","Let","Lets","Do"]},"broken":"Let's seals the crack!","fixIdx":1,"fix":"seal","fixOpts":["seals","sealing","sealed"],"accept":["let us seal the crack"],"speak":true},{"stage":4,"en":"Open the door, please.","jp":"とびらを開(あ)けてください。","chunks":["Open","the","door,","please."],"traps":["Opens"],"blank":{"i":0,"opts":["Open","Opens","Opening","Opened"]},"broken":"Opens the door, please.","fixIdx":0,"fix":"Open","fixOpts":["Opens","Opening","Opened"],"accept":["open the door please"],"speak":true},{"stage":4,"en":"What time is it?","jp":"いま何時(なんじ)？","chunks":["What","time","is","it?"],"traps":["are"],"blank":{"i":2,"opts":["is","are","am","do"]},"broken":"What time are it?","fixIdx":2,"fix":"is","fixOpts":["are","am","do"],"accept":["what time is it"],"speak":true},{"stage":4,"en":"It is nine o'clock.","jp":"9時(じ)です。","chunks":["It","is","nine","o'clock."],"blank":{"i":1,"opts":["is","are","am","do"]},"broken":"It are nine o'clock.","fixIdx":1,"fix":"is","fixOpts":["are","am","be"],"accept":["it is nine o'clock","it is nine oclock","it is 9 o'clock","it is 9 oclock"],"speak":true,"hint":"「What time is it?」に 答(こた)えよう！（9時(じ)だよ）"},{"stage":4,"en":"Follow me, heroes!","jp":"ついてきて、ヒーローたち！","chunks":["Follow","me,","heroes!"],"traps":["Follows"],"blank":{"i":1,"opts":["me,","I,","my,","mine,"]},"broken":"Follows me, heroes!","fixIdx":0,"fix":"Follow","fixOpts":["Follows","Following","Followed"],"accept":["follow me heroes","follow me"],"speak":true},{"stage":4,"en":"We'd like pumpkin scones, please.","jp":"かぼちゃスコーンをください。","chunks":["We'd","like","pumpkin","scones,","please."],"traps":["likes"],"blank":{"i":1,"opts":["like","likes","liking","liked"]},"accept":["we would like pumpkin scones please","we would like pumpkin scones"],"speak":true,"hint":"パンやさんで、ていねいに注文(ちゅうもん)！"},{"stage":4,"en":"How many would you like?","jp":"いくつ、ほしいですか？","chunks":["How","many","would","you","like?"],"traps":["much"],"blank":{"i":1,"opts":["many","much","long","old"]},"broken":"How many would you likes?","fixIdx":4,"fix":"like?","fixOpts":["likes?","liking?","liked?"],"accept":["how many would you like"],"speak":true},{"stage":4,"en":"Here you are!","jp":"はい、どうぞ！","chunks":["Here","you","are!"],"blank":{"i":2,"opts":["are!","is!","do!","go!"]},"accept":["here you are","here you go"],"speak":true,"hint":"お店(みせ)の人(ひと)が、わたすときの ひとこと！"},{"stage":5,"en":"She helps the fairy.","jp":"彼女(かのじょ)は妖精(ようせい)を助(たす)けます。","chunks":["She","helps","the","fairy."],"traps":["help"],"blank":{"i":1,"opts":["helps","help","helping","helped"]},"broken":"She help the fairy.","fixIdx":1,"fix":"helps","fixOpts":["help","helping","helped"],"accept":["she helps the fairy"],"speak":true},{"stage":5,"en":"He doesn't sleep.","jp":"彼(かれ)はねむりません。","chunks":["He","doesn't","sleep."],"traps":["don't"],"blank":{"i":1,"opts":["doesn't","don't","isn't","not"]},"broken":"He don't sleep.","fixIdx":1,"fix":"doesn't","fixOpts":["don't","isn't","aren't"],"accept":["he does not sleep"],"speak":true,"hint":"ゴーレムの ほうこく、その1！"},{"stage":5,"en":"Does Golem sleep?","jp":"ゴーレムはねむりますか？","chunks":["Does","Golem","sleep?"],"traps":["Do"],"blank":{"i":0,"opts":["Does","Do","Is","Are"]},"broken":"Do Golem sleep?","fixIdx":0,"fix":"Does","fixOpts":["Do","Is","Are"],"accept":["does golem sleep"],"speak":true},{"stage":5,"en":"Yes, he does.","jp":"はい、ねむります。","chunks":["Yes,","he","does."],"blank":{"i":2,"opts":["does.","do.","is.","sleeps."]},"accept":["yes he does"],"speak":true,"hint":"「Does he ~?」に はい！と 答(こた)えよう"},{"stage":5,"en":"No, he doesn't.","jp":"いいえ、ちがいます。","chunks":["No,","he","doesn't."],"blank":{"i":2,"opts":["doesn't.","don't.","isn't.","does."]},"accept":["no he does not"],"speak":true,"hint":"「Does he ~?」に ちがう！と 答(こた)えよう"},{"stage":5,"en":"He throws rocks at trees.","jp":"彼(かれ)は木(き)に岩(いわ)を投(な)げます。","chunks":["He","throws","rocks","at","trees."],"traps":["throw"],"blank":{"i":1,"opts":["throws","throw","throwing","threw"]},"broken":"He throw rocks at trees.","fixIdx":1,"fix":"throws","fixOpts":["throw","throwing","threw"],"accept":["he throws rocks at trees"],"speak":true},{"stage":5,"en":"She flies all around.","jp":"彼女(かのじょ)はあちこち飛(と)びまわります。","chunks":["She","flies","all","around."],"traps":["fly"],"blank":{"i":1,"opts":["flies","fly","flys","flying"]},"broken":"She fly all around.","fixIdx":1,"fix":"flies","fixOpts":["fly","flys","flying"],"accept":["she flies all around"],"speak":true},{"stage":5,"en":"The Elf knows every tree.","jp":"エルフは森(もり)の木(き)をぜんぶ知(し)っています。","chunks":["The","Elf","knows","every","tree."],"traps":["know"],"blank":{"i":2,"opts":["knows","know","knowing","knew"]},"broken":"The Elf know every tree.","fixIdx":2,"fix":"knows","fixOpts":["know","knowing","knew"],"accept":["the elf knows every tree"],"speak":true},{"stage":5,"en":"She doesn't forget anything.","jp":"彼女(かのじょ)は何(なに)も忘(わす)れません。","chunks":["She","doesn't","forget","anything."],"traps":["don't"],"blank":{"i":1,"opts":["doesn't","don't","isn't","no"]},"broken":"She doesn't forgets anything.","fixIdx":2,"fix":"forget","fixOpts":["forgets","forgetting","forgot"],"accept":["she does not forget anything"],"speak":true},{"stage":5,"en":"He cuts wood every morning.","jp":"彼(かれ)は毎朝(まいあさ)木(き)を切(き)ります。","chunks":["He","cuts","wood","every","morning."],"traps":["cut"],"blank":{"i":1,"opts":["cuts","cut","cutting","cutted"]},"broken":"He cut wood every morning.","fixIdx":1,"fix":"cuts","fixOpts":["cut","cutting","cutted"],"accept":["he cuts wood every morning"],"speak":true},{"stage":5,"en":"Golem waters it every day.","jp":"ゴーレムは毎日(まいにち)それに水(みず)をやります。","chunks":["Golem","waters","it","every","day."],"traps":["water"],"blank":{"i":1,"opts":["waters","water","watering","watered"]},"broken":"Golem water it every day.","fixIdx":1,"fix":"waters","fixOpts":["water","watering","watered"],"accept":["golem waters it every day"],"speak":true},{"stage":5,"en":"Does she like tea?","jp":"彼女(かのじょ)はお茶(ちゃ)が好(す)きですか？","chunks":["Does","she","like","tea?"],"traps":["Do"],"blank":{"i":0,"opts":["Does","Do","Is","Are"]},"broken":"Does she likes tea?","fixIdx":2,"fix":"like","fixOpts":["likes","liking","liked"],"accept":["does she like tea"],"speak":true,"hint":"ルミのこと、聞(き)いてみよう！"},{"stage":5,"en":"He plays table tennis every evening.","jp":"彼(かれ)は毎晩(まいばん)卓球(たっきゅう)をします。","chunks":["He","plays","table","tennis","every","evening."],"traps":["play"],"blank":{"i":1,"opts":["plays","play","playing","played"]},"broken":"He play table tennis every evening.","fixIdx":1,"fix":"plays","fixOpts":["play","playing","played"],"accept":["he plays table tennis every evening"],"speak":true},{"stage":6,"en":"Whose axe is this?","jp":"このおのは、だれの？","chunks":["Whose","axe","is","this?"],"traps":["Who's"],"blank":{"i":0,"opts":["Whose","Who's","Which","What"]},"broken":"Who's axe is this?","fixIdx":0,"fix":"Whose","fixOpts":["Who's","Who","Which"],"accept":["whose axe is this"],"speak":true,"hint":"エルフの クイズ、スタート！"},{"stage":6,"en":"This is the Woodcutter's axe.","jp":"これは木(き)こりのおのです。","chunks":["This","is","the","Woodcutter's","axe."],"traps":["Woodcutters"],"blank":{"i":3,"opts":["Woodcutter's","Woodcutter","Woodcutters","Woodcutter."]},"broken":"This is the Woodcutter axe.","fixIdx":3,"fix":"Woodcutter's","fixOpts":["Woodcutter","Woodcutters","Woodcut"],"accept":["this is the woodcutter's axe","this is the woodcutters axe"],"speak":true},{"stage":6,"en":"Whose bag is this?","jp":"このかばんは、だれの？","chunks":["Whose","bag","is","this?"],"traps":["Who's"],"blank":{"i":0,"opts":["Whose","Who's","Which","How"]},"broken":"Whose bag are this?","fixIdx":2,"fix":"is","fixOpts":["are","am","be"],"accept":["whose bag is this"],"speak":true},{"stage":6,"en":"This is the Fairy's bag.","jp":"これは妖精(ようせい)のかばんです。","chunks":["This","is","the","Fairy's","bag."],"traps":["Fairys"],"blank":{"i":3,"opts":["Fairy's","Fairy","Fairys","Fairies"]},"broken":"This is the Fairy bag.","fixIdx":3,"fix":"Fairy's","fixOpts":["Fairy","Fairys","Fairies"],"accept":["this is the fairy's bag","this is the fairys bag"],"speak":true},{"stage":6,"en":"It's Wumble's turnip.","jp":"それはワンブルのカブです。","chunks":["It's","Wumble's","turnip."],"traps":["Wumble"],"blank":{"i":1,"opts":["Wumble's","Wumble","Wumbles","Wumbled"]},"broken":"It's Wumble turnip.","fixIdx":1,"fix":"Wumble's","fixOpts":["Wumble","Wumbles","Wumbled"],"accept":["it is wumble's turnip","it is wumbles turnip"],"speak":true},{"stage":6,"en":"Give it to him.","jp":"彼(かれ)にわたしてあげて。","chunks":["Give","it","to","him."],"traps":["he."],"blank":{"i":3,"opts":["him.","he.","his.","himself."]},"broken":"Give it to he.","fixIdx":3,"fix":"him.","fixOpts":["he.","his.","she."],"accept":["give it to him"],"speak":true},{"stage":6,"en":"Her light lives inside.","jp":"中(なか)に彼女(かのじょ)の光(ひかり)が入(はい)っています。","chunks":["Her","light","lives","inside."],"traps":["She"],"blank":{"i":0,"opts":["Her","She","Hers","Him"]},"broken":"She light lives inside.","fixIdx":0,"fix":"Her","fixOpts":["She","Hers","He"],"accept":["her light lives inside"],"speak":true},{"stage":6,"en":"Which path is safe?","jp":"どっちの道(みち)が安全(あんぜん)？","chunks":["Which","path","is","safe?"],"traps":["are"],"blank":{"i":0,"opts":["Which","Whose","Who","How"]},"broken":"Which path are safe?","fixIdx":2,"fix":"is","fixOpts":["are","am","do"],"accept":["which path is safe"],"speak":true},{"stage":6,"en":"Which is real, this or that?","jp":"本物(ほんもの)はどっち？これ？あれ？","chunks":["Which","is","real,","this","or","that?"],"traps":["are"],"blank":{"i":0,"opts":["Which","Whose","Who","How"]},"broken":"Which are real, this or that?","fixIdx":1,"fix":"is","fixOpts":["are","am","do"],"accept":["which is real this or that"],"speak":true},{"stage":6,"en":"That turnip is his.","jp":"あのカブは彼(かれ)のです。","chunks":["That","turnip","is","his."],"traps":["him."],"blank":{"i":3,"opts":["his.","him.","he.","her."]},"broken":"That turnip is him.","fixIdx":3,"fix":"his.","fixOpts":["him.","he.","hers."],"accept":["that turnip is his"],"speak":true},{"stage":6,"en":"He is very sad without it.","jp":"彼(かれ)はそれがなくて、とても悲(かな)しんでいます。","chunks":["He","is","very","sad","without","it."],"traps":["sadly"],"blank":{"i":3,"opts":["sad","sadly","sadness","sads"]},"broken":"He is very sadly without it.","fixIdx":3,"fix":"sad","fixOpts":["sadly","sadness","sads"],"accept":["he is very sad without it"],"speak":true},{"stage":6,"en":"Whose turnip is this?","jp":"このカブは、だれの？","chunks":["Whose","turnip","is","this?"],"traps":["Who's"],"blank":{"i":0,"opts":["Whose","Who's","Which","What"]},"broken":"Whose turnip am this?","fixIdx":2,"fix":"is","fixOpts":["am","are","be"],"accept":["whose turnip is this"],"speak":true},{"stage":6,"en":"Take good care of it.","jp":"それを、だいじにしてね。","chunks":["Take","good","care","of","it."],"traps":["Takes"],"blank":{"i":4,"opts":["it.","him.","me.","this."]},"broken":"Takes good care of it.","fixIdx":0,"fix":"Take","fixOpts":["Takes","Taking","Took"],"accept":["take good care of it"],"speak":true,"hint":"ゴーレムの おねがい！"},{"stage":7,"en":"What are you doing?","jp":"何(なに)をしているの？","chunks":["What","are","you","doing?"],"traps":["is"],"blank":{"i":1,"opts":["are","is","am","do"]},"broken":"What is you doing?","fixIdx":1,"fix":"are","fixOpts":["is","am","do"],"accept":["what are you doing"],"speak":true,"hint":"橋(はし)の上(うえ)のゴブリンに 聞(き)いてみよう！"},{"stage":7,"en":"I am guarding this bridge!","jp":"この橋(はし)を守(まも)ってるんだ！","chunks":["I","am","guarding","this","bridge!"],"traps":["guard"],"blank":{"i":2,"opts":["guarding","guard","guards","guarded"]},"broken":"I am guard this bridge!","fixIdx":2,"fix":"guarding","fixOpts":["guard","guards","guarded"],"accept":["i am guarding this bridge"],"speak":true},{"stage":7,"en":"She is flying in circles.","jp":"彼女(かのじょ)はぐるぐる飛(と)んでいます。","chunks":["She","is","flying","in","circles."],"traps":["fly"],"blank":{"i":2,"opts":["flying","fly","flys","flies"]},"broken":"She is fly in circles.","fixIdx":2,"fix":"flying","fixOpts":["fly","flys","flies"],"accept":["she is flying in circles"],"speak":true},{"stage":7,"en":"She isn't sleeping.","jp":"彼女(かのじょ)はねむっていません。","chunks":["She","isn't","sleeping."],"traps":["doesn't"],"blank":{"i":1,"opts":["isn't","doesn't","aren't","not"]},"broken":"She isn't sleeps.","fixIdx":2,"fix":"sleeping.","fixOpts":["sleeps.","sleep.","slept."],"accept":["she is not sleeping"],"speak":true},{"stage":7,"en":"She isn't eating anything.","jp":"彼女(かのじょ)は何(なに)も食(た)べていません。","chunks":["She","isn't","eating","anything."],"traps":["eats"],"blank":{"i":2,"opts":["eating","eat","eats","ate"]},"broken":"She isn't eats anything.","fixIdx":2,"fix":"eating","fixOpts":["eats","eat","ate"],"accept":["she is not eating anything"],"speak":true,"hint":"宿屋(やどや)さんの しんぱいごと…"},{"stage":7,"en":"I am asking you now.","jp":"いま、わたしが聞(き)いてるよ。","chunks":["I","am","asking","you","now."],"traps":["ask"],"blank":{"i":2,"opts":["asking","ask","asks","asked"]},"broken":"I am ask you now.","fixIdx":2,"fix":"asking","fixOpts":["ask","asks","asked"],"accept":["i am asking you now"],"speak":true},{"stage":7,"en":"Are you listening?","jp":"聞(き)いてるのか？！","chunks":["Are","you","listening?"],"traps":["Is"],"blank":{"i":2,"opts":["listening?","listen?","listens?","listened?"]},"broken":"Are you listens?","fixIdx":2,"fix":"listening?","fixOpts":["listens?","listen?","listened?"],"accept":["are you listening"],"speak":true},{"stage":7,"en":"What is Golem doing?","jp":"ゴーレムは何(なに)をしていますか？","chunks":["What","is","Golem","doing?"],"traps":["are"],"blank":{"i":1,"opts":["is","are","am","do"]},"broken":"What are Golem doing?","fixIdx":1,"fix":"is","fixOpts":["are","am","do"],"accept":["what is golem doing"],"speak":true},{"stage":7,"en":"He is throwing rocks.","jp":"彼(かれ)は岩(いわ)を投(な)げています。","chunks":["He","is","throwing","rocks."],"traps":["throws"],"blank":{"i":2,"opts":["throwing","throw","throws","threw"]},"broken":"He is throws rocks.","fixIdx":2,"fix":"throwing","fixOpts":["throws","throw","threw"],"accept":["he is throwing rocks"],"speak":true},{"stage":7,"en":"The crack is growing!","jp":"ひびが広(ひろ)がっている！","chunks":["The","crack","is","growing!"],"traps":["grow"],"blank":{"i":3,"opts":["growing!","grow!","grows!","grew!"]},"broken":"The crack is grows!","fixIdx":3,"fix":"growing!","fixOpts":["grows!","grow!","grew!"],"accept":["the crack is growing"],"speak":true},{"stage":7,"en":"She isn't coming down.","jp":"彼女(かのじょ)は下(お)りてきません。","chunks":["She","isn't","coming","down."],"traps":["comes"],"blank":{"i":2,"opts":["coming","come","comes","came"]},"broken":"She isn't comes down.","fixIdx":2,"fix":"coming","fixOpts":["comes","come","came"],"accept":["she is not coming down"],"speak":true},{"stage":7,"en":"I am not angry.","jp":"怒(おこ)ってるわけじゃない。","chunks":["I","am","not","angry."],"traps":["no"],"blank":{"i":2,"opts":["not","no","never","don't"]},"broken":"I am no angry.","fixIdx":2,"fix":"not","fixOpts":["no","never","none"],"accept":["i am not angry"],"speak":true,"hint":"バーサーカーの 本当(ほんとう)の気持(きも)ち！"},{"stage":7,"en":"We are visiting the mountain.","jp":"わたしたちは山(やま)に行(い)くところです。","chunks":["We","are","visiting","the","mountain."],"traps":["visit"],"blank":{"i":2,"opts":["visiting","visit","visits","visited"]},"broken":"We are visit the mountain.","fixIdx":2,"fix":"visiting","fixOpts":["visit","visits","visited"],"accept":["we are visiting the mountain"],"speak":true},{"stage":8,"en":"We want to help our friend.","jp":"友達(ともだち)を助(たす)けたいです。","chunks":["We","want","to","help","our","friend."],"traps":["wants"],"blank":{"i":2,"opts":["to","for","of","at"]},"broken":"We wants to help our friend.","fixIdx":1,"fix":"want","fixOpts":["wants","wanting","wanted"],"accept":["we want to help our friend"],"speak":true,"hint":"ドラコナイトに 気持(きも)ちを 伝(つた)えよう！"},{"stage":8,"en":"I want to eat steak.","jp":"ステーキが食(た)べたいです。","chunks":["I","want","to","eat","steak."],"traps":["eating"],"blank":{"i":1,"opts":["want","wants","wanting","wanted"]},"broken":"I want to eats steak.","fixIdx":3,"fix":"eat","fixOpts":["eats","eating","ate"],"accept":["i want to eat steak"],"speak":true},{"stage":8,"en":"I want to go home.","jp":"家(いえ)に帰(かえ)りたいです。","chunks":["I","want","to","go","home."],"traps":["going"],"blank":{"i":2,"opts":["to","for","of","in"]},"broken":"I want to going home.","fixIdx":3,"fix":"go","fixOpts":["going","goes","went"],"accept":["i want to go home"],"speak":true},{"stage":8,"en":"What do you want?","jp":"何(なに)がしたい？","chunks":["What","do","you","want?"],"traps":["does"],"blank":{"i":1,"opts":["do","does","are","is"]},"broken":"What does you want?","fixIdx":1,"fix":"do","fixOpts":["does","is","are"],"accept":["what do you want"],"speak":true},{"stage":8,"en":"You look tired.","jp":"つかれて見(み)えます。","chunks":["You","look","tired."],"traps":["looks"],"blank":{"i":1,"opts":["look","looks","looking","looked"]},"broken":"You looks tired.","fixIdx":1,"fix":"look","fixOpts":["looks","looking","looked"],"accept":["you look tired"],"speak":true,"hint":"ドラゴンを よく見(み)て…何(なに)が見(み)える？"},{"stage":8,"en":"You look hungry.","jp":"おなかがすいて見(み)えます。","chunks":["You","look","hungry."],"traps":["hungrily."],"blank":{"i":2,"opts":["hungry.","hungrily.","hunger.","hungers."]},"broken":"You look hungrily.","fixIdx":2,"fix":"hungry.","fixOpts":["hungrily.","hunger.","hungers."],"accept":["you look hungry"],"speak":true},{"stage":8,"en":"She looks a little lonely.","jp":"彼女(かのじょ)は少(すこ)しさみしそうに見(み)えます。","chunks":["She","looks","a","little","lonely."],"traps":["look"],"blank":{"i":1,"opts":["looks","look","looking","looked"]},"broken":"She look a little lonely.","fixIdx":1,"fix":"looks","fixOpts":["look","looking","looked"],"accept":["she looks a little lonely"],"speak":true},{"stage":8,"en":"I like eating steak.","jp":"ステーキを食(た)べるのが好(す)きです。","chunks":["I","like","eating","steak."],"traps":["eat"],"blank":{"i":2,"opts":["eating","eat","eats","ate"]},"broken":"I like eat steak.","fixIdx":2,"fix":"eating","fixOpts":["eat","eats","ate"],"accept":["i like eating steak"],"speak":true},{"stage":8,"en":"She likes flying.","jp":"彼女(かのじょ)は飛(と)ぶのが好(す)きです。","chunks":["She","likes","flying."],"traps":["like"],"blank":{"i":2,"opts":["flying.","fly.","flys.","flies."]},"broken":"She likes fly.","fixIdx":2,"fix":"flying.","fixOpts":["fly.","flys.","flies."],"accept":["she likes flying"],"speak":true},{"stage":8,"en":"I am good at running.","jp":"走(はし)るのが得意(とくい)です。","chunks":["I","am","good","at","running."],"traps":["run"],"blank":{"i":3,"opts":["at","in","on","to"]},"broken":"I am good at run.","fixIdx":4,"fix":"running.","fixOpts":["run.","runs.","ran."],"accept":["i am good at running"],"speak":true},{"stage":8,"en":"Do you want to see?","jp":"見(み)たい？","chunks":["Do","you","want","to","see?"],"traps":["seeing"],"blank":{"i":2,"opts":["want","wants","wanting","wanted"]},"broken":"Do you wants to see?","fixIdx":2,"fix":"want","fixOpts":["wants","wanting","wanted"],"accept":["do you want to see"],"speak":true},{"stage":8,"en":"That is a very good answer.","jp":"たいへん良(よ)い答(こた)えだ。","chunks":["That","is","a","very","good","answer."],"traps":["am"],"blank":{"i":1,"opts":["is","am","are","be"]},"broken":"That are a very good answer.","fixIdx":1,"fix":"is","fixOpts":["are","am","be"],"accept":["that is a very good answer"],"speak":true},{"stage":8,"en":"You look brave, little heroes.","jp":"勇敢(ゆうかん)に見(み)えるぞ、小(ちい)さなヒーローたち。","chunks":["You","look","brave,","little","heroes."],"traps":["looks"],"blank":{"i":1,"opts":["look","looks","looking","looked"]},"broken":"You looks brave, little heroes.","fixIdx":1,"fix":"look","fixOpts":["looks","looking","looked"],"accept":["you look brave little heroes","you look brave"],"speak":true},{"stage":9,"en":"We helped the fairy.","jp":"わたしたちは妖精(ようせい)を助(たす)けました。","chunks":["We","helped","the","fairy."],"traps":["help"],"blank":{"i":1,"opts":["helped","help","helps","helping"]},"broken":"We help the fairy.","fixIdx":1,"fix":"helped","fixOpts":["help","helps","helping"],"accept":["we helped the fairy"],"speak":true,"hint":"魔法使(まほうつか)いたちに、冒険(ぼうけん)を語(かた)ろう！"},{"stage":9,"en":"We heard a voice.","jp":"わたしたちは声(こえ)を聞(き)きました。","chunks":["We","heard","a","voice."],"traps":["hear"],"blank":{"i":1,"opts":["heard","hear","hears","heared"]},"broken":"We heared a voice.","fixIdx":1,"fix":"heard","fixOpts":["heared","hear","hears"],"accept":["we heard a voice"],"speak":true},{"stage":9,"en":"Lumi called us.","jp":"ルミがわたしたちを呼(よ)びました。","chunks":["Lumi","called","us."],"traps":["call"],"blank":{"i":1,"opts":["called","call","calls","calling"]},"broken":"Lumi call us.","fixIdx":1,"fix":"called","fixOpts":["call","calls","calling"],"accept":["lumi called us"],"speak":true},{"stage":9,"en":"We said yes.","jp":"わたしたちは「はい」と言(い)いました。","chunks":["We","said","yes."],"traps":["say"],"blank":{"i":1,"opts":["said","say","says","sayed"]},"broken":"We sayed yes.","fixIdx":1,"fix":"said","fixOpts":["sayed","say","says"],"accept":["we said yes"],"speak":true},{"stage":9,"en":"We met the King.","jp":"わたしたちは王様(おうさま)に会(あ)いました。","chunks":["We","met","the","King."],"traps":["meet"],"blank":{"i":1,"opts":["met","meet","meets","meeted"]},"broken":"We meeted the King.","fixIdx":1,"fix":"met","fixOpts":["meeted","meet","meets"],"accept":["we met the king"],"speak":true},{"stage":9,"en":"The Elf gave us a seed.","jp":"エルフがたねをくれました。","chunks":["The","Elf","gave","us","a","seed."],"traps":["give"],"blank":{"i":2,"opts":["gave","give","gives","gived"]},"broken":"The Elf gived us a seed.","fixIdx":2,"fix":"gave","fixOpts":["gived","give","gives"],"accept":["the elf gave us a seed"],"speak":true},{"stage":9,"en":"Golem grew a little tree.","jp":"ゴーレムは小(ちい)さな木(き)を育(そだ)てました。","chunks":["Golem","grew","a","little","tree."],"traps":["grow"],"blank":{"i":1,"opts":["grew","grow","grows","growed"]},"broken":"Golem growed a little tree.","fixIdx":1,"fix":"grew","fixOpts":["growed","grow","grows"],"accept":["golem grew a little tree"],"speak":true},{"stage":9,"en":"We made a legendary steak.","jp":"わたしたちは伝説(でんせつ)のステーキを作(つく)りました。","chunks":["We","made","a","legendary","steak."],"traps":["make"],"blank":{"i":1,"opts":["made","make","makes","maked"]},"broken":"We maked a legendary steak.","fixIdx":1,"fix":"made","fixOpts":["maked","make","makes"],"accept":["we made a legendary steak"],"speak":true},{"stage":9,"en":"Dragon ate it in one bite.","jp":"ドラゴンはひと口(くち)で食(た)べました。","chunks":["Dragon","ate","it","in","one","bite."],"traps":["eat"],"blank":{"i":1,"opts":["ate","eat","eats","eated"]},"broken":"Dragon eated it in one bite.","fixIdx":1,"fix":"ate","fixOpts":["eated","eat","eats"],"accept":["dragon ate it in one bite"],"speak":true},{"stage":9,"en":"I found the golden key.","jp":"わたしは金(きん)のカギを見(み)つけました。","chunks":["I","found","the","golden","key."],"traps":["find"],"blank":{"i":1,"opts":["found","find","finds","finded"]},"broken":"I finded the golden key.","fixIdx":1,"fix":"found","fixOpts":["finded","find","finds"],"accept":["i found the golden key"],"speak":true},{"stage":9,"en":"Did you defeat Mimic?","jp":"ミミックを倒(たお)しましたか？","chunks":["Did","you","defeat","Mimic?"],"traps":["Do"],"blank":{"i":0,"opts":["Did","Do","Does","Was"]},"broken":"Did you defeated Mimic?","fixIdx":2,"fix":"defeat","fixOpts":["defeated","defeats","defeating"],"accept":["did you defeat mimic"],"speak":true},{"stage":9,"en":"No, we saved him!","jp":"いいえ、助(たす)けました！","chunks":["No,","we","saved","him!"],"traps":["save"],"blank":{"i":2,"opts":["saved","save","saves","saving"]},"broken":"No, we save him!","fixIdx":2,"fix":"saved","fixOpts":["save","saves","saving"],"accept":["no we saved him"],"speak":true,"hint":"「Did you defeat Mimic?」→ ちがうよ、助(たす)けたよ！"},{"stage":9,"en":"We held the light.","jp":"わたしたちは光(ひかり)をかかげました。","chunks":["We","held","the","light."],"traps":["hold"],"blank":{"i":1,"opts":["held","hold","holds","holded"]},"broken":"We holded the light.","fixIdx":1,"fix":"held","fixOpts":["holded","hold","holds"],"accept":["we held the light"],"speak":true},{"stage":10,"en":"The mountain was cold.","jp":"山(やま)は寒(さむ)かった。","chunks":["The","mountain","was","cold."],"traps":["were"],"blank":{"i":2,"opts":["was","were","is","did"]},"broken":"The mountain were cold.","fixIdx":2,"fix":"was","fixOpts":["were","are","be"],"accept":["the mountain was cold"],"speak":true},{"stage":10,"en":"It was scary.","jp":"こわかった。","chunks":["It","was","scary."],"traps":["were"],"blank":{"i":1,"opts":["was","were","is","did"]},"broken":"It were scary.","fixIdx":1,"fix":"was","fixOpts":["were","are","am"],"accept":["it was scary"],"speak":true,"hint":"冬将軍(ふゆしょうぐん)に、正直(しょうじき)に答(こた)えよう！"},{"stage":10,"en":"We were together.","jp":"わたしたちは、いっしょでした。","chunks":["We","were","together."],"traps":["was"],"blank":{"i":1,"opts":["were","was","are","did"]},"broken":"We was together.","fixIdx":1,"fix":"were","fixOpts":["was","is","be"],"accept":["we were together"],"speak":true},{"stage":10,"en":"We weren't alone.","jp":"ひとりじゃなかった。","chunks":["We","weren't","alone."],"traps":["wasn't"],"blank":{"i":1,"opts":["weren't","wasn't","aren't","don't"]},"broken":"We wasn't alone.","fixIdx":1,"fix":"weren't","fixOpts":["wasn't","aren't","isn't"],"accept":["we were not alone"],"speak":true},{"stage":10,"en":"Were you alone?","jp":"ひとりだったか？","chunks":["Were","you","alone?"],"traps":["Was"],"blank":{"i":0,"opts":["Were","Was","Are","Did"]},"broken":"Was you alone?","fixIdx":0,"fix":"Were","fixOpts":["Was","Is","Did"],"accept":["were you alone"],"speak":true},{"stage":10,"en":"No, we weren't.","jp":"いいえ、ちがいます。","chunks":["No,","we","weren't."],"blank":{"i":2,"opts":["weren't.","wasn't.","aren't.","don't."]},"accept":["no we were not"],"speak":true,"hint":"「Were you alone?」→ ひとりじゃない！と答(こた)えよう"},{"stage":10,"en":"Was it fun?","jp":"楽(たの)しかった？","chunks":["Was","it","fun?"],"traps":["Were"],"blank":{"i":0,"opts":["Was","Were","Is","Did"]},"broken":"Were it fun?","fixIdx":0,"fix":"Was","fixOpts":["Were","Are","Did"],"accept":["was it fun"],"speak":true},{"stage":10,"en":"Yes, it was.","jp":"うん、楽(たの)しかった！","chunks":["Yes,","it","was."],"blank":{"i":2,"opts":["was.","were.","is.","did."]},"accept":["yes it was"],"speak":true,"hint":"「Was it fun?」→ うん！と答(こた)えよう"},{"stage":10,"en":"He was quiet.","jp":"彼(かれ)は静(しず)かでした。","chunks":["He","was","quiet."],"traps":["were"],"blank":{"i":1,"opts":["was","were","is","am"]},"broken":"He were quiet.","fixIdx":1,"fix":"was","fixOpts":["were","are","be"],"accept":["he was quiet"],"speak":true},{"stage":10,"en":"They were brave.","jp":"彼(かれ)らは勇敢(ゆうかん)でした。","chunks":["They","were","brave."],"traps":["was"],"blank":{"i":1,"opts":["were","was","is","am"]},"broken":"They was brave.","fixIdx":1,"fix":"were","fixOpts":["was","is","be"],"accept":["they were brave"],"speak":true},{"stage":10,"en":"I was a little scared.","jp":"わたしは少(すこ)しこわかった。","chunks":["I","was","a","little","scared."],"traps":["were"],"blank":{"i":1,"opts":["was","were","am","did"]},"broken":"I were a little scared.","fixIdx":1,"fix":"was","fixOpts":["were","are","be"],"accept":["i was a little scared"],"speak":true},{"stage":10,"en":"Our days were good days.","jp":"わたしたちの毎日(まいにち)は、いい毎日(まいにち)でした。","chunks":["Our","days","were","good","days."],"traps":["was"],"blank":{"i":2,"opts":["were","was","are","is"]},"broken":"Our days was good days.","fixIdx":2,"fix":"were","fixOpts":["was","is","be"],"accept":["our days were good days"],"speak":true},{"stage":10,"en":"It was the best adventure.","jp":"最高(さいこう)の冒険(ぼうけん)でした。","chunks":["It","was","the","best","adventure."],"traps":["were"],"blank":{"i":1,"opts":["was","were","is","did"]},"broken":"It were the best adventure.","fixIdx":1,"fix":"was","fixOpts":["were","are","be"],"accept":["it was the best adventure"],"speak":true},{"stage":10,"en":"How was the mountain?","jp":"山(やま)はどうだった？","chunks":["How","was","the","mountain?"],"traps":["were"],"blank":{"i":1,"opts":["was","were","is","did"]},"broken":"How were the mountain?","fixIdx":1,"fix":"was","fixOpts":["were","are","did"],"accept":["how was the mountain"],"speak":true,"hint":"感想(かんそう)を聞(き)いてみよう！"},{"stage":10,"en":"It was wonderful!","jp":"最高(さいこう)でした！","chunks":["It","was","wonderful!"],"traps":["were"],"blank":{"i":1,"opts":["was","were","is","did"]},"broken":"It were wonderful!","fixIdx":1,"fix":"was","fixOpts":["were","are","did"],"accept":["it was wonderful"],"speak":true,"hint":"「How was it?」に元気(げんき)よく答(こた)えよう！"},{"stage":10,"en":"My best memory was the steak.","jp":"いちばんの思(おも)い出(で)はステーキでした。","chunks":["My","best","memory","was","the","steak."],"traps":["were"],"blank":{"i":3,"opts":["was","were","is","did"]},"broken":"My best memory were the steak.","fixIdx":3,"fix":"was","fixOpts":["were","are","did"],"accept":["my best memory was the steak"],"speak":true},{"stage":10,"en":"I was scared, but it was fun.","jp":"こわかったけど、楽(たの)しかった。","chunks":["I","was","scared,","but","it","was","fun."],"traps":["were"],"blank":{"i":1,"opts":["was","were","am","did"]},"broken":"I were scared, but it was fun.","fixIdx":1,"fix":"was","fixOpts":["were","are","did"],"accept":["i was scared but it was fun"],"speak":true},{"stage":10,"en":"Did you have fun?","jp":"楽(たの)しかった？","chunks":["Did","you","have","fun?"],"traps":["Do"],"blank":{"i":0,"opts":["Did","Do","Was","Were"]},"broken":"Did you had fun?","fixIdx":2,"fix":"have","fixOpts":["had","has","having"],"accept":["did you have fun"],"speak":true,"hint":"過去(かこ)の質問(しつもん)！Stage 9 の魔法(まほう)も総動員(そうどういん)"},{"stage":10,"en":"Yes, we did!","jp":"うん、楽(たの)しかった！","chunks":["Yes,","we","did!"],"blank":{"i":2,"opts":["did!","do!","was!","were!"]},"accept":["yes we did"],"speak":true,"hint":"「Did you have fun?」に答(こた)えよう！"},{"stage":11,"en":"We are heroes, and we are not alone.","jp":"ぼくたちはヒーロー——そして、ひとりじゃない。","chunks":["We","are","heroes,","and","we","are","not","alone."],"traps":["is"],"blank":{"i":6,"opts":["not","no","never","don't"]},"broken":"We are heroes, and we is not alone.","fixIdx":5,"fix":"are","fixOpts":["is","am","was"],"accept":["we are heroes and we are not alone"],"speak":true,"hint":"みんなの前(まえ)で、大(おお)きな声(こえ)で！"},{"stage":11,"en":"Together, we can do everything.","jp":"いっしょなら、ぜんぶできる。","chunks":["Together,","we","can","do","everything."],"traps":["cans"],"blank":{"i":2,"opts":["can","cans","are","do"]},"broken":"Together, we can does everything.","fixIdx":3,"fix":"do","fixOpts":["does","doing","did"],"accept":["together we can do everything"],"speak":true},{"stage":11,"en":"We love this castle!","jp":"このお城(しろ)が大好(だいす)き！","chunks":["We","love","this","castle!"],"traps":["loves"],"blank":{"i":1,"opts":["love","loves","loving","loved"]},"broken":"We loves this castle!","fixIdx":1,"fix":"love","fixOpts":["loves","loving","loved"],"accept":["we love this castle"],"speak":true},{"stage":11,"en":"We are the guardians of this world!","jp":"我(われ)らは、この世界(せかい)の守護者(しゅごしゃ)なり！","chunks":["We","are","the","guardians","of","this","world!"],"traps":["is"],"blank":{"i":1,"opts":["are","is","am","be"]},"broken":"We is the guardians of this world!","fixIdx":1,"fix":"are","fixOpts":["is","am","was"],"accept":["we are the guardians of this world"],"speak":true},{"stage":11,"en":"Thank you for everything.","jp":"ぜんぶ、ありがとう。","chunks":["Thank","you","for","everything."],"traps":["Thanks"],"blank":{"i":2,"opts":["for","to","of","at"]},"broken":"Thank you of everything.","fixIdx":2,"fix":"for","fixOpts":["of","to","at"],"accept":["thank you for everything"],"speak":true,"hint":"ルミに、わかれの ことばを…"},{"stage":11,"en":"Will we see you again?","jp":"また、会(あ)える？","chunks":["Will","we","see","you","again?"],"traps":["Did"],"blank":{"i":0,"opts":["Will","Did","Are","Do"]},"accept":["will we see you again"],"speak":true,"listen":true},{"stage":11,"en":"The true power of heroes is working together.","jp":"ヒーローの本当(ほんとう)の力(ちから)は、力(ちから)を合(あ)わせること。","chunks":["The","true","power","of","heroes","is","working","together."],"traps":["are"],"blank":{"i":5,"opts":["is","are","am","be"]},"broken":"The true power of heroes are working together.","fixIdx":5,"fix":"is","fixOpts":["are","am","be"],"accept":["the true power of heroes is working together"],"speak":true}],"vocab":[{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"hero","m":"ヒーロー・勇者(ゆうしゃ)","k":"ヒーロー","p":"ˈhɪroʊ"},{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"magic","m":"魔法(まほう)","k":"マジック","p":"ˈmædʒɪk"},{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"world","m":"世界(せかい)","k":"ワールド","p":"wɜːrld"},{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"mage","m":"魔法使(まほうつか)い","k":"メイジ","p":"meɪdʒ"},{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"wand","m":"杖(つえ)","k":"ワンド","p":"wɑːnd"},{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"anchor","m":"錨(いかり)","k":"アンカー","p":"ˈæŋkər"},{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"crack","m":"ひび","k":"クラック","p":"kræk"},{"stage":0,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"ready","m":"準備(じゅんび)OK","k":"レディ","p":"ˈrɛdi"},{"stage":0,"cat":"👋 あいさつ","w":"hello","m":"こんにちは","k":"ハロー","p":"həˈloʊ"},{"stage":0,"cat":"👋 あいさつ","w":"hi","m":"やあ","k":"ハイ","p":"haɪ"},{"stage":0,"cat":"👋 あいさつ","w":"good morning","m":"おはよう","k":"グッド モーニング","p":"ɡʊd ˈmɔːrnɪŋ"},{"stage":0,"cat":"👋 あいさつ","w":"good afternoon","m":"こんにちは（昼(ひる)）","k":"グッド アフタヌーン","p":"ɡʊd ˌæftərˈnuːn"},{"stage":0,"cat":"👋 あいさつ","w":"good evening","m":"こんばんは","k":"グッド イーブニング","p":"ɡʊd ˈiːvnɪŋ"},{"stage":0,"cat":"👋 あいさつ","w":"good night","m":"おやすみ","k":"グッド ナイト","p":"ɡʊd naɪt"},{"stage":0,"cat":"👋 あいさつ","w":"goodbye","m":"さようなら","k":"グッバイ","p":"ɡʊdˈbaɪ"},{"stage":0,"cat":"👋 あいさつ","w":"see you","m":"またね","k":"シー ユー","p":"siː juː"},{"stage":0,"cat":"🏫 教室(きょうしつ)のことば","w":"please","m":"おねがいします","k":"プリーズ","p":"pliːz"},{"stage":0,"cat":"🏫 教室(きょうしつ)のことば","w":"sorry","m":"ごめんなさい","k":"ソーリー","p":"ˈsɑːri"},{"stage":0,"cat":"🏫 教室(きょうしつ)のことば","w":"thank you","m":"ありがとう","k":"サンク ユー","p":"θæŋk juː"},{"stage":0,"cat":"🏫 教室(きょうしつ)のことば","w":"you're welcome","m":"どういたしまして","k":"ユア ウェルカム","p":"jʊr ˈwɛlkəm"},{"stage":0,"cat":"🏫 教室(きょうしつ)のことば","w":"excuse me","m":"すみません","k":"イクスキューズ ミー","p":"ɪkˈskjuːz miː"},{"stage":0,"cat":"🏫 教室(きょうしつ)のことば","w":"OK","m":"だいじょうぶ・オッケー","k":"オウケイ","p":"ˌoʊˈkeɪ"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"one","m":"1","k":"ワン","p":"wʌn"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"two","m":"2","k":"トゥー","p":"tuː"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"three","m":"3","k":"スリー","p":"θriː"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"four","m":"4","k":"フォー","p":"fɔːr"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"five","m":"5","k":"ファイブ","p":"faɪv"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"six","m":"6","k":"シックス","p":"sɪks"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"seven","m":"7","k":"セブン","p":"ˈsɛvən"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"eight","m":"8","k":"エイト","p":"eɪt"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"nine","m":"9","k":"ナイン","p":"naɪn"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"ten","m":"10","k":"テン","p":"tɛn"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"eleven","m":"11","k":"イレブン","p":"ɪˈlɛvən"},{"stage":0,"cat":"🔢 数(かず) 1〜12","w":"twelve","m":"12","k":"トゥエルブ","p":"twɛlv"},{"stage":0,"cat":"📅 曜日(ようび)（What day is it?）","w":"Monday","m":"月曜日(げつようび)","k":"マンデー","p":"ˈmʌndeɪ"},{"stage":0,"cat":"📅 曜日(ようび)（What day is it?）","w":"Tuesday","m":"火曜日(かようび)","k":"テューズデー","p":"ˈtuːzdeɪ"},{"stage":0,"cat":"📅 曜日(ようび)（What day is it?）","w":"Wednesday","m":"水曜日(すいようび)","k":"ウェンズデー","p":"ˈwɛnzdeɪ"},{"stage":0,"cat":"📅 曜日(ようび)（What day is it?）","w":"Thursday","m":"木曜日(もくようび)","k":"サーズデー","p":"ˈθɜːrzdeɪ"},{"stage":0,"cat":"📅 曜日(ようび)（What day is it?）","w":"Friday","m":"金曜日(きんようび)","k":"フライデー","p":"ˈfraɪdeɪ"},{"stage":0,"cat":"📅 曜日(ようび)（What day is it?）","w":"Saturday","m":"土曜日(どようび)","k":"サタデー","p":"ˈsætərdeɪ"},{"stage":0,"cat":"📅 曜日(ようび)（What day is it?）","w":"Sunday","m":"日曜日(にちようび)","k":"サンデー","p":"ˈsʌndeɪ"},{"stage":0,"cat":"☀️ 天気(てんき)（How is the weather?）","w":"sunny","m":"晴(は)れ","k":"サニー","p":"ˈsʌni"},{"stage":0,"cat":"☀️ 天気(てんき)（How is the weather?）","w":"rainy","m":"雨(あめ)","k":"レイニー","p":"ˈreɪni"},{"stage":0,"cat":"☀️ 天気(てんき)（How is the weather?）","w":"cloudy","m":"くもり","k":"クラウディ","p":"ˈklaʊdi"},{"stage":0,"cat":"☀️ 天気(てんき)（How is the weather?）","w":"snowy","m":"雪(ゆき)","k":"スノウイ","p":"ˈsnoʊi"},{"stage":0,"cat":"☀️ 天気(てんき)（How is the weather?）","w":"hot","m":"暑(あつ)い","k":"ホット","p":"hɑːt"},{"stage":0,"cat":"☀️ 天気(てんき)（How is the weather?）","w":"cold","m":"寒(さむ)い","k":"コウルド","p":"koʊld"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"cape","m":"マント","k":"ケイプ","p":"keɪp"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"area","m":"エリア・地域(ちいき)","k":"エリア","p":"ˈɛriə"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"crystal","m":"水晶(すいしょう)","k":"クリスタル","p":"ˈkrɪstəl"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"guardian","m":"守護者(しゅごしゃ)","k":"ガーディアン","p":"ˈɡɑːrdiən"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"seal","m":"封印(ふういん)する","k":"シール","p":"siːl"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"fly","m":"飛(と)ぶ","k":"フライ","p":"flaɪ"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"jump","m":"ジャンプする","k":"ジャンプ","p":"dʒʌmp"},{"stage":1,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"scared","m":"こわがっている","k":"スケアード","p":"skɛrd"},{"stage":1,"cat":"⚽ スポーツ","w":"volleyball","m":"バレーボール","k":"バレーボール","p":"ˈvɑːlibɔːl"},{"stage":1,"cat":"⚽ スポーツ","w":"soccer","m":"サッカー","k":"サッカー","p":"ˈsɑːkər"},{"stage":1,"cat":"⚽ スポーツ","w":"baseball","m":"野球(やきゅう)","k":"ベースボール","p":"ˈbeɪsbɔːl"},{"stage":1,"cat":"⚽ スポーツ","w":"basketball","m":"バスケットボール","k":"バスケットボール","p":"ˈbæskɪtbɔːl"},{"stage":1,"cat":"⚽ スポーツ","w":"tennis","m":"テニス","k":"テニス","p":"ˈtɛnɪs"},{"stage":1,"cat":"⚽ スポーツ","w":"table tennis","m":"卓球(たっきゅう)","k":"テイブル テニス","p":"ˈteɪbəl ˈtɛnɪs"},{"stage":1,"cat":"⚽ スポーツ","w":"skiing","m":"スキー","k":"スキーイング","p":"ˈskiːɪŋ"},{"stage":1,"cat":"⚽ スポーツ","w":"swimming","m":"水泳(すいえい)","k":"スウィミング","p":"ˈswɪmɪŋ"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"run","m":"走(はし)る","k":"ラン","p":"rʌn"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"swim","m":"泳(およ)ぐ","k":"スウィム","p":"swɪm"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"sing","m":"歌(うた)う","k":"シング","p":"sɪŋ"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"dance","m":"おどる","k":"ダンス","p":"dæns"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"cook","m":"料理(りょうり)する","k":"クック","p":"kʊk"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"draw","m":"絵(え)をかく","k":"ドロー","p":"drɔː"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"skate","m":"スケートする","k":"スケイト","p":"skeɪt"},{"stage":1,"cat":"🏃 できること（can + 動作(どうさ)）","w":"speak English","m":"英語(えいご)を話(はな)す","k":"スピーク イングリッシュ","p":"spiːk ˈɪŋɡlɪʃ"},{"stage":1,"cat":"🎵 楽器(がっき)","w":"piano","m":"ピアノ","k":"ピアノウ","p":"piˈænoʊ"},{"stage":1,"cat":"🎵 楽器(がっき)","w":"guitar","m":"ギター","k":"ギター","p":"ɡɪˈtɑːr"},{"stage":1,"cat":"🎵 楽器(がっき)","w":"recorder","m":"リコーダー","k":"リコーダー","p":"rɪˈkɔːrdər"},{"stage":1,"cat":"🎵 楽器(がっき)","w":"drum","m":"たいこ・ドラム","k":"ドラム","p":"drʌm"},{"stage":1,"cat":"🐾 動物(どうぶつ)（I like ~ / I have ~）","w":"dog","m":"犬(いぬ)","k":"ドッグ","p":"dɔːɡ"},{"stage":1,"cat":"🐾 動物(どうぶつ)（I like ~ / I have ~）","w":"cat","m":"ねこ","k":"キャット","p":"kæt"},{"stage":1,"cat":"🐾 動物(どうぶつ)（I like ~ / I have ~）","w":"bird","m":"鳥(とり)","k":"バード","p":"bɜːrd"},{"stage":1,"cat":"🐾 動物(どうぶつ)（I like ~ / I have ~）","w":"fish","m":"魚(さかな)","k":"フィッシュ","p":"fɪʃ"},{"stage":1,"cat":"🐾 動物(どうぶつ)（I like ~ / I have ~）","w":"rabbit","m":"うさぎ","k":"ラビット","p":"ˈræbɪt"},{"stage":1,"cat":"🐾 動物(どうぶつ)（I like ~ / I have ~）","w":"panda","m":"パンダ","k":"パンダ","p":"ˈpændə"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"treasure","m":"宝物(たからもの)","k":"トレジャー","p":"ˈtrɛʒər"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"gold","m":"金(きん)・金貨(きんか)","k":"ゴウルド","p":"ɡoʊld"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"nap","m":"お昼寝(ひるね)","k":"ナップ","p":"næp"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"proud","m":"誇(ほこ)り高(たか)い","k":"プラウド","p":"praʊd"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"map","m":"地図(ちず)","k":"マップ","p":"mæp"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"pet","m":"ペット","k":"ペット","p":"pɛt"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"birthday","m":"誕生日(たんじょうび)","k":"バースデー","p":"ˈbɜːrθdeɪ"},{"stage":2,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"team","m":"チーム","k":"ティーム","p":"tiːm"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"big","m":"大(おお)きい","k":"ビッグ","p":"bɪɡ"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"small","m":"小(ちい)さい","k":"スモール","p":"smɔːl"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"kind","m":"やさしい","k":"カインド","p":"kaɪnd"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"strong","m":"強(つよ)い","k":"ストロング","p":"strɔːŋ"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"quiet","m":"静(しず)かな","k":"クワイエット","p":"ˈkwaɪət"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"cool","m":"クールな・かっこいい","k":"クール","p":"kuːl"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"cute","m":"かわいい","k":"キュート","p":"kjuːt"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"scary","m":"こわい","k":"スケアリー","p":"ˈskɛri"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"funny","m":"おもしろい","k":"ファニー","p":"ˈfʌni"},{"stage":2,"cat":"✨ 人(ひと)・性格(せいかく)のことば（He/She is ~）","w":"smart","m":"かしこい","k":"スマート","p":"smɑːrt"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"father","m":"お父(とう)さん","k":"ファーザー","p":"ˈfɑːðər"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"mother","m":"お母(かあ)さん","k":"マザー","p":"ˈmʌðər"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"brother","m":"兄(あに)・弟(おとうと)","k":"ブラザー","p":"ˈbrʌðər"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"sister","m":"姉(あね)・妹(いもうと)","k":"シスター","p":"ˈsɪstər"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"grandfather","m":"おじいさん","k":"グランドファーザー","p":"ˈɡrændfɑːðər"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"grandmother","m":"おばあさん","k":"グランドマザー","p":"ˈɡrændmʌðər"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"friend","m":"友達(ともだち)","k":"フレンド","p":"frɛnd"},{"stage":2,"cat":"👨‍👩‍👧 家族(かぞく)・人(ひと)（This is my ~）","w":"teacher","m":"先生(せんせい)","k":"ティーチャー","p":"ˈtiːtʃər"},{"stage":2,"cat":"💼 しごとのことば（He is a ~ / She is a ~）","w":"doctor","m":"医者(いしゃ)","k":"ドクター","p":"ˈdɑːktər"},{"stage":2,"cat":"💼 しごとのことば（He is a ~ / She is a ~）","w":"singer","m":"歌手(かしゅ)","k":"シンガー","p":"ˈsɪŋər"},{"stage":2,"cat":"💼 しごとのことば（He is a ~ / She is a ~）","w":"scientist","m":"科学者(かがくしゃ)","k":"サイエンティスト","p":"ˈsaɪəntɪst"},{"stage":2,"cat":"💼 しごとのことば（He is a ~ / She is a ~）","w":"cook","m":"コック・料理人(りょうりにん)","k":"クック","p":"kʊk"},{"stage":2,"cat":"💼 しごとのことば（He is a ~ / She is a ~）","w":"student","m":"生徒(せいと)","k":"ステューデント","p":"ˈstuːdənt"},{"stage":2,"cat":"💼 しごとのことば（He is a ~ / She is a ~）","w":"soccer player","m":"サッカー選手(せんしゅ)","k":"サッカー プレイヤー","p":"ˈsɑːkər ˈpleɪər"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"castle","m":"お城(しろ)","k":"キャッスル","p":"ˈkæsəl"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"king","m":"王様(おうさま)","k":"キング","p":"kɪŋ"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"princess","m":"王女(おうじょ)","k":"プリンセス","p":"ˈprɪnsɛs"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"gate","m":"門(もん)","k":"ゲイト","p":"ɡeɪt"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"knight","m":"騎士(きし)","k":"ナイト","p":"naɪt"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"bread","m":"パン","k":"ブレッド","p":"brɛd"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"library","m":"図書館(としょかん)","k":"ライブラリー","p":"ˈlaɪbrɛri"},{"stage":3,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"chew","m":"かむ","k":"チュー","p":"tʃuː"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"hamburger steak","m":"ハンバーグ","k":"ハンバーガー ステイク","p":"ˈhæmbɜːrɡər steɪk"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"pork cutlet","m":"とんかつ","k":"ポーク カットレット","p":"pɔːrk ˈkʌtlət"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"curry","m":"カレー","k":"カリー","p":"ˈkɜːri"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"rice","m":"ごはん","k":"ライス","p":"raɪs"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"salad","m":"サラダ","k":"サラダ","p":"ˈsæləd"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"soup","m":"スープ","k":"スープ","p":"suːp"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"cake","m":"ケーキ","k":"ケイク","p":"keɪk"},{"stage":3,"cat":"🍛 食(た)べ物(もの)（What food do you like?）","w":"egg","m":"たまご","k":"エッグ","p":"ɛɡ"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"red","m":"赤(あか)","k":"レッド","p":"rɛd"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"blue","m":"青(あお)","k":"ブルー","p":"bluː"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"green","m":"緑(みどり)","k":"グリーン","p":"ɡriːn"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"yellow","m":"黄色(きいろ)","k":"イエロウ","p":"ˈjɛloʊ"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"pink","m":"ピンク","k":"ピンク","p":"pɪŋk"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"purple","m":"紫(むらさき)","k":"パープル","p":"ˈpɜːrpəl"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"white","m":"白(しろ)","k":"ホワイト","p":"waɪt"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"black","m":"黒(くろ)","k":"ブラック","p":"blæk"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"orange","m":"オレンジ","k":"オレンジ","p":"ˈɔːrɪndʒ"},{"stage":3,"cat":"🎨 色(いろ)（What color do you like?）","w":"brown","m":"茶色(ちゃいろ)","k":"ブラウン","p":"braʊn"},{"stage":3,"cat":"🔢 大(おお)きい数(かず)（How many ~?）","w":"thirteen","m":"13","k":"サーティーン","p":"ˌθɜːrˈtiːn"},{"stage":3,"cat":"🔢 大(おお)きい数(かず)（How many ~?）","w":"twenty","m":"20","k":"トゥエンティ","p":"ˈtwɛnti"},{"stage":3,"cat":"🔢 大(おお)きい数(かず)（How many ~?）","w":"twenty-two","m":"22","k":"トゥエンティトゥー","p":"ˌtwɛntiˈtuː"},{"stage":3,"cat":"🔢 大(おお)きい数(かず)（How many ~?）","w":"thirty","m":"30","k":"サーティ","p":"ˈθɜːrti"},{"stage":3,"cat":"🔢 大(おお)きい数(かず)（How many ~?）","w":"fifty","m":"50","k":"フィフティ","p":"ˈfɪfti"},{"stage":3,"cat":"🔢 大(おお)きい数(かず)（How many ~?）","w":"hundred","m":"100","k":"ハンドレッド","p":"ˈhʌndrəd"},{"stage":3,"cat":"📚 教科(きょうか)（What subject do you like?）","w":"English","m":"英語(えいご)","k":"イングリッシュ","p":"ˈɪŋɡlɪʃ"},{"stage":3,"cat":"📚 教科(きょうか)（What subject do you like?）","w":"math","m":"算数(さんすう)・数学(すうがく)","k":"マス","p":"mæθ"},{"stage":3,"cat":"📚 教科(きょうか)（What subject do you like?）","w":"science","m":"理科(りか)","k":"サイエンス","p":"ˈsaɪəns"},{"stage":3,"cat":"📚 教科(きょうか)（What subject do you like?）","w":"music","m":"音楽(おんがく)","k":"ミュージック","p":"ˈmjuːzɪk"},{"stage":3,"cat":"📚 教科(きょうか)（What subject do you like?）","w":"art","m":"図工(ずこう)・美術(びじゅつ)","k":"アート","p":"ɑːrt"},{"stage":3,"cat":"📚 教科(きょうか)（What subject do you like?）","w":"P.E.","m":"体育(たいいく)","k":"ピーイー","p":"ˌpiːˈiː"},{"stage":3,"cat":"📚 教科(きょうか)（What subject do you like?）","w":"history","m":"歴史(れきし)","k":"ヒストリー","p":"ˈhɪstəri"},{"stage":3,"cat":"🥤 のみもの","w":"water","m":"水(みず)","k":"ウォーター","p":"ˈwɔːtər"},{"stage":3,"cat":"🥤 のみもの","w":"tea","m":"お茶(ちゃ)","k":"ティー","p":"tiː"},{"stage":3,"cat":"🥤 のみもの","w":"coffee","m":"コーヒー","k":"コーフィー","p":"ˈkɔːfi"},{"stage":3,"cat":"🥤 のみもの","w":"juice","m":"ジュース","k":"ジュース","p":"dʒuːs"},{"stage":3,"cat":"🥤 のみもの","w":"orange juice","m":"オレンジジュース","k":"オレンジ ジュース","p":"ˈɔːrɪndʒ dʒuːs"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"lamp","m":"ランプ","k":"ランプ","p":"læmp"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"coin","m":"コイン・金貨(きんか)","k":"コイン","p":"kɔɪn"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"scone","m":"スコーン","k":"スコウン","p":"skoʊn"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"light","m":"光(ひかり)・明(あ)かり","k":"ライト","p":"laɪt"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"door","m":"とびら・ドア","k":"ドア","p":"dɔːr"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"room","m":"部屋(へや)","k":"ルーム","p":"ruːm"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"tonight","m":"今夜(こんや)","k":"トゥナイト","p":"təˈnaɪt"},{"stage":4,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"eye","m":"目(め)","k":"アイ","p":"aɪ"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"morning","m":"朝(あさ)","k":"モーニング","p":"ˈmɔːrnɪŋ"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"noon","m":"正午(しょうご)・お昼(ひる)","k":"ヌーン","p":"nuːn"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"afternoon","m":"午後(ごご)","k":"アフタヌーン","p":"ˌæftərˈnuːn"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"evening","m":"夕方(ゆうがた)","k":"イーブニング","p":"ˈiːvnɪŋ"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"night","m":"夜(よる)","k":"ナイト","p":"naɪt"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"o'clock","m":"〜時(じ)ちょうど","k":"オクロック","p":"əˈklɑːk"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"a.m.","m":"午前(ごぜん)","k":"エイエム","p":"ˌeɪˈɛm"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"p.m.","m":"午後(ごご)（時刻(じこく)）","k":"ピーエム","p":"ˌpiːˈɛm"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"today","m":"今日(きょう)","k":"トゥデイ","p":"təˈdeɪ"},{"stage":4,"cat":"🕘 時間(じかん)のことば（What time ~?）","w":"tomorrow","m":"明日(あした)","k":"トゥモロウ","p":"təˈmɑːroʊ"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"look","m":"見(み)る","k":"ルック","p":"lʊk"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"listen","m":"聞(き)く","k":"リッスン","p":"ˈlɪsən"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"open","m":"開(あ)ける","k":"オウプン","p":"ˈoʊpən"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"close","m":"閉(し)める","k":"クロウズ","p":"kloʊz"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"hold","m":"持(も)つ・かかげる","k":"ホウルド","p":"hoʊld"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"touch","m":"さわる","k":"タッチ","p":"tʌtʃ"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"stop","m":"止(と)まる・やめる","k":"ストップ","p":"stɑːp"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"wait","m":"待(ま)つ","k":"ウェイト","p":"weɪt"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"meet","m":"会(あ)う","k":"ミート","p":"miːt"},{"stage":4,"cat":"👉 命令文(めいれいぶん)でよく使(つか)う動詞(どうし)","w":"follow","m":"ついていく","k":"フォロウ","p":"ˈfɑːloʊ"},{"stage":4,"cat":"📍 位置(いち)のことば（Look under the desk!）","w":"in","m":"〜の中(なか)に","k":"イン","p":"ɪn"},{"stage":4,"cat":"📍 位置(いち)のことば（Look under the desk!）","w":"on","m":"〜の上(うえ)に","k":"オン","p":"ɑːn"},{"stage":4,"cat":"📍 位置(いち)のことば（Look under the desk!）","w":"under","m":"〜の下(した)に","k":"アンダー","p":"ˈʌndər"},{"stage":4,"cat":"📍 位置(いち)のことば（Look under the desk!）","w":"behind","m":"〜のうしろに","k":"ビハインド","p":"bɪˈhaɪnd"},{"stage":4,"cat":"📍 位置(いち)のことば（Look under the desk!）","w":"near","m":"〜の近(ちか)くに","k":"ニア","p":"nɪr"},{"stage":4,"cat":"📍 位置(いち)のことば（Look under the desk!）","w":"by","m":"〜のそばに","k":"バイ","p":"baɪ"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"forest","m":"森(もり)","k":"フォレスト","p":"ˈfɔːrɪst"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"rock","m":"岩(いわ)","k":"ロック","p":"rɑːk"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"tree","m":"木(き)","k":"トゥリー","p":"triː"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"seed","m":"たね","k":"シード","p":"siːd"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"wood","m":"木材(もくざい)・まき","k":"ウッド","p":"wʊd"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"worried","m":"心配(しんぱい)している","k":"ワリード","p":"ˈwɜːrid"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"deep","m":"奥(おく)ふかい","k":"ディープ","p":"diːp"},{"stage":5,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"report","m":"ほうこくする","k":"リポート","p":"rɪˈpɔːrt"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"get up","m":"起(お)きる","k":"ゲット アップ","p":"ɡɛt ʌp"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"go to school","m":"学校(がっこう)に行(い)く","k":"ゴウ トゥ スクール","p":"ɡoʊ tə skuːl"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"study","m":"勉強(べんきょう)する","k":"スタディ","p":"ˈstʌdi"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"watch TV","m":"テレビを見(み)る","k":"ウォッチ ティーヴィー","p":"wɑːtʃ ˌtiːˈviː"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"read","m":"読(よ)む","k":"リード","p":"riːd"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"sleep","m":"ねむる","k":"スリープ","p":"sliːp"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"walk","m":"歩(ある)く","k":"ウォーク","p":"wɔːk"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"work","m":"働(はたら)く","k":"ワーク","p":"wɜːrk"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"clean","m":"そうじする","k":"クリーン","p":"kliːn"},{"stage":5,"cat":"🌅 毎日(まいにち)の動作(どうさ)（3人称(にんしょう)で言(い)ってみよう！）","w":"water","m":"水(みず)をやる","k":"ウォーター","p":"ˈwɔːtər"},{"stage":5,"cat":"⏰ ひんど・くりかえしのことば","w":"every day","m":"毎日(まいにち)","k":"エブリ デイ","p":"ˈɛvri deɪ"},{"stage":5,"cat":"⏰ ひんど・くりかえしのことば","w":"every morning","m":"毎朝(まいあさ)","k":"エブリ モーニング","p":"ˈɛvri ˈmɔːrnɪŋ"},{"stage":5,"cat":"⏰ ひんど・くりかえしのことば","w":"every night","m":"毎晩(まいばん)","k":"エブリ ナイト","p":"ˈɛvri naɪt"},{"stage":5,"cat":"⏰ ひんど・くりかえしのことば","w":"always","m":"いつも","k":"オールウェイズ","p":"ˈɔːlweɪz"},{"stage":5,"cat":"⏰ ひんど・くりかえしのことば","w":"usually","m":"たいてい","k":"ユージュアリー","p":"ˈjuːʒuəli"},{"stage":5,"cat":"⏰ ひんど・くりかえしのことば","w":"sometimes","m":"ときどき","k":"サムタイムズ","p":"ˈsʌmtaɪmz"},{"stage":5,"cat":"⏰ ひんど・くりかえしのことば","w":"never","m":"けっして〜ない","k":"ネバー","p":"ˈnɛvər"},{"stage":5,"cat":"🏠 家(いえ)の中(なか)（He sleeps in his bed.）","w":"kitchen","m":"キッチン・台所(だいどころ)","k":"キッチン","p":"ˈkɪtʃɪn"},{"stage":5,"cat":"🏠 家(いえ)の中(なか)（He sleeps in his bed.）","w":"bed","m":"ベッド","k":"ベッド","p":"bɛd"},{"stage":5,"cat":"🏠 家(いえ)の中(なか)（He sleeps in his bed.）","w":"desk","m":"つくえ","k":"デスク","p":"dɛsk"},{"stage":5,"cat":"🏠 家(いえ)の中(なか)（He sleeps in his bed.）","w":"chair","m":"いす","k":"チェア","p":"tʃɛr"},{"stage":5,"cat":"🏠 家(いえ)の中(なか)（He sleeps in his bed.）","w":"window","m":"窓(まど)","k":"ウィンドウ","p":"ˈwɪndoʊ"},{"stage":5,"cat":"🏠 家(いえ)の中(なか)（He sleeps in his bed.）","w":"house","m":"家(いえ)","k":"ハウス","p":"haʊs"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"axe","m":"おの","k":"アックス","p":"æks"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"bag","m":"かばん","k":"バッグ","p":"bæɡ"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"turnip","m":"カブ","k":"ターニップ","p":"ˈtɜːrnɪp"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"box","m":"箱(はこ)","k":"ボックス","p":"bɑːks"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"path","m":"道(みち)","k":"パス","p":"pæθ"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"flower","m":"花(はな)","k":"フラワー","p":"ˈflaʊər"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"real","m":"本物(ほんもの)の","k":"リアル","p":"ˈriːəl"},{"stage":6,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"safe","m":"安全(あんぜん)な","k":"セイフ","p":"seɪf"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"pen","m":"ペン","k":"ペン","p":"pɛn"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"pencil","m":"えんぴつ","k":"ペンシル","p":"ˈpɛnsəl"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"notebook","m":"ノート","k":"ノウトブック","p":"ˈnoʊtbʊk"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"book","m":"本(ほん)","k":"ブック","p":"bʊk"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"cap","m":"ぼうし","k":"キャップ","p":"kæp"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"shoe","m":"くつ","k":"シュー","p":"ʃuː"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"watch","m":"うで時計(どけい)","k":"ウォッチ","p":"wɑːtʃ"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"ball","m":"ボール","k":"ボール","p":"bɔːl"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"umbrella","m":"かさ","k":"アンブレラ","p":"ʌmˈbrɛlə"},{"stage":6,"cat":"🎒 持(も)ち物(もの)（Whose ~ is this?）","w":"card","m":"カード","k":"カード","p":"kɑːrd"},{"stage":6,"cat":"🏷 「〜のもの」チーム（1語(ご)で答(こた)えられる！）","w":"mine","m":"わたしのもの","k":"マイン","p":"maɪn"},{"stage":6,"cat":"🏷 「〜のもの」チーム（1語(ご)で答(こた)えられる！）","w":"yours","m":"あなたのもの","k":"ユアーズ","p":"jʊrz"},{"stage":6,"cat":"🏷 「〜のもの」チーム（1語(ご)で答(こた)えられる！）","w":"his","m":"彼(かれ)のもの","k":"ヒズ","p":"hɪz"},{"stage":6,"cat":"🏷 「〜のもの」チーム（1語(ご)で答(こた)えられる！）","w":"hers","m":"彼女(かのじょ)のもの","k":"ハーズ","p":"hɜːrz"},{"stage":6,"cat":"🏷 「〜のもの」チーム（1語(ご)で答(こた)えられる！）","w":"ours","m":"わたしたちのもの","k":"アワーズ","p":"ˈaʊərz"},{"stage":6,"cat":"🏷 「〜のもの」チーム（1語(ご)で答(こた)えられる！）","w":"theirs","m":"彼(かれ)らのもの","k":"ゼアーズ","p":"ðɛrz"},{"stage":6,"cat":"🏙 町(まち)のたてもの（Whose house is this?）","w":"house","m":"家(いえ)","k":"ハウス","p":"haʊs"},{"stage":6,"cat":"🏙 町(まち)のたてもの（Whose house is this?）","w":"shop","m":"お店(みせ)","k":"ショップ","p":"ʃɑːp"},{"stage":6,"cat":"🏙 町(まち)のたてもの（Whose house is this?）","w":"park","m":"公園(こうえん)","k":"パーク","p":"pɑːrk"},{"stage":6,"cat":"🏙 町(まち)のたてもの（Whose house is this?）","w":"station","m":"駅(えき)","k":"ステイション","p":"ˈsteɪʃən"},{"stage":6,"cat":"🏙 町(まち)のたてもの（Whose house is this?）","w":"hospital","m":"病院(びょういん)","k":"ホスピタル","p":"ˈhɑːspɪtəl"},{"stage":6,"cat":"🏙 町(まち)のたてもの（Whose house is this?）","w":"museum","m":"博物館(はくぶつかん)","k":"ミュージアム","p":"mjuˈziːəm"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"bridge","m":"橋(はし)","k":"ブリッジ","p":"brɪdʒ"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"mountain","m":"山(やま)","k":"マウンテン","p":"ˈmaʊntən"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"inn","m":"宿屋(やどや)","k":"イン","p":"ɪn"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"guard","m":"守(まも)る","k":"ガード","p":"ɡɑːrd"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"angry","m":"怒(おこ)っている","k":"アングリー","p":"ˈæŋɡri"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"important","m":"大事(だいじ)な","k":"インポータント","p":"ɪmˈpɔːrtənt"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"circle","m":"円(えん)・ぐるぐる","k":"サークル","p":"ˈsɜːrkəl"},{"stage":7,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"pass","m":"通(とお)る","k":"パス","p":"pæs"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"play → playing","m":"そのまま ing","k":"プレイ → プレイング","p":"pleɪ → ˈpleɪɪŋ"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"eat → eating","m":"そのまま ing","k":"イート → イーティング","p":"iːt → ˈiːtɪŋ"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"sleep → sleeping","m":"そのまま ing","k":"スリープ → スリーピング","p":"sliːp → ˈsliːpɪŋ"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"fly → flying","m":"そのまま ing","k":"フライ → フライング","p":"flaɪ → ˈflaɪɪŋ"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"make → making","m":"e を取(と)って ing","k":"メイク → メイキング","p":"meɪk → ˈmeɪkɪŋ"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"write → writing","m":"e を取(と)って ing","k":"ライト → ライティング","p":"raɪt → ˈraɪtɪŋ"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"run → running","m":"n を重(かさ)ねて ing","k":"ラン → ランニング","p":"rʌn → ˈrʌnɪŋ"},{"stage":7,"cat":"🔄 動詞(どうし)の ing 変身表(へんしんひょう)","w":"swim → swimming","m":"m を重(かさ)ねて ing","k":"スウィム → スウィミング","p":"swɪm → ˈswɪmɪŋ"},{"stage":7,"cat":"⚡ 「今(いま)」を表(あらわ)すことば","w":"now","m":"今(いま)","k":"ナウ","p":"naʊ"},{"stage":7,"cat":"⚡ 「今(いま)」を表(あらわ)すことば","w":"right now","m":"今(いま)まさに","k":"ライト ナウ","p":"raɪt naʊ"},{"stage":7,"cat":"⚡ 「今(いま)」を表(あらわ)すことば","w":"Look!","m":"見(み)て！","k":"ルック","p":"lʊk"},{"stage":7,"cat":"⚡ 「今(いま)」を表(あらわ)すことば","w":"Listen!","m":"聞(き)いて！","k":"リッスン","p":"ˈlɪsən"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"read → reading","m":"そのまま ing","k":"リード → リーディング","p":"riːd → ˈriːdɪŋ"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"sing → singing","m":"そのまま ing","k":"シング → シンギング","p":"sɪŋ → ˈsɪŋɪŋ"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"walk → walking","m":"そのまま ing","k":"ウォーク → ウォーキング","p":"wɔːk → ˈwɔːkɪŋ"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"study → studying","m":"そのまま ing","k":"スタディ → スタディイング","p":"ˈstʌdi → ˈstʌdiɪŋ"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"dance → dancing","m":"e を取(と)って ing","k":"ダンス → ダンシング","p":"dæns → ˈdænsɪŋ"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"come → coming","m":"e を取(と)って ing","k":"カム → カミング","p":"kʌm → ˈkʌmɪŋ"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"sit → sitting","m":"t を重(かさ)ねて ing","k":"シット → シッティング","p":"sɪt → ˈsɪtɪŋ"},{"stage":7,"cat":"🔄 変身表(へんしんひょう)・その2","w":"get → getting","m":"t を重(かさ)ねて ing","k":"ゲット → ゲッティング","p":"ɡɛt → ˈɡɛtɪŋ"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"steak","m":"ステーキ","k":"ステイク","p":"steɪk"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"sunrise","m":"日(ひ)の出(で)","k":"サンライズ","p":"ˈsʌnraɪz"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"training","m":"訓練(くんれん)","k":"トレイニング","p":"ˈtreɪnɪŋ"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"heart","m":"心(こころ)","k":"ハート","p":"hɑːrt"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"answer","m":"答(こた)え","k":"アンサー","p":"ˈænsər"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"brave","m":"勇敢(ゆうかん)な","k":"ブレイブ","p":"breɪv"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"lonely","m":"さみしい","k":"ロウンリー","p":"ˈloʊnli"},{"stage":8,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"smile","m":"笑顔(えがお)・ほほえむ","k":"スマイル","p":"smaɪl"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"happy","m":"うれしい","k":"ハッピー","p":"ˈhæpi"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"sad","m":"悲(かな)しい","k":"サッド","p":"sæd"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"tired","m":"つかれた","k":"タイアード","p":"ˈtaɪərd"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"hungry","m":"おなかがすいた","k":"ハングリー","p":"ˈhʌŋɡri"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"sleepy","m":"ねむい","k":"スリーピー","p":"ˈsliːpi"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"cold","m":"寒(さむ)い・冷(つめ)たい","k":"コウルド","p":"koʊld"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"hot","m":"暑(あつ)い","k":"ホット","p":"hɑːt"},{"stage":8,"cat":"😊 気持(きも)ち・様子(ようす)（look + ~）","w":"fine","m":"元気(げんき)な","k":"ファイン","p":"faɪn"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"go","m":"行(い)く","k":"ゴウ","p":"ɡoʊ"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"see","m":"見(み)る・会(あ)う","k":"シー","p":"siː"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"eat","m":"食(た)べる","k":"イート","p":"iːt"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"help","m":"助(たす)ける","k":"ヘルプ","p":"hɛlp"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"be","m":"〜になる","k":"ビー","p":"biː"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"travel","m":"旅(たび)する","k":"トラベル","p":"ˈtrævəl"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"win","m":"勝(か)つ","k":"ウィン","p":"wɪn"},{"stage":8,"cat":"💭 したいこと（want to + ~）","w":"save","m":"救(すく)う","k":"セイブ","p":"seɪv"},{"stage":8,"cat":"🎨 〜するのが好(す)き（like ~ing）","w":"dancing","m":"おどること","k":"ダンシング","p":"ˈdænsɪŋ"},{"stage":8,"cat":"🎨 〜するのが好(す)き（like ~ing）","w":"singing","m":"歌(うた)うこと","k":"シンギング","p":"ˈsɪŋɪŋ"},{"stage":8,"cat":"🎨 〜するのが好(す)き（like ~ing）","w":"cooking","m":"料理(りょうり)すること","k":"クッキング","p":"ˈkʊkɪŋ"},{"stage":8,"cat":"🎨 〜するのが好(す)き（like ~ing）","w":"reading","m":"読書(どくしょ)","k":"リーディング","p":"ˈriːdɪŋ"},{"stage":8,"cat":"🎨 〜するのが好(す)き（like ~ing）","w":"drawing","m":"絵(え)をかくこと","k":"ドローイング","p":"ˈdrɔːɪŋ"},{"stage":8,"cat":"🎨 〜するのが好(す)き（like ~ing）","w":"playing games","m":"ゲームをすること","k":"プレイング ゲイムズ","p":"ˈpleɪɪŋ ɡeɪmz"},{"stage":8,"cat":"🌊 見(み)たいもの・自然(しぜん)（I want to see ~）","w":"sea","m":"海(うみ)","k":"シー","p":"siː"},{"stage":8,"cat":"🌊 見(み)たいもの・自然(しぜん)（I want to see ~）","w":"river","m":"川(かわ)","k":"リバー","p":"ˈrɪvər"},{"stage":8,"cat":"🌊 見(み)たいもの・自然(しぜん)（I want to see ~）","w":"lake","m":"湖(みずうみ)","k":"レイク","p":"leɪk"},{"stage":8,"cat":"🌊 見(み)たいもの・自然(しぜん)（I want to see ~）","w":"sun","m":"太陽(たいよう)","k":"サン","p":"sʌn"},{"stage":8,"cat":"🌊 見(み)たいもの・自然(しぜん)（I want to see ~）","w":"nature","m":"自然(しぜん)","k":"ネイチャー","p":"ˈneɪtʃər"},{"stage":8,"cat":"🌊 見(み)たいもの・自然(しぜん)（I want to see ~）","w":"snow festival","m":"雪(ゆき)まつり","k":"スノウ フェスティバル","p":"snoʊ ˈfɛstɪvəl"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"voice","m":"声(こえ)","k":"ボイス","p":"vɔɪs"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"story","m":"物語(ものがたり)","k":"ストーリー","p":"ˈstɔːri"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"sky","m":"空(そら)","k":"スカイ","p":"skaɪ"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"island","m":"島(しま)","k":"アイランド","p":"ˈaɪlənd"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"legendary","m":"伝説(でんせつ)の","k":"レジェンダリー","p":"ˈlɛdʒəndɛri"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"music","m":"音楽(おんがく)","k":"ミュージック","p":"ˈmjuːzɪk"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"question","m":"質問(しつもん)","k":"クエスチョン","p":"ˈkwɛstʃən"},{"stage":9,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"cheer","m":"かんせい・応援(おうえん)","k":"チア","p":"tʃɪr"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"go → went","m":"行(い)く→行(い)った","k":"ゴウ → ウェント","p":"ɡoʊ → wɛnt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"eat → ate","m":"食(た)べる→食(た)べた","k":"イート → エイト","p":"iːt → eɪt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"see → saw","m":"見(み)る→見(み)た","k":"シー → ソー","p":"siː → sɔː"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"say → said","m":"言(い)う→言(い)った","k":"セイ → セッド","p":"seɪ → sɛd"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"give → gave","m":"あげる→あげた","k":"ギブ → ゲイブ","p":"ɡɪv → ɡeɪv"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"make → made","m":"作(つく)る→作(つく)った","k":"メイク → メイド","p":"meɪk → meɪd"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"find → found","m":"見(み)つける→見(み)つけた","k":"ファインド → ファウンド","p":"faɪnd → faʊnd"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"hear → heard","m":"聞(き)く→聞(き)いた","k":"ヒア → ハード","p":"hɪr → hɜːrd"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"meet → met","m":"会(あ)う→会(あ)った","k":"ミート → メット","p":"miːt → mɛt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"have → had","m":"持(も)つ→持(も)っていた","k":"ハブ → ハッド","p":"hæv → hæd"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"get → got","m":"手(て)に入(い)れる→入(い)れた","k":"ゲット → ガット","p":"ɡɛt → ɡɑːt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)の変身表(へんしんひょう)","w":"come → came","m":"来(く)る→来(き)た","k":"カム → ケイム","p":"kʌm → keɪm"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"play → played","m":"した","k":"プレイ → プレイド","p":"pleɪ → pleɪd"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"help → helped","m":"助(たす)けた","k":"ヘルプ → ヘルプト","p":"hɛlp → hɛlpt"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"call → called","m":"呼(よ)んだ","k":"コール → コールド","p":"kɔːl → kɔːld"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"visit → visited","m":"訪(おとず)れた","k":"ビジット → ビジテッド","p":"ˈvɪzɪt → ˈvɪzɪtɪd"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"enjoy → enjoyed","m":"楽(たの)しんだ","k":"エンジョイ → エンジョイド","p":"ɪnˈdʒɔɪ → ɪnˈdʒɔɪd"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"study → studied","m":"勉強(べんきょう)した","k":"スタディ → スタディード","p":"ˈstʌdi → ˈstʌdid"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"stop → stopped","m":"止(と)めた","k":"ストップ → ストップト","p":"stɑːp → stɑːpt"},{"stage":9,"cat":"➕ 規則動詞(きそくどうし)（+ ed）","w":"like → liked","m":"好(す)きだった","k":"ライク → ライクト","p":"laɪk → laɪkt"},{"stage":9,"cat":"📅 過去(かこ)の時(とき)ことば","w":"yesterday","m":"きのう","k":"イエスタデイ","p":"ˈjɛstərdeɪ"},{"stage":9,"cat":"📅 過去(かこ)の時(とき)ことば","w":"last night","m":"昨夜(さくや)","k":"ラスト ナイト","p":"læst naɪt"},{"stage":9,"cat":"📅 過去(かこ)の時(とき)ことば","w":"last week","m":"先週(せんしゅう)","k":"ラスト ウィーク","p":"læst wiːk"},{"stage":9,"cat":"📅 過去(かこ)の時(とき)ことば","w":"last year","m":"去年(きょねん)","k":"ラスト イヤー","p":"læst jɪr"},{"stage":9,"cat":"📅 過去(かこ)の時(とき)ことば","w":"then","m":"そのとき","k":"ゼン","p":"ðɛn"},{"stage":9,"cat":"📅 過去(かこ)の時(とき)ことば","w":"~ ago","m":"〜前(まえ)に","k":"〜 アゴウ","p":"əˈɡoʊ"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"buy → bought","m":"買(か)う→買(か)った","k":"バイ → ボート","p":"baɪ → bɔːt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"take → took","m":"取(と)る→取(と)った","k":"テイク → トゥック","p":"teɪk → tʊk"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"write → wrote","m":"書(か)く→書(か)いた","k":"ライト → ロウト","p":"raɪt → roʊt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"win → won","m":"勝(か)つ→勝(か)った","k":"ウィン → ワン","p":"wɪn → wʌn"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"think → thought","m":"思(おも)う→思(おも)った","k":"シンク → ソート","p":"θɪŋk → θɔːt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"run → ran","m":"走(はし)る→走(はし)った","k":"ラン → ラン","p":"rʌn → ræn"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"sit → sat","m":"すわる→すわった","k":"シット → サット","p":"sɪt → sæt"},{"stage":9,"cat":"🔮 不規則動詞(ふきそくどうし)・その2","w":"drink → drank","m":"飲(の)む→飲(の)んだ","k":"ドリンク → ドランク","p":"drɪŋk → dræŋk"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"ice","m":"氷(こおり)","k":"アイス","p":"aɪs"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"snow","m":"雪(ゆき)","k":"スノウ","p":"snoʊ"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"wind","m":"風(かぜ)","k":"ウィンド","p":"wɪnd"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"test","m":"試練(しれん)・テスト","k":"テスト","p":"tɛst"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"memory","m":"思(おも)い出(で)","k":"メモリー","p":"ˈmɛməri"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"moment","m":"しゅんかん","k":"モウメント","p":"ˈmoʊmənt"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"truth","m":"本当(ほんとう)のこと","k":"トゥルース","p":"truːθ"},{"stage":10,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"ordinary","m":"ふつうの","k":"オーディナリー","p":"ˈɔːrdənɛri"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"great","m":"すばらしい","k":"グレイト","p":"ɡreɪt"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"fun","m":"楽(たの)しい","k":"ファン","p":"fʌn"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"exciting","m":"ワクワクする","k":"イクサイティング","p":"ɪkˈsaɪtɪŋ"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"wonderful","m":"最高(さいこう)の","k":"ワンダフル","p":"ˈwʌndərfəl"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"delicious","m":"おいしい","k":"デリシャス","p":"dɪˈlɪʃəs"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"interesting","m":"おもしろい","k":"インタレスティング","p":"ˈɪntrəstɪŋ"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"hard","m":"大変(たいへん)な","k":"ハード","p":"hɑːrd"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"long","m":"長(なが)い","k":"ロング","p":"lɔːŋ"},{"stage":10,"cat":"🌟 感想(かんそう)のことば（How was it? に答(こた)えよう）","w":"beautiful","m":"美(うつく)しい","k":"ビューティフル","p":"ˈbjuːtɪfəl"},{"stage":10,"cat":"❄️ 冬(ふゆ)と旅(たび)のことば","w":"winter","m":"冬(ふゆ)","k":"ウィンター","p":"ˈwɪntər"},{"stage":10,"cat":"❄️ 冬(ふゆ)と旅(たび)のことば","w":"vacation","m":"休(やす)み","k":"ベイケイション","p":"veɪˈkeɪʃən"},{"stage":10,"cat":"❄️ 冬(ふゆ)と旅(たび)のことば","w":"trip","m":"旅行(りょこう)","k":"トリップ","p":"trɪp"},{"stage":10,"cat":"❄️ 冬(ふゆ)と旅(たび)のことば","w":"weekend","m":"週末(しゅうまつ)","k":"ウィーケンド","p":"ˈwiːkɛnd"},{"stage":10,"cat":"❄️ 冬(ふゆ)と旅(たび)のことば","w":"season","m":"季節(きせつ)","k":"シーズン","p":"ˈsiːzən"},{"stage":10,"cat":"❄️ 冬(ふゆ)と旅(たび)のことば","w":"weather","m":"天気(てんき)","k":"ウェザー","p":"ˈwɛðər"},{"stage":10,"cat":"🕰 was / were の選(えら)び方(かた)","w":"I was ~","m":"わたしは〜だった","k":"アイ ワズ 〜","p":"aɪ wʌz"},{"stage":10,"cat":"🕰 was / were の選(えら)び方(かた)","w":"He / She / It was ~","m":"彼(かれ)・彼女(かのじょ)・それは〜だった","k":"ヒー シー イット ワズ 〜","p":"hiː ʃiː ɪt wʌz"},{"stage":10,"cat":"🕰 was / were の選(えら)び方(かた)","w":"You were ~","m":"あなたは〜だった","k":"ユー ワー 〜","p":"juː wɜːr"},{"stage":10,"cat":"🕰 was / were の選(えら)び方(かた)","w":"We / They were ~","m":"わたしたち・彼(かれ)らは〜だった","k":"ウィー ゼイ ワー 〜","p":"wiː ðeɪ wɜːr"},{"stage":10,"cat":"🎪 学校行事(がっこうぎょうじ)・思(おも)い出(で)のことば（My best memory was ~）","w":"school trip","m":"修学旅行(しゅうがくりょこう)・遠足(えんそく)","k":"スクール トリップ","p":"skuːl trɪp"},{"stage":10,"cat":"🎪 学校行事(がっこうぎょうじ)・思(おも)い出(で)のことば（My best memory was ~）","w":"festival","m":"おまつり","k":"フェスティバル","p":"ˈfɛstɪvəl"},{"stage":10,"cat":"🎪 学校行事(がっこうぎょうじ)・思(おも)い出(で)のことば（My best memory was ~）","w":"concert","m":"コンサート","k":"コンサート","p":"ˈkɑːnsərt"},{"stage":10,"cat":"🎪 学校行事(がっこうぎょうじ)・思(おも)い出(で)のことば（My best memory was ~）","w":"contest","m":"コンテスト","k":"コンテスト","p":"ˈkɑːntɛst"},{"stage":10,"cat":"🎪 学校行事(がっこうぎょうじ)・思(おも)い出(で)のことば（My best memory was ~）","w":"event","m":"行事(ぎょうじ)・イベント","k":"イベント","p":"ɪˈvɛnt"},{"stage":10,"cat":"🎪 学校行事(がっこうぎょうじ)・思(おも)い出(で)のことば（My best memory was ~）","w":"performance","m":"発表(はっぴょう)","k":"パフォーマンス","p":"pərˈfɔːrməns"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"star","m":"星(ほし)","k":"スター","p":"stɑːr"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"everyone","m":"みんな","k":"エブリワン","p":"ˈɛvriwʌn"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"courage","m":"勇気(ゆうき)","k":"カレッジ","p":"ˈkɜːrɪdʒ"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"kindness","m":"やさしさ","k":"カインドネス","p":"ˈkaɪndnəs"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"proof","m":"証(あかし)","k":"プルーフ","p":"pruːf"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"power","m":"力(ちから)","k":"パワー","p":"ˈpaʊər"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"adventure","m":"冒険(ぼうけん)","k":"アドベンチャー","p":"ədˈvɛntʃər"},{"stage":11,"cat":"📖 ストーリーの新出単語(しんしゅつたんご)","w":"party","m":"パーティー","k":"パーティー","p":"ˈpɑːrti"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"world","m":"世界(せかい)","k":"ワールド","p":"wɜːrld"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"country","m":"国(くに)","k":"カントリー","p":"ˈkʌntri"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"Japan","m":"日本(にほん)","k":"ジャパン","p":"dʒəˈpæn"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"home","m":"家(いえ)・ふるさと","k":"ホウム","p":"hoʊm"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"school","m":"学校(がっこう)","k":"スクール","p":"skuːl"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"town","m":"町(まち)","k":"タウン","p":"taʊn"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"sea","m":"海(うみ)","k":"シー","p":"siː"},{"stage":11,"cat":"🌍 世界(せかい)のことば","w":"place","m":"場所(ばしょ)","k":"プレイス","p":"pleɪs"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"love","m":"大好(だいす)き","k":"ラブ","p":"lʌv"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"thank","m":"感謝(かんしゃ)する","k":"サンク","p":"θæŋk"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"remember","m":"おぼえている","k":"リメンバー","p":"rɪˈmɛmbər"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"forget","m":"わすれる","k":"フォゲット","p":"fərˈɡɛt"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"believe","m":"信(しん)じる","k":"ビリーブ","p":"bɪˈliːv"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"dream","m":"夢(ゆめ)","k":"ドリーム","p":"driːm"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"wish","m":"ねがい","k":"ウィッシュ","p":"wɪʃ"},{"stage":11,"cat":"💖 気持(きも)ちを伝(つた)えることば","w":"together","m":"いっしょに","k":"トゥゲザー","p":"təˈɡɛðər"},{"stage":11,"cat":"🔗 文(ぶん)をつなぐことば","w":"and","m":"そして・〜と","k":"アンド","p":"ənd"},{"stage":11,"cat":"🔗 文(ぶん)をつなぐことば","w":"but","m":"でも","k":"バット","p":"bʌt"},{"stage":11,"cat":"🔗 文(ぶん)をつなぐことば","w":"or","m":"または","k":"オア","p":"ɔːr"},{"stage":11,"cat":"🔗 文(ぶん)をつなぐことば","w":"so","m":"だから","k":"ソウ","p":"soʊ"},{"stage":11,"cat":"🔗 文(ぶん)をつなぐことば","w":"too","m":"〜も","k":"トゥー","p":"tuː"}]};
+const $=id=>document.getElementById(id);
+function ruby(s){return s.replace(/([\u4e00-\u9fff\u3005]+)\(([\u3040-\u309f\u30a0-\u30ffー]+)\)/g,'<ruby>$1<rt>$2</rt></ruby>');}
+function noFuri(s){return s.replace(/\(([\u3040-\u309f\u30a0-\u30ffー]+)\)/g,'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+/* convert any literal 漢字(かな) in markup into furigana-on-top ruby */
+function rubifyTree(root){
+  if(!root)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  const nodes=[];let n;while(n=walker.nextNode())nodes.push(n);
+  nodes.forEach(t=>{
+    if(/[\u4e00-\u9fff\u3005]\([\u3040-\u309f\u30a0-\u30ffー]+\)/.test(t.nodeValue)){
+      const span=document.createElement('span');span.innerHTML=ruby(t.nodeValue);
+      t.parentNode.replaceChild(span,t);
+    }
+  });
+}
+
+/* ── starfield (hub theme — same glyph twinkle as the home page) ── */
+(function(){
+  const sf=$('starfield');
+  const glyphs=['✦','✧','⋆','✴','★','✸','·','✦','✧'];
+  const colors=['#f0d060','#c9a030','#d9c9a8','#f0d060','#c8a0e0','#f8f0c0'];
+  for(let i=0;i<70;i++){
+    const st=document.createElement('span');
+    const sz=(Math.random()*1.2+0.5).toFixed(2);
+    st.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    st.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*5}s;--delay:-${Math.random()*7}s;--sz:${sz}rem;--col:${colors[Math.floor(Math.random()*colors.length)]};`;
+    sf.appendChild(st);
+  }
+})();
+
+/* ── furigana toggle (decision #4: all JP routed through ruby()) ── */
+$('furi-btn').addEventListener('click',()=>{
+  document.body.classList.toggle('no-furi');
+  const off=document.body.classList.contains('no-furi');
+  $('furi-btn').textContent='Furigana ふりがな：'+(off?'OFF':'ON');
+  $('furi-btn').classList.toggle('on',!off);
+});
+
+/* ── router ── */
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  $('scr-'+b.dataset.go).classList.add('on');
+  window.scrollTo({top:0});
+}));
+
+if(location.hash==='#prints')document.querySelector('[data-go=prints]').click(); /* links from the Sugoroku page */
+
+rubifyTree(document.querySelector('.wrap')); /* static markup → furigana on top */
+
+/* ── seeded RNG (seed printed on every sheet footer) ── */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+/* seeded misspeller (same tricks as Story Mode's, but deterministic) */
+function misspellR(w,rnd){
+  const m=String(w).match(/^([A-Za-z']+)([^A-Za-z']*)$/);if(!m||m[1].length<3)return null;
+  const core=m[1],tail=m[2],V='aeiou',cands=[];
+  for(let i=1;i<core.length;i++){const c=core[i],vi=V.indexOf(c.toLowerCase());
+    if(vi>=0){cands.push(core.slice(0,i)+V[(vi+2)%5]+core.slice(i+1));break;}}
+  for(let i=core.length-1;i>0;i--){const c=core[i];
+    if(!V.includes(c.toLowerCase())&&/[a-z]/i.test(c)){cands.push(core.slice(0,i+1)+c.toLowerCase()+core.slice(i+1));break;}}
+  if(core.length>=5)cands.push(core.slice(0,2)+core.slice(3));
+  if(/e$/i.test(core))cands.push(core.slice(0,-1));else cands.push(core+'e');
+  const ok=cands.filter(x=>x&&x.toLowerCase()!==core.toLowerCase());
+  return ok.length?ok[Math.floor(rnd()*ok.length)]+tail:null;
+}
+/* ~half of Mistake Hunt items become SPELLING errors instead of grammar ones */
+function spellifyFix(it,rnd){
+  if(rnd()<0.5)return it;
+  const idxs=it.chunks.map((c,i)=>({c,i})).filter(o=>/^[A-Za-z']{4,}/.test(o.c));
+  if(!idxs.length)return it;
+  const pick=idxs[Math.floor(rnd()*idxs.length)];
+  const bad=misspellR(pick.c,rnd);
+  if(!bad)return it;
+  const words=it.chunks.slice();words[pick.i]=bad;
+  return Object.assign({},it,{broken:words.join(' '),fixIdx:pick.i,fix:pick.c});
+}
+function shuffled(arr,rnd){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ── sheet plumbing ── */
+function sheetHead(titleEn,titleJp,inst,noFields){
+  return `<div class="sh-head">
+    <div class="sh-brand"><img class="sh-logo" src="logo.png" alt="Hero's Proof" onerror="this.remove()"><small>Hero's Proof · Classroom 教室</small></div>
+    ${noFields?'':'<div class="sh-fields"><span>Name <i>&nbsp;</i></span><span>Date <i>&nbsp;</i></span><span>Class <i style="width:14mm">&nbsp;</i></span></div>'}
+  </div>
+  <div class="sh-title">${titleEn}<span class="jp">${ruby(titleJp)}</span></div>
+  ${inst?`<div class="sh-inst">${ruby(inst)}</div>`:''}`;
+}
+function sheetFoot(meta){return `<div class="sh-foot"><span>${meta}</span><span>herosproof.com</span></div>`;}
+/* Comic Relief metric constants at the 70% size (measured from the TTF) */
+const RB={B:7.65,FMAX:9.73,BOXA:0.8573,CW:0.501,WRAP:0.55,BUDGET:178};
+function tSpan(cls,text,leftMM,budgetMM){
+  /* fixed size; shrinks only if a single unbreakable line would overflow */
+  const F=Math.min(RB.FMAX,budgetMM/(RB.CW*Math.max(1,String(text).length)));
+  const top=RB.B-RB.BOXA*F; /* baseline stays ON the red line */
+  return `<span class="${cls}" style="left:${leftMM}mm;top:${top.toFixed(2)}mm;font-size:${F.toFixed(2)}mm;">${esc(text)}</span>`;
+}
+/* greedy word-wrap using a conservative width estimate (wraps a touch early, never overflows) */
+function wrapText(text,budgetMM){
+  const maxChars=Math.floor((budgetMM||RB.BUDGET)/(RB.WRAP*RB.FMAX));
+  const words=String(text).split(' ');
+  const lines=[];let cur='';
+  words.forEach(w=>{
+    const t=cur?cur+' '+w:w;
+    if(t.length<=maxChars||!cur)cur=t;
+    else{lines.push(cur);cur=w;}
+  });
+  if(cur)lines.push(cur);
+  return lines;
+}
+function leadWidth(lead){
+  const F=Math.min(RB.FMAX,60/(RB.CW*lead.length));
+  return RB.CW*F*lead.length*1.12+2.5; /* bold runs a touch wider */
+}
+function rule(lead,ans,trace){
+  let inner='<i></i><i></i><i></i><i></i>';
+  if(trace)inner+=tSpan('trace',trace,2,RB.BUDGET-4);
+  let lw=0;
+  if(lead){inner+=tSpan('lead',lead,2,60);lw=leadWidth(lead);}
+  if(ans)inner+=tSpan('ans',ans,lead?lw+3:2,RB.BUDGET-(lead?lw+7:4));
+  return `<div class="rule4">${inner}</div>`;
+}
+/* sentence → N trace rows + N matching blank rows (copywork) */
+function traceRows(text){
+  const lines=wrapText(text);
+  return lines.map(l=>rule('',null,l)).join('')+lines.map(()=>rule('',null)).join('');
+}
+/* sentence → N writing rows carrying the red answer across them */
+function ansRows(text){
+  return wrapText(text).map(l=>rule('',l)).join('');
+}
+function doPrint(previewEl,answer){
+  /* mobile-safe: window.print() can return BEFORE the preview is generated
+     (Android Chrome), so the clone must stay in place — it's display:none on
+     screen anyway, and the next doPrint replaces it. */
+  const root=$('print-root');
+  root.innerHTML='';
+  root.appendChild(previewEl.cloneNode(true));
+  root.classList.toggle('answer-mode',!!answer);
+  window.print();
+}
+
+/* ══════════ WORKSHEET FORGE ══════════ */
+const stageOf=id=>DATA.stages.find(s=>s.id===id);
+(function(){
+  const chips=$('forge-stages');
+  DATA.stages.forEach(s=>{
+    const b=document.createElement('button');b.className='pickchip'+(s.id===0?' on':'');
+    b.dataset.st=s.id;b.innerHTML='STAGE '+s.id;
+    b.addEventListener('click',()=>b.classList.toggle('on'));
+    chips.appendChild(b);
+  });
+  document.querySelectorAll('#forge-types .pickchip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+})();
+
+const TYPE_META={
+  unscramble:{en:'Word Order Quest',jp:'🧩 ならべかえ',inst:'Reorder the word cards and write the correct sentence on the line!<br>ことばのカードを ならべかえて、正(ただ)しい文(ぶん)を 下(した)の線(せん)に 書(か)こう！'},
+  blank:{en:'Fill-in Quest',jp:'✏️ あなうめ',inst:'Choose the missing word and write it on the line!<br>あいているところに 入(はい)ることばを えらんで、線(せん)の上(うえ)に 書(か)こう！'},
+  fix:{en:'Mistake Hunt',jp:'🔍 まちがいさがし',inst:'Find the mistake and rewrite the sentence correctly!<br>文(ぶん)の中(なか)の まちがいを 見(み)つけて、正(ただ)しい文(ぶん)を 書(か)きなおそう！'},
+  copy:{en:'Spell Copywork',jp:'📝 写(うつ)して書(か)こう',inst:'Trace the light letters, then write it yourself below!<br>うすい字(じ)をなぞって、その下(した)に じぶんでも 書(か)いてみよう！'},
+  prod:{en:'Writing Quest',jp:'🖊 英作文(えいさくぶん)',inst:'Write an English sentence that matches the Japanese!<br>日本語(にほんご)の いみに合(あ)う 英語(えいご)の文(ぶん)を 書(か)こう！'}
+};
+
+function buildForge(){
+  const stages=[...document.querySelectorAll('#forge-stages .pickchip.on')].map(b=>+b.dataset.st);
+  const types=[...document.querySelectorAll('#forge-types .pickchip.on')].map(b=>b.dataset.t);
+  if(!stages.length||!types.length){alert('ステージと しゅるいを 1つずつは えらんでね！');return;}
+  const n=Math.max(3,Math.min(12,+$('forge-n').value||6));
+  const seed=Math.max(1,Math.min(9999,+$('forge-seed').value||1));
+  const pool=DATA.pool.filter(p=>stages.indexOf(p.stage)>=0);
+  const spells=DATA.spells.filter(p=>stages.indexOf(p.stage)>=0);
+  const stLabel='STAGE '+stages.join('・');
+  const meta=`${stLabel} · seed ${seed}`;
+  const pv=$('forge-preview');pv.innerHTML='';pv.style.display='block';
+
+  types.forEach((t,ti)=>{
+    const rnd=mulberry32(seed*7919+ti*104729);
+    const T=TYPE_META[t];
+    const need={unscramble:p=>p.chunks&&p.chunks.length>1,blank:p=>p.blank&&p.blank.opts,fix:p=>p.broken&&p.fixIdx!=null,prod:p=>p.en&&p.jp};
+    const src=(t==='copy')?spells:pool.filter(need[t]);
+    if(!src.length)return;
+    const items=shuffled(src,rnd).slice(0,n);
+    const sheet=document.createElement('div');sheet.className='sheet';
+    let body='';
+    items.forEach((it,i)=>{
+      const q=`<span class="qnum">(${i+1})</span>`;
+      if(t==='unscramble'){
+        let tiles=shuffled(it.chunks,rnd);
+        if(tiles.join(' ')===it.chunks.join(' '))tiles=tiles.slice().reverse();
+        body+=`<div class="qitem">${q}<span class="qjp">${ruby(it.jp)}</span>
+          <div class="tiles">${tiles.map(c=>`<span class="tile">${esc(c)}</span>`).join('')}</div>
+          ${ansRows(it.en)}</div>`;
+      }else if(t==='blank'){
+        const words=it.chunks.map((c,k)=>k===it.blank.i?`<span class="blankline"><span class="ans">${esc(it.chunks[it.blank.i])}</span></span>`:esc(c)).join(' ');
+        const opts=shuffled(it.blank.opts,rnd).map(o=>`<span class="opt${o===it.chunks[it.blank.i]?' ok':''}">・${esc(o)}</span>`).join('');
+        body+=`<div class="qitem">${q}<span class="qjp">${ruby(it.jp)}</span>
+          <div class="bigsen">${words}</div><div class="opts">${opts}</div></div>`;
+      }else if(t==='fix'){
+        it=spellifyFix(it,rnd); /* mix grammar errors with spelling errors */
+        const toks=it.broken.split(' ').map((w,k)=>k===it.fixIdx?`<span class="fixmark">${esc(w)}</span>`:esc(w)).join(' ');
+        body+=`<div class="qitem">${q}<span class="qjp">${ruby(it.jp)}</span>
+          <div class="bigsen">${toks}</div>${ansRows(it.en)}</div>`;
+      }else if(t==='copy'){
+        body+=`<div class="qitem">${q}<span class="qjp">${ruby(it.jp)}</span>
+          ${traceRows(it.en)}</div>`;
+      }else if(t==='prod'){
+        body+=`<div class="qitem">${q}<span class="qjp" style="font-size:11pt;">${ruby(it.jp)}</span>
+          ${ansRows(it.en)}</div>`;
+      }
+    });
+    sheet.innerHTML=sheetHead(T.en,T.jp,T.inst)+body+sheetFoot(meta+' · '+T.en);
+    pv.appendChild(sheet);
+  });
+  rubifyTree(pv);
+  $('forge-actions').style.display='flex';
+  $('forge-show-ans').checked=false;pv.classList.remove('answer-mode');
+}
+$('forge-gen').addEventListener('click',buildForge);
+$('forge-show-ans').addEventListener('change',e=>$('forge-preview').classList.toggle('answer-mode',e.target.checked));
+$('forge-print').addEventListener('click',()=>doPrint($('forge-preview'),false));
+$('forge-print-ans').addEventListener('click',()=>doPrint($('forge-preview'),true));
+
+/* ══════════ GRAMMAR CODEX ══════════ */
+/* ── Beyond the Story: JHS 2nd & 3rd year grammar preview ──
+   Scope verified against the NEW HORIZON Course 2/3 sequence (Tokyo Shoseki,
+   current curriculum). Organized by GRAMMAR POINT, not textbook units, and
+   every example sentence is an original Hero's Proof-flavored one. */
+const JHS_POINTS=[
+ {yr:2,pre:true,name:'There is / There are …',jp:'「〜がある・いる」',
+  meanEn:'"Something is there!" — saying what exists.',mean:'モノや人(ひと)が「そこにあるよ！いるよ！」と伝(つた)える形(かたち)。',
+  ex:[['There is a dragon on the mountain.','山(やま)にドラゴンがいるよ。'],['There are four crystals in this world.','この世界(せかい)には水晶(すいしょう)が4つある。']],
+  tipEn:'💡 One thing → is · two or more → are!',tip:'うしろの名詞(めいし)が1つなら is、2つ以上(いじょう)なら are！'},
+ {yr:2,pre:true,name:'過去進行形(かこしんこうけい) was / were + 〜ing',jp:'「〜していた」',
+  meanEn:'What was happening at one moment in the past.',mean:'過去(かこ)のあるしゅんかんに「していたこと」。',
+  ex:[['Lumi was baking scones at three.','ルミは3時(じ)にスコーンを焼(や)いていた。'],['We were reading the old book.','わたしたちは古(ふる)い本(ほん)を読(よ)んでいた。']],
+  tipEn:'💡 Just make the be-verb past: is → was, are → were.',tip:'「進行形(しんこうけい)の be動詞(どうし)」を過去(かこ)にするだけ！'},
+ {yr:2,name:'be going to / will',jp:'未来(みらい)「〜するつもり・〜だろう」',
+  meanEn:'Talking about the future — plans and guesses.',mean:'まだ来(き)ていない時間(じかん)のはなし！',
+  ex:[['I am going to visit the Castle Area.','お城(しろ)エリアに行(い)くつもりだよ。'],['It will be sunny tomorrow.','明日(あした)は晴(は)れるだろう。'],["I'll help you!",'手伝(てつだ)うよ！']],
+  tipEn:'💡 Planned before → be going to · decided right now → will.',tip:'前(まえ)から決(き)めていた予定(よてい)は be going to、その場(ば)で決(き)めたことは will が多(おお)いよ。'},
+ {yr:2,name:'接続詞(せつぞくし) when / if / because / that',jp:'文(ぶん)と文(ぶん)をつなぐことば',
+  meanEn:'Words that connect two sentences into one.',mean:'「〜のとき」「もし〜なら」「〜だから」「〜ということ」。',
+  ex:[['When I got home, I ate dinner.','家(いえ)に帰(かえ)ったとき、夕(ゆう)ごはんを食(た)べた。'],["If it rains, let's read books.",'もし雨(あめ)なら、本(ほん)を読(よ)もう。'],['I think that Lumi is brave.','ルミは勇敢(ゆうかん)だと思(おも)う。']],
+  tipEn:'⚠️ Inside when / if parts: present tense, even for the future! If it rains ○ / If it will rain ✕',tip:'if や when のかたまりの中(なか)は、未来(みらい)のことでも現在形(げんざいけい)！'},
+ {yr:2,name:'不定詞(ふていし) to + 動詞(どうし)',jp:'「〜するために・〜すること・〜するための」',
+  meanEn:'to + verb: "to do", "in order to do", "something to do".',mean:'to のあとに動詞(どうし)の原形(げんけい)。3つの使(つか)い方(かた)があるよ。',
+  ex:[['I went to the forest to see Golem.','ゴーレムに会(あ)うために森(もり)へ行(い)った。'],['I want something to drink.','なにか飲(の)みものがほしい。'],['To learn English is fun!','英語(えいご)を学(まな)ぶのは楽(たの)しい！']],
+  tipEn:'💡 "want to 〜" from the story was a sneak peek of this!',tip:'ものがたりで使(つか)った want to 〜 は、この仲間(なかま)の先取(さきど)りだったんだ！'},
+ {yr:2,name:'It is … to ～',jp:'「〜することは…だ」',
+  meanEn:'"Doing 〜 is …" — It carries the long subject for you.',mean:'長(なが)い主語(しゅご)を It にまかせるかしこい形(かたち)。',
+  ex:[['It is fun to play this game.','このゲームで遊(あそ)ぶのは楽(たの)しい。'],['It is important to practice every day.','毎日(まいにち)練習(れんしゅう)するのは大切(たいせつ)だ。']],
+  tipEn:'💡 "It" isn\'t "that thing" — it points to the to 〜 part!',tip:'It ＝「それ」じゃなくて、うしろの to 〜 のこと！'},
+ {yr:2,name:'must / have to',jp:'「〜しなければならない」',
+  meanEn:'"You have to do it" — strong feeling vs. rules.',mean:'must は強(つよ)いきもち、have to は「そういうルール・じじょう」。',
+  ex:[['I have to clean my room.','部屋(へや)をそうじしなくちゃ。'],['You must not open that door!','あのドアを開(あ)けてはダメ！'],["You don't have to hurry.",'急(いそ)がなくてもいいよ。']],
+  tipEn:"⚠️ must not = don't do it! · don't have to = it's OK not to. Big difference!",tip:"must not は「してはダメ！」、don't have to は「しなくてもOK」— いみが大(おお)きくちがう！"},
+ {yr:2,name:'動名詞(どうめいし) 〜ing',jp:'「〜すること」',
+  meanEn:'verb + ing works like a noun: "doing".',mean:'動詞(どうし)に ing をつけると、名詞(めいし)みたいに使(つか)えるよ。',
+  ex:[['I like playing card games.','カードゲームをするのが好(す)き。'],['Baking scones is fun.','スコーンを焼(や)くのは楽(たの)しい。']],
+  tipEn:'💡 After like: to 〜 or 〜ing, both OK. After enjoy / finish: only 〜ing!',tip:'like のあとは to 〜 でも 〜ing でもOK。enjoy と finish のあとは 〜ing だけ！'},
+ {yr:2,name:'疑問詞(ぎもんし) + to',jp:'「どう〜するか・何(なに)を〜するか」',
+  meanEn:'how to / what to / where to — "the way to do it", made compact.',mean:'how to / what to / where to で「やりかた」をコンパクトに！',
+  ex:[['I know how to make curry.','カレーの作(つく)り方(かた)を知(し)ってるよ。'],['Please tell me what to do.','何(なに)をすればいいか教(おし)えて。']],
+  tipEn:'💡 how to 〜 = "how it\'s done" — like a game manual!',tip:'how to 〜 ＝「〜のしかた」。ゲームの説明書(せつめいしょ)みたいなことば！'},
+ {yr:2,name:'比較(ひかく) er / est / more / most / as … as',jp:'くらべることば',
+  meanEn:'Comparing: "more 〜", "the most 〜", "as 〜 as".',mean:'「もっと〜」「いちばん〜」「同(おな)じくらい〜」。',
+  ex:[['Golem is taller than the trees.','ゴーレムは木(き)より背(せ)が高(たか)い。'],['This is the most exciting stage.','これがいちばんワクワクするステージだ。'],['I am as brave as a hero.','わたしはヒーローと同(おな)じくらい勇敢(ゆうかん)だ。']],
+  tipEn:'💡 Short words → -er / -est · long words → more / most · good → better / best!',tip:'みじかいことばは -er / -est、長(なが)いことばは more / most。good は better / best に大変身(だいへんしん)！'},
+ {yr:2,name:'受(う)け身(み) be + 過去分詞(かこぶんし)',jp:'「〜される」',
+  meanEn:'"Is loved / is spoken" — seen from the receiving side.',mean:'「する」がわではなく「される」がわから見(み)た文(ぶん)。',
+  ex:[['This song is loved by everyone.','この歌(うた)はみんなに愛(あい)されている。'],['English is spoken in many countries.','英語(えいご)はたくさんの国(くに)で話(はな)されている。']],
+  tipEn:'💡 Add "by 〜" only when you want to say who did it.',tip:'「だれがしたか」を言(い)いたいときだけ by 〜 をつけるよ。'},
+ {yr:3,name:'現在完了(げんざいかんりょう) have + 過去分詞(かこぶんし)（経験(けいけん)）',jp:'「〜したことがある」',
+  meanEn:'"I have been / seen 〜" — your life experience so far.',mean:'今(いま)までの経験(けいけん)を伝(つた)える形(かたち)。',
+  ex:[['I have been to the Sky Area twice.','空(そら)エリアに2回(かい)行(い)ったことがある。'],['Have you ever seen a dragon? — Never!','ドラゴンを見(み)たことある？— 一度(いちど)もない！']],
+  tipEn:'💡 Best-friend words: ever, never, twice.',tip:'ever（今(いま)までに）・never（一度(いちど)もない）・twice（2回(かい)）が仲(なか)よしのことば。'},
+ {yr:3,name:'現在完了(げんざいかんりょう)（完了(かんりょう)・継続(けいぞく)）',jp:'「もう〜した」「ずっと〜している」',
+  meanEn:'"Just finished!" or "have lived here for years" — same have + p.p.',mean:'「ちょうど終(お)わった！」や「ずっと続(つづ)いている」も have + 過去分詞(かこぶんし)。',
+  ex:[['I have just finished my homework.','ちょうど宿題(しゅくだい)が終(お)わった。'],['Lumi has lived there for eighty years… no, that was someone else!','ルミはそこに80年(ねん)住(す)んでいる…いや、それは別(べつ)の人(ひと)だった！']],
+  tipEn:'💡 for = length (for two years) · since = starting point (since 2020).',tip:'for ＝ 期間(きかん)（for two years）、since ＝ 始(はじ)まり（since 2020）。'},
+ {yr:3,name:'現在完了進行形(げんざいかんりょうしんこうけい) have been 〜ing',jp:'「ずっと〜し続(つづ)けている」',
+  meanEn:'"Have been 〜ing" — still going strong right now.',mean:'動作(どうさ)が今(いま)もアツアツで続(つづ)いているとき！',
+  ex:[['I have been studying English for two hours.','2時間(じかん)ずっと英語(えいご)を勉強(べんきょう)している。'],['It has been raining since morning.','朝(あさ)からずっと雨(あめ)がふっている。']],
+  tipEn:'💡 It feels like the action is still hot, this very second!',tip:'「今(いま)この瞬間(しゅんかん)も続(つづ)いてる感(かん)じ」が出(で)るよ。'},
+ {yr:3,name:'It is … for 人(ひと) to ～ / want 人(ひと) to ～ / let・help',jp:'「（人(ひと)）が〜する」パワーアップ形(けい)',
+  meanEn:'Adding "who does it" to to 〜, or asking someone to do something.',mean:'to 〜 に「だれが」をつけたり、人(ひと)に「してほしい」と伝(つた)えたり。',
+  ex:[['It is easy for me to run fast.','速(はや)く走(はし)るのは、わたしにはかんたん。'],['I want you to smile.','きみに笑(わら)ってほしい。'],['Let me try!','やらせて！']],
+  tipEn:'💡 After let / help: no "to"! Let me try ○ / Let me to try ✕',tip:'let / help のあとの動詞(どうし)には to がつかないよ。'},
+ {yr:3,name:'間接疑問文(かんせつぎもんぶん)',jp:'質問(しつもん)を文(ぶん)の中(なか)に入(い)れる',
+  meanEn:'Putting a whole question inside a sentence.',mean:'「どこに住(す)んでいるか知(し)ってる」みたいに、質問(しつもん)をまるごと中(なか)にイン！',
+  ex:[['I know where he lives.','彼(かれ)がどこに住(す)んでいるか知(し)っている。'],['Do you know what this is?','これが何(なん)か知(し)ってる？']],
+  tipEn:'⚠️ The word order snaps back: where does he live → where he lives.',tip:'中(なか)に入(はい)ると語順(ごじゅん)がもどる！'},
+ {yr:3,name:'分詞(ぶんし)の後置修飾(こうちしゅうしょく) 〜ing / 過去分詞(かこぶんし)',jp:'名詞(めいし)のうしろから説明(せつめい)',
+  meanEn:'Describing a noun from behind: "the girl playing tennis".',mean:'「〜している（人(ひと)・もの）」「〜された（もの）」を名詞(めいし)のうしろにペタッ。',
+  ex:[['The girl playing tennis is my sister.','テニスをしている女(おんな)の子(こ)は妹(いもうと)だ。'],['This is a scone made by Lumi.','これはルミが作(つく)ったスコーンだ。']],
+  tipEn:'💡 doing = 〜ing · done = past participle. Watch the direction!',tip:'している = 〜ing、された = 過去分詞(かこぶんし)。むきに注意(ちゅうい)！'},
+ {yr:3,name:'関係代名詞(かんけいだいめいし) who / that / which',jp:'名詞(めいし)に文(ぶん)をくっつける',
+  meanEn:'Attaching a whole sentence to a noun to describe it.',mean:'「〜する（人(ひと)・もの）」と、名詞(めいし)をくわしく説明(せつめい)できる最強(さいきょう)パーツ。',
+  ex:[['I have a friend who can ski.','スキーができる友達(ともだち)がいる。'],['This is the book that I like the best.','これがいちばん好(す)きな本(ほん)だ。']],
+  tipEn:'💡 People → who · things → which · both → that.',tip:'人(ひと)には who、ものには which、どちらにも that が使(つか)えるよ。'},
+ {yr:3,name:'仮定法(かていほう) If I were … / I wish …',jp:'「もし〜だったらなあ」',
+  meanEn:'"If I were 〜" — a wish-world different from reality.',mean:'現実(げんじつ)とちがう「もしも」の世界(せかい)を語(かた)る魔法(まほう)。',
+  ex:[['If I were a bird, I would fly to Furano.','もし鳥(とり)だったら、富良野(ふらの)へ飛(と)んでいくのに。'],['I wish I could speak with dragons.','ドラゴンと話(はな)せたらなあ。']],
+  tipEn:'💡 In the wish-world, everyone uses were!',tip:'「もしも」の世界(せかい)では、be動詞(どうし)はだれでも were になるよ！'},
+];
+
+const JHS_PRONOUNS=[['I','my','me','mine'],['you','your','you','yours'],['he','his','him','his'],['she','her','her','hers'],['it','its','it','—'],['we','our','us','ours'],['they','their','them','theirs']];
+const JHS_QWORDS=[['What','なに','What is this?'],['Who','だれ','Who is that singer?'],['When','いつ','When is your birthday?'],['Where','どこ','Where is the library?'],['Why','なぜ','Why do you like it?'],['How','どうやって・どのくらい','How are you? / How many?'],['Which','どちら','Which do you like, A or B?'],['Whose','だれの','Whose bag is this?']];
+
+function typeOf(en){
+  const s=en.toLowerCase();
+  if(/see you|nice to meet|good (morning|afternoon|evening|night)|hello|goodbye|thank/.test(s))return 'あいさつ';
+  if(/^(don't|let's|please|look|listen|go|come|turn|stand|sit|open|close|be )/.test(s)&&!/\?/.test(s))return '命令文(めいれいぶん)・Let\u2019s';
+  if(/\b(went|ate|saw|was|were|enjoyed|did|had|made|got|came|played|visited|watched)\b/.test(s))return '過去形(かこけい)';
+  if(/\b(what|where|who|when|why|how|which|whose)\b/.test(s))return '疑問詞(ぎもんし)';
+  if(/\bcan\b/.test(s))return 'can（できる）';
+  if(/\b(am|is|are)\b.*ing\b/.test(s))return '進行形(しんこうけい)';
+  if(/\b(am|is|are)\b/.test(s))return 'be動詞(どうし)';
+  if(/\b(want to|like|play|have|study|live|speak|eat|watch|get|go)\b/.test(s))return '一般動詞(いっぱんどうし)';
+  return 'その他(た)';
+}
+const CODEX_TYPES=[...new Set(DATA.spells.map(sp=>typeOf(sp.en)))];
+let codexMode='stage',codexSel=0,codexTypeSel=CODEX_TYPES[0],codexJhsSel='y2'; /* y2 | y3 | chart */
+function codexChips(){
+  const box=$('codex-chips');box.innerHTML='';
+  const list=codexMode==='stage'?DATA.stages.map(s=>({k:s.id,label:'STAGE '+s.id}))
+    :codexMode==='type'?CODEX_TYPES.map(t=>({k:t,label:noFuri(t)}))
+    :[{k:'y2',label:'🚀 JHS 2 · 中2'},{k:'y3',label:'🌟 JHS 3 · 中3'},{k:'chart',label:'📊 Charts · チャート'}];
+  const cur=codexMode==='stage'?codexSel:codexMode==='type'?codexTypeSel:codexJhsSel;
+  list.forEach(o=>{
+    const b=document.createElement('button');b.className='pickchip'+(cur===o.k?' on':'');
+    b.textContent=o.label;
+    b.addEventListener('click',()=>{
+      if(codexMode==='stage')codexSel=o.k;else if(codexMode==='type')codexTypeSel=o.k;else codexJhsSel=o.k;
+      codexChips();codexRender();
+    });
+    box.appendChild(b);
+  });
+}
+function jhsCard(p){
+  const col=p.yr===2?'#3a78c0':'#7a4ac0';
+  const d=document.createElement('div');d.className='sp fold';d.style.setProperty('--sc',col);
+  d.innerHTML=`<button class="sp-head" type="button">
+      <span class="badge" style="background:${col};">${p.pre?'中1おわり':'中'+p.yr}</span>
+      <span class="tx"><span class="sen">${ruby(p.name)}</span><span class="sjp">${ruby(p.jp)}</span></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="sp-body">
+      <div class="sp-ex mean"><span class="e">★ ${esc(p.meanEn)}</span><span class="j">${ruby(p.mean)}</span></div>
+      ${p.ex.map(e=>`<div class="sp-ex"><span class="e">${esc(e[0])}</span><span class="j">${ruby(e[1])}</span></div>`).join('')}
+      <div class="warn"><span class="we">${esc(p.tipEn)}</span><span class="wj">${ruby(p.tip)}</span></div>
+    </div>`;
+  d.querySelector('.sp-head').addEventListener('click',()=>d.classList.toggle('open'));
+  return d;
+}
+function jhsCharts(list){
+  const intro=document.createElement('div');intro.className='sp';intro.style.setProperty('--sc','#3a78c0');
+  intro.innerHTML=`<div class="sen">📊 Beyond the Story · まとめチャート</div>
+    <div class="sjp">${ruby('ストーリーでは出(で)てこなかった、中学(ちゅうがく)1年(ねん)のまとめだよ！')}</div>
+    <table class="jhs-table"><tr><th>～は</th><th>～の</th><th>～を・に</th><th>～のもの</th></tr>
+    ${JHS_PRONOUNS.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</table>
+    <table class="jhs-table"><tr><th>疑問詞(ぎもんし)</th><th>いみ</th><th>れい</th></tr>
+    ${JHS_QWORDS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td style="font-family:'Fredoka',sans-serif;">${esc(r[2])}</td></tr>`).join('')}</table>
+    <div class="jhs-note">🎒 ${ruby('中学(ちゅうがく)2年(ねん)にまわる文法(ぶんぽう)：There is / are・will / be going to・must / have to・比較(ひかく)・不定詞(ふていし)・when / if / because など。あわてなくてOK！')}</div>`;
+  list.appendChild(intro);
+}
+function codexRender(){
+  const list=$('codex-list');list.innerHTML='';
+  if(codexMode==='jhs'){
+    if(codexJhsSel==='chart')jhsCharts(list);
+    else{
+      const intro=document.createElement('p');intro.className='hint-line';intro.style.color='var(--gold-pale)';
+      intro.innerHTML='The story covers everything up to JHS year 1 — this is a preview of the magic beyond! Tap a card ▾<br>'+ruby('ものがたりは中(ちゅう)1までをカバー！ここは、その先(さき)で出会(であ)う魔法(まほう)のプレビューだよ。');
+      list.appendChild(intro);
+      JHS_POINTS.filter(p=>p.yr===(codexJhsSel==='y2'?2:3)).forEach(p=>list.appendChild(jhsCard(p)));
+    }
+    rubifyTree(list);
+    return;
+  }
+  const spells=codexMode==='stage'
+    ?DATA.spells.filter(sp=>sp.stage===codexSel)
+    :DATA.spells.filter(sp=>typeOf(sp.en)===codexTypeSel);
+  spells.forEach(sp=>{
+    const st=stageOf(sp.stage);
+    const d=document.createElement('div');d.className='sp fold';d.style.setProperty('--sc',st.accent);
+    d.innerHTML=`<button class="sp-head" type="button">
+        <span class="badge">STAGE ${sp.stage}</span>
+        <span class="tx"><span class="sen">${esc(sp.en)}</span><span class="sjp">${ruby(sp.jp)}</span></span>
+        <span class="chev">▸</span>
+      </button>
+      <div class="sp-body">
+        ${sp.lines&&sp.lines.length?`<ul>${sp.lines.map(l=>`<li>${ruby(l)}</li>`).join('')}</ul>`:''}
+        ${sp.warn?`<div class="warn">${ruby(sp.warn)}</div>`:''}
+      </div>`;
+    d.querySelector('.sp-head').addEventListener('click',()=>d.classList.toggle('open'));
+    list.appendChild(d);
+  });
+}
+document.querySelectorAll('#codex-mode .pickchip').forEach(b=>b.addEventListener('click',()=>{
+  codexMode=b.dataset.cm;
+  document.querySelectorAll('#codex-mode .pickchip').forEach(x=>x.classList.toggle('on',x===b));
+  codexChips();codexRender();
+}));
+$('codex-print').addEventListener('click',()=>{
+  const wrap=document.createElement('div');
+  const sheet=document.createElement('div');sheet.className='sheet';
+  const title=codexMode==='stage'?('STAGE '+codexSel+' Spells')
+    :codexMode==='type'?noFuri(codexTypeSel)
+    :(codexJhsSel==='chart'?'Basic Charts':'JHS Year '+(codexJhsSel==='y2'?2:3)+' Preview');
+  sheet.innerHTML=sheetHead('Grammar Codex — '+title,'魔法文法大全(まほうぶんぽうたいぜん)','')+$('codex-list').innerHTML+sheetFoot('Grammar Codex · '+title);
+  wrap.appendChild(sheet);
+  doPrint(wrap,false);
+});
+codexChips();codexRender();
+
+/* ══════════ MY HERO CARD ══════════ */
+function pentagonSVG(){
+  const cx=110,cy=114,R=78,N=5;
+  const pt=(r,i)=>{const a=-Math.PI/2+i*2*Math.PI/N;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1);};
+  let rings='';
+  for(let k=1;k<=5;k++){const r=R*k/5;rings+=`<polygon points="${Array.from({length:N},(_,i)=>pt(r,i)).join(' ')}" fill="none" stroke="${k===5?'#111':'#aaa'}" stroke-width="${k===5?1.6:0.7}"/>`;}
+  let axes='';for(let i=0;i<N;i++)axes+=`<line x1="${cx}" y1="${cy}" x2="${pt(R,i).split(',')[0]}" y2="${pt(R,i).split(',')[1]}" stroke="#aaa" stroke-width="0.7"/>`;
+  const labels=[['Courage','勇気(ゆうき)'],['Power','ちから'],['Speed','スピード'],['Defense','ぼうぎょ'],['English','えいご']];
+  let txt='';
+  labels.forEach((L,i)=>{const a=-Math.PI/2+i*2*Math.PI/N;const x=cx+(R+16)*Math.cos(a),y=cy+(R+16)*Math.sin(a);
+    txt+=`<text x="${x.toFixed(1)}" y="${(y-2).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#111">${L[0]}</text>
+          <text x="${x.toFixed(1)}" y="${(y+8).toFixed(1)}" text-anchor="middle" font-size="7" fill="#555">${noFuri(L[1])}</text>`;});
+  return `<svg viewBox="0 0 220 224" xmlns="http://www.w3.org/2000/svg">${rings}${axes}${txt}</svg>`;
+}
+function heroCard(){
+  const s=document.createElement('div');s.className='sheet';
+  s.innerHTML=`
+    <img class="hc-logo" src="logo.png" alt="Hero's Proof" onerror="this.remove()">
+    <div class="hc-title">⭐ MY HERO CARD ⭐<span class="jp">ぼく・わたしの ヒーローカード</span></div>
+    <div class="hc-cols">
+      <div class="hc-left">
+        <div class="drawbox"></div>
+        <div class="statboxes">
+          <div class="statbox">LV<small>レベル</small><span class="fill"></span></div>
+          <div class="statbox">HP<small>たいりょく</small><span class="fill"></span></div>
+          <div class="statbox">MP<small>まほう</small><span class="fill"></span></div>
+        </div>
+        <div class="pentawrap">${pentagonSVG()}
+          <div class="pentanote">★ ステータスを ぬって、きみのつよさを きめよう！（そとが Lv5）</div>
+        </div>
+      </div>
+      <div class="hc-right">
+        <div class="hc-label">Hero Name<span class="jp">なまえ（英語(えいご)で！ローマ字(じ)でOK）</span></div>
+        ${rule('',null)}
+        <div class="hc-label">Class<span class="jp">クラス（1つに ○をつけよう）</span></div>
+        <div class="classrow"><span>⚔️ Knight ナイト</span><span>🔮 Mage メイジ</span><span>💊 Healer ヒーラー</span><span>🏹 Archer アーチャー</span><span>🎵 Bard バード</span><span>✨ ______</span></div>
+        <div class="hc-sent">
+          <div class="hc-label">I can … !<span class="jp">できること（例(れい)：I can swim.）</span></div>
+          ${rule('I can')}${rule()}
+          <div class="hc-label">I like … !<span class="jp">すきなもの（例：I like cats.）</span></div>
+          ${rule('I like')}${rule()}
+          <div class="hc-label">I want to … !<span class="jp">やりたいこと（例：I want to be a hero!）</span></div>
+          ${rule('I want to')}${rule()}
+        </div>
+      </div>
+    </div>
+    ${sheetFoot('My Hero Card')}`;
+  return s;
+}
+$('hc-gen').addEventListener('click',()=>{
+  const pv=$('hc-preview');pv.innerHTML='';pv.style.display='block';
+  pv.appendChild(heroCard());
+  rubifyTree(pv);
+  $('hc-print').style.display='inline-block';
+});
+$('hc-print').addEventListener('click',()=>doPrint($('hc-preview'),false));
+
+/* ══════════ STAGE-CLEAR STICKERS ══════════ */
+const STK_CREST=['🔮','💜','🗝️','👑','🧰','📜','🗿','👺','🐉','🧙','❄️','⭐'];
+let stkSel='all';
+(function(){
+  const box=$('stk-chips');
+  const opts=[{k:'all',label:'✨ ぜんぶ12種'}].concat(DATA.stages.map(st=>({k:st.id,label:'STAGE '+st.id})));
+  function paint(){box.innerHTML='';opts.forEach(o=>{
+    const b=document.createElement('button');b.className='pickchip'+(stkSel===o.k?' on':'');b.textContent=o.label;
+    b.addEventListener('click',()=>{stkSel=o.k;paint();});box.appendChild(b);});}
+  paint();
+})();
+let stkUid=0;
+function sticker(st){
+  /* art chain: per-stage art (future you!) → lumi-chibi → emoji crest */
+  const u='stkp'+(stkUid++);
+  return `<div class="stk" style="--sa:${st.accent}">
+    <svg class="arc" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <path id="${u}t" d="M 17,50 A 33,33 0 0 1 83,50"/>
+        <path id="${u}b" d="M 10,50 A 40,40 0 0 0 90,50"/>
+      </defs>
+      <text class="a-top"><textPath href="#${u}t" startOffset="50%" text-anchor="middle">STAGE ${st.id} CLEAR!</textPath></text>
+      <text class="a-btm"><textPath href="#${u}b" startOffset="50%" text-anchor="middle">${esc(st.nameEn)}</textPath></text>
+    </svg>
+    <img class="ci" src="stickers/stage${st.id}.png" alt=""
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='lumi-chibi.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+    <span class="em" style="display:none">${STK_CREST[st.id]||'⭐'}</span>
+  </div>`;
+}
+$('stk-gen').addEventListener('click',()=>{
+  const pv=$('stk-preview');pv.innerHTML='';pv.style.display='block';
+  const sheet=document.createElement('div');sheet.className='sheet';
+  let cells,title;
+  if(stkSel==='all'){cells=DATA.stages.map(sticker).join('');title='All Stages · コレクションシート';}
+  else{const st=DATA.stages.find(x=>x.id===stkSel);cells=Array.from({length:20},()=>sticker(st)).join('');title='STAGE '+st.id+' × 20';}
+  sheet.innerHTML=sheetHead('Stage-Clear Stickers','⭐ ステージクリア・シール','Cut out the circles and use them!<br>まるく切(き)りとってつかってね！',true)
+    +`<div class="stk-grid">${cells}</div>`+sheetFoot('Stickers · '+title);
+  pv.appendChild(sheet);rubifyTree(pv);
+  $('stk-print').style.display='inline-block';
+});
+$('stk-print').addEventListener('click',()=>doPrint($('stk-preview'),false));
+
+/* ══════════ VOCAB MINI-CARDS ══════════ */
+(function(){
+  const box=$('mc-stages');
+  DATA.stages.forEach(st=>{
+    const b=document.createElement('button');b.className='pickchip'+(st.id===0?' on':'');
+    b.dataset.st=st.id;b.textContent='STAGE '+st.id;
+    b.addEventListener('click',()=>b.classList.toggle('on'));
+    box.appendChild(b);
+  });
+})();
+$('mc-gen').addEventListener('click',()=>{
+  const stages=[...document.querySelectorAll('#mc-stages .pickchip.on')].map(b=>+b.dataset.st);
+  if(!stages.length){alert('Pick at least one stage! ステージを 1つは えらんでね！');return;}
+  const n=Math.max(8,Math.min(48,+$('mc-n').value||24));
+  const words=DATA.vocab.filter(v=>stages.indexOf(v.stage)>=0).slice(0,n);
+  const pv=$('mc-preview');pv.innerHTML='';pv.style.display='block';
+  for(let p=0;p<words.length;p+=8){
+    const sheet=document.createElement('div');sheet.className='sheet';
+    const cards=words.slice(p,p+8).map(v=>{
+      const fs=v.w.length>12?14:(v.w.length>8?18:22);
+      return `<div class="mc">
+        <span class="w" style="font-size:${fs}pt;">${esc(v.w)}</span>
+        ${v.k?`<span class="k">${esc(v.k)}${v.p?' · /'+esc(v.p)+'/':''}</span>`:''}
+        <span class="m">${ruby(v.m)}</span>
+        ${v.cat?`<span class="cat">${noFuri(v.cat)} · STAGE ${v.stage}</span>`:''}
+      </div>`;
+    }).join('');
+    sheet.innerHTML=sheetHead('Vocab Mini-Cards','🎴 たんごミニカード','Cut along the dotted lines! For two-sided printing, choose long-edge binding (長辺(ちょうへん)とじ) so the backs line up!<br>点線(てんせん)で切(き)りとろう！両面印刷(りょうめんいんさつ)は「長辺(ちょうへん)とじ」でうらとぴったり合(あ)うよ。',true)
+      +`<div class="mc-grid">${cards}</div>`+sheetFoot('Mini-Cards · STAGE '+stages.join('・')+' · p.'+(p/8+1));
+    pv.appendChild(sheet);
+    /* matching BACKS page: identical grid geometry, cells mirrored per row so
+       long-edge duplex printing lands each back exactly behind its front */
+    const nHere=Math.min(8,words.length-p);
+    const backs=Array.from({length:8},(_,i)=>{
+      const row=i>>1,col=i&1,src=row*2+(1-col); /* mirrored source slot */
+      return src<nHere
+        ?`<div class="mc mcb"><img class="cbi" src="card-back.png" alt="" onerror="this.remove()"><span class="crest">✦</span><span class="bt">HERO'S PROOF<small>勇者の証</small></span></div>`
+        :`<div class="mc mcb-empty"></div>`;
+    }).join('');
+    const bsheet=document.createElement('div');bsheet.className='sheet';
+    /* IDENTICAL inst string as the fronts page — the instruction block has height,
+       and any difference shifts the whole grid vertically out of duplex alignment */
+    bsheet.innerHTML=sheetHead('Vocab Mini-Cards — Back','🎴 たんごミニカード（うら）','Cut along the dotted lines! For two-sided printing, choose long-edge binding (長辺(ちょうへん)とじ) so the backs line up!<br>点線(てんせん)で切(き)りとろう！両面印刷(りょうめんいんさつ)は「長辺(ちょうへん)とじ」でうらとぴったり合(あ)うよ。',true)
+      +`<div class="mc-grid">${backs}</div>`+sheetFoot('Mini-Cards backs · p.'+(p/8+1));
+    pv.appendChild(bsheet);
+  }
+  rubifyTree(pv);
+  $('mc-print').style.display='inline-block';
+});
+$('mc-print').addEventListener('click',()=>doPrint($('mc-preview'),false));
+</script>
+<script src="/sneak-peek/quest-kit/more.js?v=2" defer></script>
+</body>
+</html>

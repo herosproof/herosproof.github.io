@@ -1,0 +1,27 @@
+/* ════════ Hero's Proof · "you can tap this" ════════
+   Everything tappable gets the same soft gold glow that breathes in and out.
+   Only opacity is animated, so older tablets stay smooth.
+   Things that are just for reading stay flat (see .how in shell.css). */
+.tile,.pic,#hero,.vn-start-btn,.flow-go,#vn-go-theme,.hp-go,.scenario-card,.diff-card,.mode-card,.difficulty-card,.mode-btn,.pick-btn,.set-card,.opt,
+.stage-card,.btn-continue,.btn-next-room,.intro-start,.vcard,.spell{position:relative;}
+.hp-dock{position:sticky;}
+.tile::after,.pic::after,.vn-start-btn::after,.flow-go::after,#vn-go-theme::after,.hp-go:not(:disabled)::after,.scenario-card::after,.diff-card::after,.mode-card::after,.difficulty-card::after,.mode-btn::after,.pick-btn::after,.set-card::after,.opt::after,
+.stage-card:not(.locked)::after,.btn-continue::after,.btn-next-room:not([disabled])::after,.intro-start::after,.vcard:not(.flip)::after,.spell:not(.open)::after{
+  content:'';position:absolute;inset:-2px;height:auto;border-radius:inherit;background:none;pointer-events:none;z-index:0;
+  box-shadow:0 0 0 2px rgba(255,226,120,.95),0 0 20px 5px rgba(255,214,90,.75);
+  opacity:.45;animation:tapGlow 2.2s ease-in-out infinite;
+}
+@keyframes tapGlow{0%,100%{opacity:.12}50%{opacity:.95}}
+/* on cream pages a gold glow disappears, so use the crystal purple there */
+.vcard:not(.flip)::after,.spell:not(.open)::after,.pick-btn::after,.mode-btn::after,.btn-next-room:not([disabled])::after{box-shadow:0 0 0 2px rgba(150,92,214,.9),0 0 13px 3px rgba(150,92,214,.6);}
+/* the choice already made glows steadily; the others invite a tap */
+.diff-card.sel::after,.mode-card.sel::after,.difficulty-card.sel::after,.set-card.selected::after,.opt[aria-pressed=true]::after{animation:none;opacity:0;}
+#hero{box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 2px rgba(255,226,120,.5),0 0 26px 4px rgba(255,214,90,.4);}
+/* the main button breathes a little too */
+.hero-go,.hp-go:not(:disabled),.vn-start-btn,.flow-go:not(.wait){animation:tapBreathe 2.2s ease-in-out infinite;}
+@keyframes tapBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+/* ── New! ── add  data-new  and this tag to a card:  <span class="new-tag">NEW!</span> */
+.new-tag{position:absolute;top:-9px;right:-7px;z-index:3;padding:5px 11px 4px;border-radius:999px;background:linear-gradient(135deg,#ff5f8f,#e0306a);color:#fff;border:2px solid #fff;font:700 .86rem/1.1 'Fredoka',sans-serif;letter-spacing:.04em;box-shadow:0 3px 10px rgba(0,0,0,.4);transform:rotate(7deg);animation:newWiggle 2.6s ease-in-out infinite;}
+@keyframes newWiggle{0%,72%,100%{transform:rotate(7deg)}80%{transform:rotate(-5deg) scale(1.1)}88%{transform:rotate(9deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.tile::after,.new-tag,.hero-go,.hp-go,.vn-start-btn,.flow-go{animation:none!important;}}

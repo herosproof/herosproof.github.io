@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no" class="notranslate"><head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv-voice.js?v=1"></script><script src="/sneak-peek/pv.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hero's Proof – Writing Quest</title>
+<meta name="google" content="notranslate">
+<meta name="description" content="Write English words by hand and make your own picture book. 英語を書いて、じぶんだけの絵本を作ろう！">
+<meta name="theme-color" content="#3a2558">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=5"><link rel="stylesheet" href="game.css?v=2"></head>
+<body data-page="writing">
+<main id="title"><div class="tl">
+  <header class="lk-bar"><a class="lk-ib" id="hm" href="/sneak-peek/" aria-label="Home ホーム"></a><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" id="snd" aria-label="Sound おと"></button></header>
+  <h1 class="lk-h1"><img class="lk-title" src="/sneak-peek/quest-kit/titles/writing.webp" alt="Writing Quest ライティングクエスト"></h1>
+  <div id="show" aria-hidden="true"></div>
+  </div><div class="tr">
+  <div class="lk-say"><img src="/sneak-peek/quest-kit/lumi/happy.webp" alt="Lumi"><div><b>What you write becomes real!</b><span class="jp" data-r="書(か)いた ことばが 絵(え)に なるよ！"></span></div></div>
+  <section><h2 class="lk-h">Level<span class="jp">むずかしさ</span></h2><div class="lk-g four" id="o-lv"></div></section>
+  <section><h2 class="lk-h">Length<span class="jp" data-r="長(なが)さ"></span></h2><div class="lk-g two" id="o-len"></div></section>
+  <button class="lk-go" id="go">START<span class="jp">はじめる</span></button>
+  <div class="hbs n3"><button class="hb" id="hb"><img data-ui="question" alt=""><span>How to play<span class="jp">あそびかた</span></span></button><button class="hb" id="bb"><img data-ui="book" alt=""><span>My book<span class="jp">わたしの本</span></span></button><button class="hb" id="sb"><img data-ui="trophy" alt=""><span>Scores<span class="jp">スコア</span></span></button></div>
+  </div>
+</main>
+<main id="game" hidden>
+  <div class="gbar"><span data-finish="fin"></span><span id="round" role="img"></span><span id="hearts" role="img"></span><b id="score">0</b></div>
+  <div id="book" role="img"></div>
+  <div class="word" id="word"><button id="say" aria-label="Listen きく"></button><img id="pic" alt=""><div id="q"></div></div>
+  <div id="time"><img id="ti" alt=""><b id="sec" role="timer">30</b><i id="clock"><u></u></i><span class="hk"><i class="st"></i>Hint<span class="jp">ヒント</span></span></div>
+  <div id="paper"><svg id="sv" role="img" aria-label="Write here ここに かこう"></svg><p id="note" hidden aria-live="polite"></p><p id="here">Write here!<span class="jp">ここに かいてね</span></p></div>
+  <div id="tools"><button id="t-undo">Undo<span class="jp">もどす</span></button><button id="t-clear">Clear<span class="jp">けす</span></button><button id="t-hint">Hint<span class="jp">ヒント</span></button><button id="t-done">DONE!<span class="jp">できた！</span></button></div>
+</main>
+<main id="res" hidden></main>
+<main id="mybook" hidden><header class="lk-bar"><button class="lk-ib" id="bk" aria-label="Back もどる"><svg viewBox="0 0 16 16" width="22" height="22" fill="#ffd96a"><path d="M11 2v12L3 8z"/></svg></button><h2>My book<span class="jp">わたしの本</span></h2><span></span></header><div class="pages" id="pages"></div><button class="hb" id="wipe">Delete all<span class="jp">ぜんぶ けす</span></button></main>
+<div id="how" class="ov" hidden role="dialog" aria-modal="true" aria-label="How to play あそびかた"><div class="hs"><h2>How to play<span class="jp">あそびかた</span></h2>
+  <ul><li><img data-ui="pencil" alt=""><span>Write the word with your finger or a pen.<span class="jp" data-r="指(ゆび)か ペンで、英語(えいご)を 書(か)こう！"></span></span></li>
+  <li><b class="Aa">c a t</b><span>Leave a little space between letters.<span class="jp" data-r="文字(もじ)と 文字(もじ)の 間(あいだ)を 少(すこ)し あけてね。"></span></span></li>
+  <li><i class="st"></i><span>At the star, you get a hint to trace.<span class="jp" data-r="星(ほし)まで へると、お手本(てほん)が 出(で)るよ。なぞっても いいよ。"></span></span></li>
+  <li><b class="ring"></b><span>A circle means: try that letter again.<span class="jp" data-r="まるが ついた 文字(もじ)を、もういちど 書(か)いてみよう。"></span></span></li>
+  <li><img data-ui="heart_red" alt=""><span>Two misses, or no time left: you lose a heart.<span class="jp" data-r="2回(かい) まちがえるか、時間切(じかんぎ)れで ハートが 1こ へるよ。"></span></span></li></ul>
+  <button class="lk-go" id="howx">OK!</button></div></div>
+<div id="scores" class="ov" hidden role="dialog" aria-modal="true" aria-label="High scores ハイスコア"><div class="hs"><h2>High scores<span class="jp">ハイスコア</span></h2><div class="lk-g four" id="sm"></div><div class="lk-g two" id="sl"></div><ol id="st"></ol><button class="lk-go" id="sx">OK!</button></div></div>
+<div id="load">Loading… よみこみちゅう…</div>
+<script src="/sneak-peek/icons/icons.js?v=5"></script>
+<script src="/sneak-peek/quest-kit/kit.js?v=4"></script>
+<script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
+<script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
+<script src="/sneak-peek/arcade-kit/pix.js?v=8"></script>
+<script src="words.js?v=1"></script>
+<script src="reco.js?v=1"></script>
+<script src="game.js?v=3"></script>
+
+</body></html>
