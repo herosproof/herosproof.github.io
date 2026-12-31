@@ -1,6 +1,6 @@
 /* Hero's Proof · the new look: one set of cards, buttons and headings for every page.
    Soft storybook paper on a starry purple night. Loaded last, after a page's own styles. */
-:root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .07' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .52 0 0 0 0 .34 0 0 0 0 .1 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+:root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .07' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .52 0 0 0 0 .34 0 0 0 0 .1 .5 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 --sheet:var(--paper),linear-gradient(150deg,#fffaf0,#f0e0ba);--sheet-on:var(--paper),linear-gradient(150deg,#fff2a0,#ffdc62);--sheet-go:var(--paper),linear-gradient(#ffe98c,#f7c23c);--sheet-fun:var(--paper),linear-gradient(#d9c6fa,#b59ae6);
 --night:#3a2558;--deep:#2a1845;--edge:#6b4a9c;--inkp:#33204f;--brownp:#6b4326;--goldp:#ffd96a;--qa:'Comic Relief',Fredoka,'Zen Maru Gothic',sans-serif;--fd:Fredoka,'Zen Maru Gothic',sans-serif;--mg:'Zen Maru Gothic','Kosugi Maru',sans-serif}
 /* header: Home on the left, the parchment in the middle, sound on the right */

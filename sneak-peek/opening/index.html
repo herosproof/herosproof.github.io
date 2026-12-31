@@ -823,8 +823,8 @@ footer{
 #vn-go-theme{font-size:1rem;padding:12px 20px;background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));color:#4a1e08;border-color:var(--gold);}
 </style>
 <link rel="stylesheet" href="/sneak-peek/quest-kit/glow.css?v=1">
-<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=4">
-<style>.watch .flow{display:none!important}.watch .flow-next #flow-go{display:none}</style></head>
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=5">
+<style>.vn-stage:has(#vn-overlay:not(.fade):not([hidden]):not([style*="none"])) .vn-controls{visibility:hidden}.watch .flow{display:none!important}.watch .flow-next #flow-go{display:none}</style></head>
 <body data-page="hub">
 
 <div class="starfield" id="starfield"></div>
@@ -833,7 +833,7 @@ footer{
   <header class="nhead"><h1><img src="/assets/logo.webp" alt="Hero's Proof 勇者の証"></h1></header>
   <!-- first visit only: where you are in the opening → song → adventure path -->
   <nav class="flow" aria-label="First visit">
-    <ol><li data-s="1"><i>1</i><span>オープニング<small>Opening</small></span></li><li data-s="2"><i>2</i><span>テーマソング<small>Theme Song</small></span></li><li data-s="3"><i>3</i><span>ぼうけん！<small>Adventure</small></span></li></ol>
+    <ol><li data-s="1"><i>1</i><span>Opening<small>オープニング</small></span></li><li data-s="2"><i>2</i><span>Theme Song<small>テーマソング</small></span></li><li data-s="3"><i>3</i><span>Adventure<small>ぼうけん！</small></span></li></ol>
   </nav>
   <div data-wallet></div>
   <div class="top">
@@ -851,7 +851,7 @@ footer{
   </div>
   <section aria-label="Hero School"><h2 class="nh">Hero School<span class="jp">まなびのエリア</span></h2><div class="tiles four"><a class="tile" style="--c:#f0d060" href="/sneak-peek/classroom/"><span class="ti">🏫</span><span class="tt"><b>Classroom</b><span class="tj"><ruby>教室<rt>きょうしつ</rt></ruby></span></span></a><a class="tile" style="--c:#f0d060" href="/sneak-peek/library/"><span class="ti">📚</span><span class="tt"><b>Library</b><span class="tj"><ruby>図書室<rt>としょしつ</rt></ruby></span></span></a><a class="tile" style="--c:#f0a868" href="/sneak-peek/characters/"><span class="ti">🎭</span><span class="tt"><b>Characters</b><span class="tj">キャラクター</span></span></a><a class="tile" style="--c:#f0a8d0" href="/sneak-peek/music/"><span class="ti">🎵</span><span class="tt"><b>Music Room</b><span class="tj">ミュージックルーム</span></span></a></div></section>
   <section class="watch" aria-label="Watch"><h2 class="nh">Watch<span class="jp"><ruby>見<rt>み</rt></ruby>る・きく</span></h2><div class="tiles two">
-    <a class="pic" href="#opening" style="background-image:url(/assets/story_intro_cover.webp)"><span><b>▶ Story Intro</b>ストーリーのはじまり</span></a>
+    <a class="pic" href="#opening" style="background-image:url(/sneak-peek/opening/cover.webp)"><span><b>▶ Story Intro</b>ストーリーのはじまり</span></a>
     <a class="pic" href="#song" style="background-image:url(/assets/mv_poster.webp)"><span><b>▶ Theme Song</b>テーマソング</span></a></div></section>
   <section aria-label="Extras"><h2 class="nh">Extras<span class="jp">そのほか</span></h2><div class="tiles two"><a class="tile" style="--c:#e87090" href="/sneak-peek/message/"><span class="ti">💌</span><span class="tt"><b>Comment Corner</b><span class="tj">コメントコーナー</span><span class="td">メッセージをおくろう</span></span></a><a class="tile" style="--c:#90b8f0" href="/sneak-peek/sugoroku/"><span class="ti">🎲</span><span class="tt"><b>Sugoroku</b><span class="tj">すごろく</span><span class="td">Play on screen or with the real board!<br><ruby>画面<rt>がめん</rt></ruby>でも、<ruby>本物<rt>ほんもの</rt></ruby>のボードでもあそべるよ！</span></span></a></div></section>
   <a class="grown" href="/sneak-peek/parents/"><b>🎓 おうちの方・先生へ</b><span>小学5・6年生から中学生まで、英語を楽しく学べる無料サイトです。ログインはいりません。<u>くわしく見る →</u></span></a>
@@ -943,7 +943,7 @@ footer{
 
       <!-- start overlay (also satisfies browser audio policies) -->
       <div class="vn-overlay" id="vn-overlay">
-        <img class="vn-overlay-cover" src="/assets/story_intro_cover.webp" alt=""
+        <img class="vn-overlay-cover" src="/sneak-peek/opening/cover.webp" alt=""
              onerror="this.style.display='none'">
         <span class="vn-overlay-emoji">💜</span>
         <div class="vn-overlay-title">Lumi's Distress Call<br>ルミの<ruby>呼<rt>よ</rt></ruby>びかけ</div>
@@ -1002,7 +1002,7 @@ footer{
 </div>
   <div class="flow-next">
     <button class="flow-go" id="flow-go" type="button">START THE ADVENTURE<small>ぼうけんに しゅっぱつ！</small></button>
-    <button class="flow-skip" id="flow-skip" type="button">とばして ホームへ · Skip to home</button>
+    <button class="flow-skip" id="flow-skip" type="button">Skip to Home · とばす</button>
   </div>
   <footer>
     <p class="footer-text">
