@@ -820,6 +820,8 @@ footer{
 .first .flow-go.wait{filter:saturate(.7);box-shadow:0 5px 0 #a07820;}
 .just-arrived .top{animation:arrive .7s ease both;}
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* the pleading picture is taller (her hands): same head size as in every other scene */
+.vn-fig img[src*="lumi_pleading"]{transform:scale(1.2);transform-origin:50% 100%;}
 /* opening: nothing hides behind the buttons, heroes get the whole white page, the tap hint sits in the middle */
 .vn-counter{display:none}.vn-fig-img.apparition{--op:.74}
 .vn-tap-free{left:0;right:0;transform:none;text-align:center;}
@@ -1109,7 +1111,7 @@ const VN_SCENES=[
   {id:'s04',num:4,bg:'magic_communication_space.webp',portrait:'lumi_tehepero.webp',centered:true,
    bgSwap:{img:'lltw_reveal.webp',delay:3000,sfx:'sparkle_chime'},lines:[
     {en:"Maybe you've seen me somewhere… maybe in a book?",jp:'もしかしたら、どこかで見(み)たことがあるかも…本(ほん)の中(なか)とか？'}]},
-  {id:'s05',num:5,bg:'magic_communication_space.webp',portrait:'../../../sneak-peek/lumi/lumi_2.webp',centered:true,lines:[
+  {id:'s05',num:5,bg:'magic_communication_space.webp',portrait:'lumi_tehepero.webp',centered:true,lines:[
     {en:"I've been studying magic really, really hard!",jp:'魔法(まほう)をすごく頑張(がんば)って勉強(べんきょう)してきたんだ！'}]},
   {id:'s06',num:6,bg:'magic_communication_space.webp',portrait:'lumi_troubled.webp',centered:true,lines:[
     {en:'But I made a big mistake during an experiment… Can you help me?',jp:'でも、実験(じっけん)で大(おお)きな失敗(しっぱい)をしちゃって…助(たす)けてくれませんか？'}]},
@@ -1816,7 +1818,7 @@ if ('serviceWorker' in navigator) {
 <script src="/sneak-peek/quest-kit/kit.js?v=4"></script>
 <script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
 <script>HPW.paint();document.querySelector("[data-wallet]").onclick=function(e){if(e.target.closest("button"))location.href="/sneak-peek/maze-quest/#coins"};</script>
-<script src="/sneak-peek/quest-kit/wallet.js?v=3" defer></script><script src="/sneak-peek/arcade-kit/hero.js?v=5" defer></script><script src="/sneak-peek/my-hero/paint.js?v=1" defer></script>
+<script src="/sneak-peek/quest-kit/wallet.js?v=3" defer></script><script src="/sneak-peek/arcade-kit/hero.js?v=6" defer></script><script src="/sneak-peek/my-hero/paint.js?v=2" defer></script>
 <script>
 /* the two heroes this player made, painted for the scene where they get their hero clothes */
 addEventListener('load',function(){setTimeout(async function(){
