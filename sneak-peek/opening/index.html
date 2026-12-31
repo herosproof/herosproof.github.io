@@ -820,6 +820,12 @@ footer{
 .first .flow-go.wait{filter:saturate(.7);box-shadow:0 5px 0 #a07820;}
 .just-arrived .top{animation:arrive .7s ease both;}
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* opening: nothing hides behind the buttons, heroes get the whole white page, the tap hint sits in the middle */
+.vn-counter{display:none}.vn-fig-img.apparition{--op:.74}
+.vn-tap-free{left:0;right:0;transform:none;text-align:center;}
+.vn-stage.white .vn-nav{opacity:0;pointer-events:none;}
+.vn-stage.white .vn-center{inset:66px 0 54px;}.vn-center img{max-width:96%;max-height:100%;filter:none;}
+.vn-jp rt{font-size:.55em;color:inherit;}
 #vn-go-theme{font-size:1rem;padding:12px 20px;background:linear-gradient(135deg,var(--gold-pale),var(--gold-light));color:#4a1e08;border-color:var(--gold);}
 </style>
 <link rel="stylesheet" href="/sneak-peek/quest-kit/glow.css?v=1">
@@ -877,7 +883,7 @@ footer{
         <button class="vn-btn" id="vn-voice-toggle" title="Voice language / 音声">🔊 EN</button>
         <button class="vn-btn" id="vn-text-toggle" title="Text language / 字幕">💬 EN</button>
         <button class="vn-btn" id="vn-settings-btn" title="Settings / 設定">⚙</button>
-        <button class="vn-btn" id="vn-restart" title="Restart / はじめから">↺</button>
+        <button class="vn-btn" id="vn-restart" title="Restart / はじめから"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#ffe98c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8.500h5"/></svg></button>
         <button class="vn-btn" id="vn-auto" title="Auto-advance / 自動再生">▶ Auto</button>
         <button class="vn-btn" id="vn-fs" title="Fullscreen / 全画面">⛶</button>
       </div>
@@ -1092,54 +1098,54 @@ const VN_PATH='/assets/intro/';
 const VN_SCENES=[
   {id:'s01',num:1,bg:'classroom_bg.webp',zoom:true,portrait:'lumi_pleading.webp',centered:true,lines:[
     {en:'Hey…',jp:'ねえ…'},
-    {en:'Can anyone hear me?',jp:'誰か聞こえますか？'},
-    {en:'I need help!',jp:'助けて！'},
-    {en:'My world is in danger!',jp:'私の世界が危ない！'}]},
+    {en:'Can anyone hear me?',jp:'誰(だれ)か聞(き)こえますか？'},
+    {en:'I need help!',jp:'助(たす)けて！'},
+    {en:'My world is in danger!',jp:'私(わたし)の世界(せかい)が危(あぶ)ない！'}]},
   {id:'s02',num:2,bg:'magic_communication_space.webp',portrait:'lumi_troubled.webp',centered:true,lines:[
     {en:'Hello!',jp:'こんにちは！'},
-    {en:"I'm a mage from another world.",jp:'異世界の魔法使いです。'}]},
-  {id:'s03',num:3,bg:'magic_communication_space.webp',portrait:'lumi_full.webp',fullbody:true,lines:[
-    {en:'My name is Lumi.',jp:'私の名前はルミ。'}]},
+    {en:"I'm a mage from another world.",jp:'異世界(いせかい)の魔法使(まほうつか)いです。'}]},
+  {id:'s03',num:3,bg:'magic_communication_space.webp',portrait:'../../../sneak-peek/lumi/lumi_full.webp',fullbody:true,lines:[
+    {en:'My name is Lumi.',jp:'私(わたし)の名前(なまえ)はルミ。'}]},
   {id:'s04',num:4,bg:'magic_communication_space.webp',portrait:'lumi_tehepero.webp',centered:true,
    bgSwap:{img:'lltw_reveal.webp',delay:3000,sfx:'sparkle_chime'},lines:[
-    {en:"Maybe you've seen me somewhere… maybe in a book?",jp:'もしかしたら、どこかで見たことがあるかも…本の中とか？'}]},
-  {id:'s05',num:5,bg:'magic_communication_space.webp',portrait:'lumi_2.webp',centered:true,lines:[
-    {en:"I've been studying magic really, really hard!",jp:'魔法をすごく頑張って勉強してきたんだ！'}]},
+    {en:"Maybe you've seen me somewhere… maybe in a book?",jp:'もしかしたら、どこかで見(み)たことがあるかも…本(ほん)の中(なか)とか？'}]},
+  {id:'s05',num:5,bg:'magic_communication_space.webp',portrait:'../../../sneak-peek/lumi/lumi_2.webp',centered:true,lines:[
+    {en:"I've been studying magic really, really hard!",jp:'魔法(まほう)をすごく頑張(がんば)って勉強(べんきょう)してきたんだ！'}]},
   {id:'s06',num:6,bg:'magic_communication_space.webp',portrait:'lumi_troubled.webp',centered:true,lines:[
-    {en:'But I made a big mistake during an experiment… Can you help me?',jp:'でも、実験で大きな失敗をしちゃって…助けてくれませんか？'}]},
+    {en:'But I made a big mistake during an experiment… Can you help me?',jp:'でも、実験(じっけん)で大(おお)きな失敗(しっぱい)をしちゃって…助(たす)けてくれませんか？'}]},
   {id:'s07',num:7,bg:'broken_world_bg.webp',portrait:'lumi_troubled.webp',centered:true,lines:[
-    {en:'Four cracks opened across my world!',jp:'世界中に四つのひびが開いてしまったの！',sfx:'crack_break'},
-    {en:'Everyone is acting strange… Only heroes can fix this!',jp:'みんな様子がおかしくなってる…これを直せるのはヒーローだけなの！'}]},
+    {en:'Four cracks opened across my world!',jp:'世界中(せかいじゅう)に四(よっ)つのひびが開(ひら)いてしまったの！',sfx:'crack_break'},
+    {en:'Everyone is acting strange… Only heroes can fix this!',jp:'みんな様子(ようす)がおかしくなってる…これを直(なお)せるのはヒーローだけなの！'}]},
   {id:'s08',num:8,bg:'magic_communication_space.webp',portrait:'lumi_pleading.webp',centered:true,
    choice:{yes:'s09',no:'s08b'},lines:[
-    {en:'Will you help me?',jp:'私を助けてくれませんか？'}]},
+    {en:'Will you help me?',jp:'私(わたし)を助(たす)けてくれませんか？'}]},
   {id:'s08b',num:8,bg:'magic_communication_space.webp',portrait:'lumi_pleading.webp',centered:true,
    choice:{yes:'s09',no:'s08b'},lines:[
-    {en:'Will you PLEASE help me?',jp:'どうか、私を助けてくれませんか？'}]},
+    {en:'Will you PLEASE help me?',jp:'どうか、私(わたし)を助(たす)けてくれませんか？'}]},
   {id:'s09',num:9,bg:'magic_communication_space.webp',portrait:'lumi_happy.webp',centered:true,lines:[
-    {en:'Thank you… thank you so much!',jp:'ありがとうございます…本当にありがとう！'}]},
+    {en:'Thank you… thank you so much!',jp:'ありがとうございます…本当(ほんとう)にありがとう！'}]},
   {id:'s10',num:10,bg:'magic_communication_space.webp',portrait:'lumi_neutral.webp',centered:true,lines:[
-    {en:'Before I bring you here, I need to create an anchor!',jp:'こちらへ呼ぶ前に、まず「錨（いかり）」を作らないと！',sfx:'anchor_hum'}]},
+    {en:'Before I bring you here, I need to create an anchor!',jp:'こちらへ呼(よ)ぶ前(まえ)に、まず「錨(いかり)」を作(つく)らないと！',sfx:'anchor_hum'}]},
   {id:'s11',num:11,bg:'summoning_circle_bg.webp',lines:[
-    {en:'Perfect! The magic circle is complete!',jp:'完璧！魔法陣が完成した！',sfx:'magic_circle_complete'}]},
+    {en:'Perfect! The magic circle is complete!',jp:'完璧(かんぺき)！魔法陣(まほうじん)が完成(かんせい)した！',sfx:'magic_circle_complete'}]},
   {id:'s12',num:12,bg:'summoning_circle_bg.webp',portrait:'lumi_happy.webp',lines:[
-    {en:"Now… Let's go!",jp:'さあ…行こう！'}]},
+    {en:"Now… Let's go!",jp:'さあ…行(い)こう！'}]},
   /* ── hero transformation (silent) ── */
   {id:'s13',num:13,white:true,center:'student_heroes.webp',lines:[{en:'',jp:''}]},
   {id:'s15',num:15,white:true,center:'heroes.webp',flashIn:true,flashSfx:'whoosh_transform',lines:[{en:'',jp:''}]},
   /* ── arrival ── */
   {id:'s17',num:17,bg:'broken_world_bg.webp',portrait:'lumi.webp',flashIn:true,flashSfx:'portal_open',lines:[
-    {en:'Welcome to my world! These are the four areas: Castle, Forest, Mountain, and Sky!',jp:'私の世界へようこそ！ここには「城」「森」「山」「空」の四つのエリアがあるの！'}]},
+    {en:'Welcome to my world! These are the four areas: Castle, Forest, Mountain, and Sky!',jp:'私(わたし)の世界(せかい)へようこそ！ここには「城(しろ)」「森(もり)」「山(やま)」「空(そら)」の四(よっ)つのエリアがあるの！'}]},
   {id:'s18',num:18,bg:'broken_world_bg.webp',portrait:'lumi_neutral.webp',lines:[
-    {en:'To seal the cracks, I need five magic crystals.',jp:'ひびを封じるには、五つの魔法の水晶が必要なの。'}]},
+    {en:'To seal the cracks, I need five magic crystals.',jp:'ひびを封(ふう)じるには、五(いつ)つの魔法(まほう)の水晶(すいしょう)が必要(ひつよう)なの。'}]},
   {id:'s19',num:19,bg:'broken_world_bg.webp',portrait:'lumi.webp',lines:[
-    {en:'I already have the purple crystal!',jp:'紫の水晶はもう私が持ってる！'}]},
+    {en:'I already have the purple crystal!',jp:'紫(むらさき)の水晶(すいしょう)はもう私(わたし)が持(も)ってる！'}]},
   {id:'s20',num:20,bg:'boss_silhouette.webp',lines:[
-    {en:"You must find the other four. Each area's guardian protects one.",jp:'残りの四つを見つけて。各エリアの守護者が一つずつ守っているの！'}]},
+    {en:"You must find the other four. Each area's guardian protects one.",jp:'残(のこ)りの四(よっ)つを見(み)つけて。各(かく)エリアの守護者(しゅごしゃ)が一(ひと)つずつ守(まも)っているの！'}]},
   {id:'s21',num:21,bg:'npc_montage.webp',portrait:'lumi_happy.webp',lines:[
-    {en:"You'll meet many people along the way.",jp:'旅の途中で、たくさんの人たちと出会うよ。'}]},
+    {en:"You'll meet many people along the way.",jp:'旅(たび)の途中(とちゅう)で、たくさんの人(ひと)たちと出会(であ)うよ。'}]},
   {id:'s22',num:22,bg:'broken_world_bg.webp',portrait:'lumi_laugh.webp',fadeWhiteAfter:true,lines:[
-    {en:'Work together, heroes! Are you ready?',jp:'力を合わせてね、ヒーローたち！準備はいい？'},
+    {en:'Work together, heroes! Are you ready?',jp:'力(ちから)を合(あ)わせてね、ヒーローたち！準備(じゅんび)はいい？'},
     {en:"Let's… GO!!",jp:'それじゃ…レッツゴー！！',sfx:'victory_fanfare'}]},
 ];
 
@@ -1324,7 +1330,7 @@ const VN_SCENES=[
     if(!step.white)setImage(bgEl,step.bg?VN_PATH+'bg/'+step.bg:null);
     /* center image (transformation) */
     if(step.center){
-      setImage(centerImg,VN_PATH+'img/'+step.center,missing=>{
+      setImage(centerImg,(window.HPVNHEROES&&HPVNHEROES[step.center])||VN_PATH+'img/'+step.center,missing=>{
         centerWrap.classList.toggle('show',!missing);
         /* if art is missing, show a sparkle placeholder so the beat still reads */
         if(missing){centerImg.removeAttribute('src');centerWrap.classList.remove('show');}
@@ -1369,7 +1375,7 @@ const VN_SCENES=[
     const hasText=!!step.en||!!step.jp;
     dialog.classList.toggle('hide',!hasText);
     nameEl.textContent='Lumi';
-    jpEl.textContent=step.jp||'';
+    jpEl.innerHTML=(step.jp||'').replace(/([一-龥々]+)\(([ぁ-ゖ]+)\)/g,'<ruby>$1<rt>$2</rt></ruby>');
     enEl.classList.toggle('hidden',textMode==='jp'||!step.en);
     jpEl.classList.toggle('hidden',textMode==='en'||!step.jp);
     /* set the full line first and measure the box at its FINAL height,
@@ -1810,5 +1816,18 @@ if ('serviceWorker' in navigator) {
 <script src="/sneak-peek/quest-kit/kit.js?v=4"></script>
 <script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
 <script>HPW.paint();document.querySelector("[data-wallet]").onclick=function(e){if(e.target.closest("button"))location.href="/sneak-peek/maze-quest/#coins"};</script>
+<script src="/sneak-peek/quest-kit/wallet.js?v=3" defer></script><script src="/sneak-peek/arcade-kit/hero.js?v=5" defer></script><script src="/sneak-peek/my-hero/paint.js?v=1" defer></script>
+<script>
+/* the two heroes this player made, painted for the scene where they get their hero clothes */
+addEventListener('load',function(){setTimeout(async function(){
+  if(!window.HPPaint||!document.documentElement.classList.contains('first'))return;var K=HPHero,g=K.get(),O={};
+  async function pair(o){var W=1207,H=2346,z=.5,c=document.createElement('canvas'),x=c.getContext('2d'),P=[];
+    for(var h of['girl','boy']){var q=document.createElement('canvas');q.width=W;q.height=H;await HPPaint.paint(q,h,Object.assign({},g[h],{f:'smile',o:o}));var s=document.createElement('canvas');s.width=W*z;s.height=H*z;var t=s.getContext('2d',{willReadFrequently:true});t.imageSmoothingQuality='high';t.drawImage(q,0,0,s.width,s.height);q.width=q.height=1;
+      var d=t.getImageData(0,0,s.width,s.height).data,a=s.width,b=0,T=s.height,B=0;for(var i=3,n=0;i<d.length;i+=4,n++)if(d[i]>20){var X=n%s.width,Y=n/s.width|0;if(X<a)a=X;if(X>b)b=X;if(Y<T)T=Y;if(Y>B)B=Y;}P.push([s,a,T,b-a+1,B-T+1]);}
+    var gap=14,ht=Math.max(P[0][4],P[1][4]);c.width=P[0][3]+P[1][3]+gap;c.height=ht;var l=0;P.forEach(function(p){x.drawImage(p[0],p[1],p[2],p[3],p[4],l,ht-p[4],p[3],p[4]);l+=p[3]+gap;});
+    return new Promise(function(r){c.toBlob(function(b){r(b&&URL.createObjectURL(b));});});}
+  try{O['student_heroes.webp']=await pair('school');O['heroes.webp']=await pair('hero');window.HPVNHEROES=O;}catch(e){}
+},2500);});
+</script>
 </body>
 </html>

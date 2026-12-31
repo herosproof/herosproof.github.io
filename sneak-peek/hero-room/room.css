@@ -22,3 +22,7 @@ h2{margin:0 0 8px;font:700 1.18rem/1.2 Fredoka,sans-serif}h2 .jp,h3 .jp{display:
 #bdg{position:fixed;inset:0;z-index:80;border:0;background:radial-gradient(circle at 50% 45%,#7a55c0ee,#1d0f38f5);display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;cursor:pointer;color:#ffe9a0;font:700 1.35rem/1.2 Fredoka,sans-serif}#bdg img{width:min(88vw,calc(100dvh - 120px),620px);height:auto;filter:drop-shadow(0 0 26px #ffd96a99);animation:bdg .7s cubic-bezier(.2,1.4,.4,1)}#bdg .jp{color:#efe2ff;font-size:.95rem}@keyframes bdg{from{transform:scale(.1) rotate(-160deg)}}@media(prefers-reduced-motion:reduce){#bdg img{animation:none}}
 
 .th.lk{background:url(/sneak-peek/hero-room/looks.webp?v=1) 0 0/400% 100%;border-radius:10px}
+
+/* ticket shop: a smaller room, a taller shop, and Back always in view */
+@media(max-aspect-ratio:5/4){body.shop .rm{width:min(100vw,27dvh)!important;min-width:0}}
+.shh{position:sticky;top:-12px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-12px -14px 4px;padding:8px 14px;background:#fbf2dc;border-bottom:2px solid #e2cda0}.shh h2{margin:0}.shh .b{flex:none;width:auto;min-width:96px;min-height:44px;padding:4px 14px}
