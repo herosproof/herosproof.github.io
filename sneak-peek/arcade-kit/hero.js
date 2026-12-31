@@ -1,6 +1,6 @@
 /* Hero's Proof · My Hero: the look every page and every game shares. Kept on this device.
    Saved as  hp-my-hero = {v:1, girl:{name,s,c,ch,e,eh,k,t,p}, boy:{...}}  and  hp-hero = "girl" or "boy" (which one the player is).
-     s hairstyle · c hair color · e eye color ("own" = any color, kept in ch / eh) · k skin · t tunic color · p cape color (own = as painted) · o outfit (hero, day) · x something on the head (none, clip, bow, glasses, crown, cat, phones)
+     s hairstyle · c hair color · e eye color ("own" = any color, kept in ch / eh) · k skin · t tunic color · p cape color (own = as painted) · o outfit (hero, day, kimono, knight) · x something on the head (none, clip, bow, glasses, crown, cat, phones)
    HPHero.get()            both heroes
    HPHero.set('girl',{s:'bob'})   changes one or more things and saves
    HPHero.me()  HPHero.me('boy')  who the player is
@@ -10,7 +10,7 @@
    HPHero.owns('blue')     outfit colors are bought with tickets (price('blue'): 20, or 50 for the pastel and dark sets), once for top and cape of both heroes; hair, eyes and skin are always free
    HPHero.buy('blue')      true when the tickets were enough (needs /quest-kit/wallet.js)
    HPHero.tryOn('girl',{x:'crown'})   shows it without saving; tryOn() ends it
-   HPHero.OUTFIT EXTRA   everyday clothes and things for the head: owns('w:day'), buy('a:crown')
+   HPHero.OUTFIT EXTRA   other clothes and things for the head: owns('w:day'), buy('a:crown')
    HPHero.STYLES HAIR EYES SKINS SWATCH CLOTH CLOTHNOW and pal(): the choices and their colors, for the page where the heroes are made */
 window.HPHero=(function(){
 'use strict';
@@ -51,7 +51,7 @@ CX={girl:{t:[32,66,112,158],p:[86,136,216,244]},boy:{t:[18,44,72,99],p:[18,42,82
 /* ── what is saved ── */
 const D={girl:{name:'Michi',s:'own',c:'n:chestnut',ch:'#ff4fd8',e:'brown',eh:'#00c8ff',k:'medium',t:'own',p:'own',o:'hero',x:'none'},boy:{name:'Teru',s:'own',c:'n:chestnut',ch:'#00d0a0',e:'brown',eh:'#ff9000',k:'medium',t:'own',p:'own',o:'hero',x:'none'}};
 /* other clothes, and things for the head */
-const OUTFIT={hero:['Hero clothes','ヒーローの ふく',0],day:['Everyday clothes','ふだんの ふく',150]},EXTRA={none:['Nothing','なし',0],clip:['Flower clip','おはなの ヘアピン',40],bow:['Big ribbon','おおきな リボン',40],glasses:['Glasses','めがね',40],crown:['Crown','かんむり',40],cat:['Cat ears','ねこみみ',40],phones:['Headphones','ヘッドホン',40]};
+const OUTFIT={hero:['Hero clothes','ヒーローの ふく',0],day:['Everyday clothes','ふだんの ふく',150],kimono:['Kimono','きもの',150],knight:['Knight armor','きしの よろい',150]},EXTRA={none:['Nothing','なし',0],clip:['Flower clip','おはなの ヘアピン',40],bow:['Big ribbon','おおきな リボン',40],glasses:['Glasses','めがね',40],crown:['Crown','かんむり',40],cat:['Cat ears','ねこみみ',40],phones:['Headphones','ヘッドホン',40]};
 const item=c=>/^[wa]:/.test(c)?(c[0]==='w'?OUTFIT:EXTRA)[c.slice(2)]:null;
 const KEY='hp-my-hero',ME='hp-hero',BUY='hp-colors',PRICE=20,PLUS=50,price=c=>item(c)?item(c)[2]:setOf(c)==='basic'?PRICE:PLUS,col=/^#[0-9a-f]{6}$/i;
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
@@ -80,13 +80,13 @@ function color(A,K,v,h){const cl=g=>v[g]==='own'?null:lut(CL[v[g]].map(hex),CX[h
     else if(m[q+1]&&(t=m[q+1]<120?Tt:Tp)){t=t[Math.round(s[q]*.3+s[q+1]*.59+s[q+2]*.11)];d[q]=t[0];d[q+1]=t[1];d[q+2]=t[2];}}
   const c=document.createElement('canvas');c.width=A.width;c.height=A.height;c.getContext('2d').putImageData(new ImageData(d,A.width,A.height),0,0);return c;}
 const done={};
-/* the everyday girl cheers and wins with her first set of pictures */
+/* in her other clothes the girl cheers and wins with her first set of pictures */
 const DAY={girl:{24:44,26:45,27:46}},DF={girl:[...seq(32,10),42,43]},DS={girl:{F:[1.11,1.1,1.19,1.15,1.11,1.14,1.12,1.15,1.08,1.16,1.19,1.16]}};
 /* a new sheet with the thing on the head drawn over every picture that is used */
 function wear(c,B,im,O,used,h,day){const P={},W=2600;let x=0,y=0,rh=0;for(const n of used){const b=B[n],o=O[day&&DAY[h]&&DAY[h][n]||n];let l=-b[4],t=-b[5],r=l+b[2],d=t+b[3];if(o){l=Math.min(l,o[4]);t=Math.min(t,o[5]);r=Math.max(r,o[4]+o[2]);d=Math.max(d,o[5]+o[3]);}const w=Math.ceil(r-l)+1,q=Math.ceil(d-t)+1;if(x+w>W){x=0;y+=rh+2;rh=0;}P[n]={x,y,w,q,l,t,b,o};x+=w+2;rh=Math.max(rh,q);}
   const k=document.createElement('canvas');k.width=W;k.height=y+rh;const g=k.getContext('2d'),F=[];for(const n of used){const p=P[n],b=p.b,o=p.o,X=Math.round(-b[4]-p.l),Y=Math.round(-b[5]-p.t);g.drawImage(c,b[0],b[1],b[2],b[3],p.x+X,p.y+Y,b[2],b[3]);if(o)g.drawImage(im,o[0],o[1],o[2],o[3],p.x+X+Math.round(o[4]+b[4]),p.y+Y+Math.round(o[5]+b[5]),o[2],o[3]);F[n]=[p.x,p.y,p.w,p.q,X+b[4],Y+b[5]];}return[k,F];}
-function sheet(h){const v=Object.assign({},H[h],TRY&&TRY.h===h?TRY.v:null),day=v.o==='day',id=h+'-'+v.s,f=id+(day?'-day':''),key=JSON.stringify([v.s,v.c,v.ch,v.e,v.eh,v.k,v.t,v.p,v.o,v.x]);if(done[h]&&done[h].key===key)return done[h].p;const a_='a/'+id+'-'+v.x,on=v.x!=='none';
-  const p=Promise.all([data(f),data(f+'-m'),day?where('day').then(d=>d[id]):META[id],on?pic(a_):0,on?where('a/'+id).then(d=>d[v.x]):0]).then(([a,m,B,im,O])=>{const F=MAP(h),S={},Z=(day?DS:SIZE)[h]||{};if(day&&DF[h])F.F=DF[h];if(day&&h==='girl')F.V=[24,26,26,27,28,29,30,31];let c=color(a,m,v,h);if(on)[c,B]=wear(c,B,im,O,[...new Set([].concat(...Object.values(F)))],h,day);for(const g in F)S[g]=F[g].map((n,i)=>B[n].concat(Z[g]?Z[g][i]:1));return{img:c,S};});done[h]={key,p};p.catch(()=>{if(done[h]&&done[h].p===p)delete done[h];});return p;}
+function sheet(h){const v=Object.assign({},H[h],TRY&&TRY.h===h?TRY.v:null),day=v.o!=='hero',id=h+'-'+v.s,f=id+(day?'-'+v.o:''),key=JSON.stringify([v.s,v.c,v.ch,v.e,v.eh,v.k,v.t,v.p,v.o,v.x]);if(done[h]&&done[h].key===key)return done[h].p;const a_='a/'+id+'-'+v.x,on=v.x!=='none';
+  const p=Promise.all([data(f),data(f+'-m'),day?where(v.o).then(d=>d[id]):META[id],on?pic(a_):0,on?where('a/'+id).then(d=>d[v.x]):0]).then(([a,m,B,im,O])=>{const F=MAP(h),S={},Z=(day?DS:SIZE)[h]||{};if(day&&DF[h])F.F=DF[h];if(day&&h==='girl')F.V=[24,26,26,27,28,29,30,31];let c=color(a,m,v,h);if(on)[c,B]=wear(c,B,im,O,[...new Set([].concat(...Object.values(F)))],h,day);for(const g in F)S[g]=F[g].map((n,i)=>B[n].concat(Z[g]?Z[g][i]:1));return{img:c,S};});done[h]={key,p};p.catch(()=>{if(done[h]&&done[h].p===p)delete done[h];});return p;}
 return{STYLES,OUTFIT,EXTRA,item,tryOn(h,v){if(!h&&!TRY)return;TRY=h?{h,v}:null;tell();},HAIR:HC,EYES:EC,SKINS:SK,SWATCH:SKS,CLOTH:CL,CLOTHNAME:CLN,CLOTHNOW:CLNOW,pal,sheet,FIRST:D,
  get:()=>({girl:Object.assign({},H.girl),boy:Object.assign({},H.boy)}),
  set(h,v){H[h]=clean(h,Object.assign({},H[h],v));keep(KEY,{v:1,girl:H.girl,boy:H.boy});tell();},

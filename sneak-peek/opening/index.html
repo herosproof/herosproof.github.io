@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" translate="no">
-<head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv.js?v=1"></script><script src="/sneak-peek/quest-kit/haze.js?v=1" defer></script>
+<head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv.js?v=1"></script><script src="/sneak-peek/quest-kit/stars.js?v=1" defer></script><script src="/sneak-peek/quest-kit/haze.js?v=1" defer></script>
 <script>
 /* First visit: opening → theme song → adventure. Anyone who has played before goes straight to the home page.
    Test it any time with  ?first  at the end of the address. */
@@ -1818,13 +1818,13 @@ if ('serviceWorker' in navigator) {
 <script src="/sneak-peek/quest-kit/kit.js?v=4"></script>
 <script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
 <script>HPW.paint();document.querySelector("[data-wallet]").onclick=function(e){if(e.target.closest("button"))location.href="/sneak-peek/maze-quest/#coins"};</script>
-<script src="/sneak-peek/quest-kit/wallet.js?v=3" defer></script><script src="/sneak-peek/arcade-kit/hero.js?v=6" defer></script><script src="/sneak-peek/my-hero/paint.js?v=2" defer></script>
+<script src="/sneak-peek/quest-kit/wallet.js?v=3" defer></script><script src="/sneak-peek/arcade-kit/hero.js?v=7" defer></script><script src="/sneak-peek/my-hero/paint.js?v=3" defer></script>
 <script>
 /* the two heroes this player made, painted for the scene where they get their hero clothes */
 addEventListener('load',function(){setTimeout(async function(){
   if(!window.HPPaint||!document.documentElement.classList.contains('first'))return;var K=HPHero,g=K.get(),O={};
   async function pair(o){var W=1207,H=2346,z=.5,c=document.createElement('canvas'),x=c.getContext('2d'),P=[];
-    for(var h of['girl','boy']){var q=document.createElement('canvas');q.width=W;q.height=H;await HPPaint.paint(q,h,Object.assign({},g[h],{f:'smile',o:o}));var s=document.createElement('canvas');s.width=W*z;s.height=H*z;var t=s.getContext('2d',{willReadFrequently:true});t.imageSmoothingQuality='high';t.drawImage(q,0,0,s.width,s.height);q.width=q.height=1;
+    for(var h of['girl','boy']){var q=document.createElement('canvas');q.width=W;q.height=H;await HPPaint.paint(q,h,Object.assign({},g[h],{f:'smile',o:o,x:g[h].x==='glasses'?'glasses':'none'}));var s=document.createElement('canvas');s.width=W*z;s.height=H*z;var t=s.getContext('2d',{willReadFrequently:true});t.imageSmoothingQuality='high';t.drawImage(q,0,0,s.width,s.height);q.width=q.height=1;
       var d=t.getImageData(0,0,s.width,s.height).data,a=s.width,b=0,T=s.height,B=0;for(var i=3,n=0;i<d.length;i+=4,n++)if(d[i]>20){var X=n%s.width,Y=n/s.width|0;if(X<a)a=X;if(X>b)b=X;if(Y<T)T=Y;if(Y>B)B=Y;}P.push([s,a,T,b-a+1,B-T+1]);}
     var gap=14,ht=Math.max(P[0][4],P[1][4]);c.width=P[0][3]+P[1][3]+gap;c.height=ht;var l=0;P.forEach(function(p){x.drawImage(p[0],p[1],p[2],p[3],p[4],l,ht-p[4],p[3],p[4]);l+=p[3]+gap;});
     return new Promise(function(r){c.toBlob(function(b){r(b&&URL.createObjectURL(b));});});}

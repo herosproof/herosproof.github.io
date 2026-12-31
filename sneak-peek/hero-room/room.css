@@ -1,5 +1,5 @@
 /* Hero's Room: the room on top, a paper card under it (beside it on a sideways phone) */
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 9%,#ffd96a99,transparent),radial-gradient(1.5px 1.5px at 55% 74%,#fff7,transparent),radial-gradient(1.5px 1.5px at 90% 60%,#fff6,transparent),radial-gradient(120% 620px at 50% 0,#4d3278,transparent) #3a2558;color:#33204f;font-family:Fredoka,'Zen Maru Gothic',sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(120% 620px at 50% 0,#4d3278,transparent) #3a2558;color:#33204f;font-family:Fredoka,'Zen Maru Gothic',sans-serif;-webkit-tap-highlight-color:transparent}
 .jp{display:block;font:700 .8rem/1.45 'Zen Maru Gothic',sans-serif;color:#6b4326}
 main{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);justify-items:center}
 header{width:min(100%,640px);display:flex;align-items:center;gap:10px;padding:7px 12px}h1{flex:1;min-width:0;margin:0;font:700 1.22rem/1.15 Fredoka,'Zen Maru Gothic',sans-serif;color:#ffd96a;overflow-wrap:anywhere}h1 .jp{color:#ddcdf4;font-size:.76rem}
