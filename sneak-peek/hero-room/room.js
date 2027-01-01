@@ -117,19 +117,21 @@ function spot(){const F=shown().filter(i=>/floor|air/.test(D[i].kind)||D[i].kind
 const fav=k=>R.fav.includes(k),open_=()=>Object.keys(WHO).filter(k=>!WHO[k][2]||done(WHO[k][2]));
 function choose(){const L=open_().filter(k=>!V.some(v=>v.k===k)),N=L.filter(k=>!R.met.includes(k)&&k!==R.no);if(N.length)return N[0];const M=L.filter(k=>k!==R.no&&(!R.last.includes(k)||fav(k)&&R.last[0]!==k)),B=(M.length?M:L).flatMap(k=>fav(k)?[k,k,k,k]:[k]);return B[Math.random()*B.length|0];}
 const fetch_=k=>{if(FOE[k]!=null)A.load('foes');else if(k==='lumi')A.load('lumi');else if(k!=='friend')A.npc(null,k,0);};
-/* somebody is in the room: for some minutes, also when the page is closed and opened again */
-function come(k,till){if(!k)return;const[x,y]=spot(),v={k,x,y,a:still||till?1:0,t:till?9:0,till:till||Date.now()+24e4+Math.random()*18e4,n:Math.random()*5};if(P[key(k)])Object.assign(P[key(k)],{x,y,d:'down',f:0,tx:null,cheer:0});V.push(v);fetch_(k);if(!till){if(!R.met.includes(k))R.met.push(k);R.last=[k,...R.last.filter(q=>q!==k)].slice(0,5);R.no='';setTimeout(()=>say(v,BYE[k][0],BYE[k][1]),still?100:750);}keepIn();return v;}
-const keepIn=()=>{R.in=V.filter(v=>!v.out&&!v.bye).map(v=>[v.k,v.till]);save();};
+/* somebody is in the room. After a minute without a tap on them they say goodbye and go home (not while the player shops, moves things or stands at the mirror).
+   When the page is closed and opened again within three minutes they are still here */
+const STAY=60;
+function come(k,back){if(!k)return;const[x,y]=spot(),v={k,x,y,a:still||back?1:0,t:back?9:0,alone:0,n:Math.random()*5};if(P[key(k)])Object.assign(P[key(k)],{x,y,d:'down',f:0,tx:null,cheer:0});V.push(v);fetch_(k);if(!back){if(!R.met.includes(k))R.met.push(k);R.last=[k,...R.last.filter(q=>q!==k)].slice(0,5);R.no='';setTimeout(()=>say(v,BYE[k][0],BYE[k][1]),still?100:750);}keepIn();return v;}
+const keepIn=()=>{R.in=V.filter(v=>!v.out&&!v.bye).map(v=>[v.k,Date.now()+18e4]);save();};addEventListener('pagehide',()=>{if(V.length)keepIn();});
 function leave(v){if(v.bye||v.out)return;v.bye=say(v,BYE[v.k][2],BYE[v.k][3]);v.hi=1.2;if(P[key(v.k)])P[key(v.k)].tx=null;keepIn();}
 let calm=1.4;/* seconds until the next knock on the door */
-function guests(dt){for(const v of V){const p=P[key(v.k)];v.t+=dt;v.a=v.out?v.a-dt*1.6:Math.min(1,v.a+dt*1.6);if(p){v.x=p.x;v.y=p.y;}if(v.hi>0)v.hi-=dt;if(v.bye&&tm>v.bye){v.bye=0;v.out=1;}else if(Date.now()>v.till&&!v.bye&&!v.out&&!mode&&talking!==v.k&&!knock)leave(v);}
- const n=V.length;V=V.filter(v=>v.a>0||!v.out);if(V.length<n)calm=Math.max(calm,35+Math.random()*35);
- if(!mode&&!talking&&!knock&&!HPA.open()&&!HPA.load().n.length&&!document.body.classList.contains('in')&&V.length<(open_().length>5?2:1)&&(calm-=dt)<0){calm=V.length?60+Math.random()*60:30;if(V.length&&Math.random()<.4)return;if(open_().length<2&&R.met.length&&Math.random()<.5)return;ring(choose());}}
+let seen=0;function guests(dt){const nw=performance.now(),sec=Math.min(1,(nw-seen)/1000),busy=mode||knock||document.body.classList.contains('in');seen=nw;for(const v of V){if(!busy)v.alone+=sec;const p=P[key(v.k)];v.t+=dt;v.a=v.out?v.a-dt*1.6:Math.min(1,v.a+dt*1.6);if(p){v.x=p.x;v.y=p.y;}if(v.hi>0)v.hi-=dt;if(v.bye&&tm>v.bye){v.bye=0;v.out=1;}else if(v.alone>STAY&&!busy&&!v.bye&&!v.out){if(talking===v.k)home();leave(v);}}
+ const n=V.length;V=V.filter(v=>v.a>0||!v.out);if(V.length<n)calm=Math.max(calm,25+Math.random()*30);
+ if(!mode&&!talking&&!knock&&!HPA.open()&&!HPA.load().n.length&&!document.body.classList.contains('in')&&V.length<(open_().length>5?2:1)&&(calm-=dt)<0){calm=V.length?25+Math.random()*20:30;if(V.length&&Math.random()<.4)return;if(open_().length<2&&R.met.length&&Math.random()<.5)return;ring(choose());}}
 /* ── a knock on the door ── */
 let knock=null;const nameOf=k=>k==='friend'?[esc(K.name(other())),esc(K.name(other()))]:[(/^(lumi|mimic|golem|dragon|winter)$/.test(k)?'':'The ')+WHO[k][0],ruby(WHO[k][1])];
 function ring(k){if(!k||knock)return;fetch_(k);const n=nameOf(k),d=knock=document.createElement('div');d.id='knock';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','kn');
  d.innerHTML=`<div><h2>${two('Knock, knock!','トントン！')}</h2><div class="kw"><canvas id="kv" width="220" height="220"></canvas><b id="kn">${two(n[0]+(k==='little'?' are':' is')+' here to visit!',n[1]+'が あそびに きたよ！')}</b></div><div class="btns"><button class="b go" data-k="1">${two('COME IN!','どうぞ！')}</button><button class="b">${two('Sorry, next time!','ごめんね、またね！')}</button></div></div>`;
- d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();knock=null;if(b.dataset.k){calm=60+Math.random()*60;come(k);}else{R.no=k;save();calm=50+Math.random()*40;card0(two(n[0]+' will come another day.',n[1]+'は、また きてくれるよ。'));}};
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();knock=null;if(b.dataset.k){calm=15+Math.random()*25;come(k);}else{R.no=k;save();calm=50+Math.random()*40;card0(two(n[0]+' will come another day.',n[1]+'は、また きてくれるよ。'));}};
  document.querySelector('.rm').append(d);face('kv',k,()=>knock===d);}
 /* ── words in a bubble over somebody's head (who = a visitor, or the chick) ── */
 let SAY=null;const TALL={orc:575,princess:375,little:400,fairy:470,mimic:430,goblin:420,dragon:440,golem:480,winter:440};
@@ -176,7 +178,7 @@ const tick=()=>{$('tix').innerHTML=TIX+HPW.tickets();};
 const ruby=s=>s.replace(/([一-龠々]+)\(([ぁ-ん]+)\)/g,'<ruby>$1<rt>$2</rt></ruby>');let talking='';
 /* somebody who visits: their name, their words, and where they come from */
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.8 12.6C1.4 10.2 1.6 6.6 4 4.8c2.5-1.9 5.9-1.2 8 1.6 2.1-2.8 5.5-3.5 8-1.6 2.4 1.8 2.6 5.4.2 7.8z"/></svg>';
-function hello(v,hint){const k=v.k,h=key(k),w=WHO[k],f=FROM[w[2]],on=fav(k);talking=k;v.till=Math.max(v.till,Date.now()+6e4);if(!hint){v.hi=1.5;if(P[h]){P[h].tx=null;P[h].d='down';P[h].cheer=1;}if(!v.bye)say(v,w[3],w[4]);}const nm=k==='friend'?two(esc(K.name(h)),'ともだち'):two(w[0],ruby(w[1]));
+function hello(v,hint){const k=v.k,h=key(k),w=WHO[k],f=FROM[w[2]],on=fav(k);talking=k;v.alone=0;if(!hint){v.hi=1.5;if(P[h]){P[h].tx=null;P[h].d='down';P[h].cheer=1;}if(!v.bye)say(v,w[3],w[4]);}const nm=k==='friend'?two(esc(K.name(h)),'ともだち'):two(w[0],ruby(w[1]));
  card(`<div class="it who"><canvas id="vt" width="220" height="220"></canvas><div><b>${nm}</b><small>${hint&&on?two('They will visit more!','もっと きてくれるよ！'):k==='friend'?two('Your friend','いっしょに ぼうけんする なかま'):f?two('From the '+f[0],f[1]+'から'):two('From the magic school','まほうがっこうから')}</small></div><button class="fv${on?' on':''}" data-do="fav" data-n="${k}" aria-pressed="${on}">${HEART}<span>${two('Favorite','おきにいり')}</span></button></div><div class="btns"><button class="b go fun" data-do="bye" data-n="${k}">${two('SEE YOU LATER!','またね！')}</button>${back}</div>`);face('vt',k,()=>talking===k);}
 /* somebody's picture on a small canvas; drawn again until their sheet is here */
 function face(id,k,alive){const c=$(id).getContext('2d'),h=key(k);(function f(n){if(!$(id)||!alive())return;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,220,220);c.translate(110,FOE[k]!=null?205:k==='fairy'?214:212);const z=FOE[k]!=null?4.3:k==='orc'?3.9:4.2;c.scale(z,z);if(k==='lumi')A.walk(c,'lumi','down',0,0,0);else if(P[h])A.person(c,h,'down',0,0,0);else if(FOE[k]!=null)A.foe(c,FOE[k],3,0,0);else A.npc(c,k,2,0,0);if(n<14)setTimeout(()=>f(n+1),250);})(0);}
@@ -220,8 +222,8 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-do]');if(!b||b.disabled)r
 /* the same things for a keyboard or a screen reader */
 $('keys').innerHTML=[['mirror','Mirror: change your look かがみ'],['shelf','Shelf たな'],['window','Window まど']].map(k=>`<button data-k="${k[0]}">${k[1]}</button>`).join('');$('keys').onclick=e=>{const k=e.target.dataset.k;if(k==='mirror')maker();else if(k==='shelf')trophies();else if(k==='window')windowCard();};
 K.on(()=>{if($('hero'))$('hero').textContent=K.name(K.me());});
-window.HPRoom={reload(){load();BG=bg(R.look);home();HPA.show();},state:()=>({R,AW,P,V,cam,mode,CH}),tap,come(k){V=[];if(knock){knock.remove();knock=null;}return come(k);},ring,leave,WHO,BYE,D};
+window.HPRoom={reload(){load();BG=bg(R.look);home();HPA.show();},state:()=>({R,AW,P,V,cam,mode,CH}),tap,come(k){V=[];if(knock){knock.remove();knock=null;}return come(k);},ring,leave,WHO,BYE,D,STAY};
 AT.onload=()=>{try{const c=document.createElement('canvas');c.width=AT.naturalWidth;c.height=AT.naturalHeight;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(AT,0,0);const d=q.getImageData(0,0,c.width,c.height).data;hit=new Uint8Array(d.length/4);for(let i=0;i<hit.length;i++)hit[i]=d[i*4+3];}catch(e){}};
-A.ready(()=>{ready=true;if(!V.length)for(const[k,t]of R.in)if(WHO[k]&&t>Date.now()+2e4&&open_().includes(k)){come(k,t);calm=50+Math.random()*50;}});size();home();/* the room itself comes first; the things and the heroes step in as soon as they are here */
+A.ready(()=>{ready=true;if(!V.length)for(const[k,t]of R.in)if(WHO[k]&&t>Date.now()&&open_().includes(k)){come(k,1);calm=25+Math.random()*30;}});size();home();/* the room itself comes first; the things and the heroes step in as soon as they are here */
 Promise.all([bg(R.look),VW].map(i=>i.decode().catch(()=>{}))).then(()=>{size();$('wait').remove();requestAnimationFrame(loop);HPA.show();});
 })();
