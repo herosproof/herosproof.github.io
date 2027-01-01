@@ -127,7 +127,7 @@ function guests(dt){for(const v of V){const p=P[key(v.k)];v.t+=dt;v.a=v.out?v.a-
  if(!mode&&!talking&&!knock&&!HPA.open()&&!HPA.load().n.length&&!document.body.classList.contains('in')&&V.length<(open_().length>5?2:1)&&(calm-=dt)<0){calm=V.length?60+Math.random()*60:30;if(V.length&&Math.random()<.4)return;if(open_().length<2&&R.met.length&&Math.random()<.5)return;ring(choose());}}
 /* ── a knock on the door ── */
 let knock=null;const nameOf=k=>k==='friend'?[esc(K.name(other())),esc(K.name(other()))]:[(/^(lumi|mimic|golem|dragon|winter)$/.test(k)?'':'The ')+WHO[k][0],ruby(WHO[k][1])];
-function ring(k){if(!k)return;fetch_(k);const n=nameOf(k),d=knock=document.createElement('div');d.id='knock';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','kn');
+function ring(k){if(!k||knock)return;fetch_(k);const n=nameOf(k),d=knock=document.createElement('div');d.id='knock';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','kn');
  d.innerHTML=`<div><h2>${two('Knock, knock!','トントン！')}</h2><div class="kw"><canvas id="kv" width="220" height="220"></canvas><b id="kn">${two(n[0]+(k==='little'?' are':' is')+' here to visit!',n[1]+'が あそびに きたよ！')}</b></div><div class="btns"><button class="b go" data-k="1">${two('COME IN!','どうぞ！')}</button><button class="b">${two('Sorry, next time!','ごめんね、またね！')}</button></div></div>`;
  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();knock=null;if(b.dataset.k){calm=60+Math.random()*60;come(k);}else{R.no=k;save();calm=50+Math.random()*40;card0(two(n[0]+' will come another day.',n[1]+'は、また きてくれるよ。'));}};
  document.querySelector('.rm').append(d);face('kv',k,()=>knock===d);}
@@ -222,6 +222,6 @@ $('keys').innerHTML=[['mirror','Mirror: change your look かがみ'],['shelf','S
 K.on(()=>{if($('hero'))$('hero').textContent=K.name(K.me());});
 window.HPRoom={reload(){load();BG=bg(R.look);home();HPA.show();},state:()=>({R,AW,P,V,cam,mode,CH}),tap,come(k){V=[];if(knock){knock.remove();knock=null;}return come(k);},ring,leave,WHO,BYE,D};
 AT.onload=()=>{try{const c=document.createElement('canvas');c.width=AT.naturalWidth;c.height=AT.naturalHeight;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(AT,0,0);const d=q.getImageData(0,0,c.width,c.height).data;hit=new Uint8Array(d.length/4);for(let i=0;i<hit.length;i++)hit[i]=d[i*4+3];}catch(e){}};
-A.ready(()=>{ready=true;if(!V.length)for(const[k,t]of R.in)if(WHO[k]&&t>Date.now()+2e4&&open_().includes(k))come(k,t);});size();home();/* the room itself comes first; the things and the heroes step in as soon as they are here */
+A.ready(()=>{ready=true;if(!V.length)for(const[k,t]of R.in)if(WHO[k]&&t>Date.now()+2e4&&open_().includes(k)){come(k,t);calm=50+Math.random()*50;}});size();home();/* the room itself comes first; the things and the heroes step in as soon as they are here */
 Promise.all([bg(R.look),VW].map(i=>i.decode().catch(()=>{}))).then(()=>{size();$('wait').remove();requestAnimationFrame(loop);HPA.show();});
 })();
