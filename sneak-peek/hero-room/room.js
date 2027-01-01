@@ -78,6 +78,8 @@ const box=i=>{const[x,y]=at(i),w=wide(i),h=high(i);return[x-w/2,y-h,w,h];};
 const FROM={4:VIEW.castle,6:VIEW.forest,8:VIEW.mountain,10:VIEW.sky},WHO={friend:['','',0,'Let’s play a game!','いっしょにゲームしよう！'],lumi:['Lumi','ルミ',2,'Stars above, hear my heart — shine!','空(そら)の星(ほし)よ、私(わたし)の心(こころ)に応(こた)えて——かがやけ！'],
  mimic:['Mimic','ミミック',4,'Party! Is there party gold?','パーティー！パーティーの金貨(きんか)はある？'],king:['King','王様(おうさま)',4,'Ho ho! Tell me about your family!','ほっほ！家族(かぞく)の話(はなし)を聞(き)かせて！'],princess:['Princess','おうじょ',4,'Pink flowers are my favorite.','ピンクの花(はな)がお気(き)に入(い)りなの。'],baker:['Baker','パンや',4,'Fresh bread every morning!','毎朝(まいあさ)、焼(や)きたてのパン！'],cook:['Cook','料理人(りょうりにん)',4,'Taste this! Delicious, right?','味見(あじみ)して！おいしいでしょ？'],librarian:['Librarian','ししょ',4,'Shhh… the books are sleeping.','しーっ…本(ほん)がねむっているよ。'],
  golem:['Golem','ゴーレム',6,'The tree wanted to see.','この木(き)が、みたいって。'],fairy:['Fairy','ようせい',6,'Follow the little lights!','小(ちい)さな光(ひかり)についてきて！'],elf:['Elf','エルフ',6,'The forest remembers everything.','森(もり)はぜんぶおぼえているよ。'],woodcutter:['Woodcutter','木(き)こり',6,'Table tennis after work!','仕事(しごと)のあとは卓球(たっきゅう)！'],little:['Little People','こびと',6,'PATY! …We mean, PARTY!','PATY！…じゃなくて、パーティー！'],
+ /* the friends from Larimarly's picture books (library): Lumi Lights the Way, and The Candy Cats of Candy Forest */
+ ghost:['Ghost','おばけ',6,'I love the circle dance!','輪(わ)になっておどるの、大好(だいす)き！'],scarecrow:['Scarecrow','かかし',6,'I danced with Lumi once!','前(まえ)に、ルミとおどったことがあるんだ！'],bat:['Mama Bat','こうもりママ',6,'Kind Lumi helped my baby!','やさしいルミが、うちの子(こ)を助(たす)けてくれたの！'],candy:['Candy Cat','キャンディーキャット',6,'Candy! Candy! CANDY!','キャンディー！キャンディー！キャンディーッ！'],
  dragon:['Dragon','ドラゴン',8,'Where is my steak?','我(わ)がステーキは、どこだ？'],goblin:['Goblin','ゴブリン',8,'None shall pass! …Maybe you.','通(とお)さないぞ！…きみならいいけど。'],orc:['Orc','オーク',8,'My treasure? Not telling!','おれの宝物(たからもの)？教(おし)えな〜い！'],berserker:['Berserker','バーサーカー',8,'RAAAGH! …Sorry. I mean, hello.','うおおお！…失礼(しつれい)。こんにちは。'],knight:['Dracoknight','ドラゴナイト',8,'My partner is always hungry.','相棒(あいぼう)はいつも腹(はら)ペコだ。'],innkeeper:['Mountain Innkeeper','やまやどのしゅじん',8,'Warm soup for cold climbers!','寒(さむ)い登山者(とざんしゃ)に、あったかいスープ！'],
  winter:['General Winter','冬将軍(ふゆしょうぐん)',10,'How was the journey, little heroes?','旅(たび)はどうであった、小(ちい)さなヒーローたちよ。'],fire:['Fire Mage','炎(ほのお)の魔法使(まほうつか)い',10,'Spicy food? Bring it on!','辛(から)いもの？どんとこい！'],water:['Water Mage','水(みず)の魔法使(まほうつか)い',10,'Stay calm, flow like water.','落(お)ちついて、水(みず)のように流(なが)れよう。'],wind:['Wind Mage','風(かぜ)の魔法使(まほうつか)い',10,'Whoosh! Which way is the wind?','ヒュー！風(かぜ)はどっちむき？'],thunder:['Thunder Mage','雷(かみなり)の魔法使(まほうつか)い',10,'ZAP! Did you see that?!','ビリッ！今(いま)の見(み)た？！'],shadow:['Dark Mage','闇(やみ)の魔法使(まほうつか)い',10,'The dark is not scary. It’s quiet.','闇(やみ)はこわくない。静(しず)かなだけ。']};
 /* how they say hello and goodbye: [hello, Japanese, goodbye, Japanese] */
@@ -94,6 +96,10 @@ const BYE={friend:['Hi! I like your room!','おじゃまします！いい部屋
  elf:['Hello. I found this. Is it yours?','こんにちは。これ、あなたの落(お)とし物(もの)？','Goodbye. I won’t forget today.','さようなら。今日(きょう)のこと、忘(わす)れないわ。'],
  woodcutter:['Hey! Do you have a table? ...For table tennis!','やあ！テーブルはある？…卓球(たっきゅう)の！','Golem is waiting. It’s game time!','ゴーレムが待(ま)ってる。試合(しあい)の時間(じかん)だ！'],
  little:['HELO! …We mean, HELLO!','HELO！…じゃなくて、HELLO！','BY! …We mean, BYE!','BY！…じゃなくて、BYE！'],
+ ghost:['Um... hi. I’m a little shy.','えっと…こんにちは。ちょっと、はずかしいな。','My friends are dancing. I know the beat now. Bye-bye!','みんながおどってる。もう、ちゃんとリズムにのれるよ。行(い)ってくるね！'],
+ scarecrow:['Pop! I came out of the ground!','スポン！地面(じめん)から、とび出(だ)してきたよ！','I’m not lonely now. Thank you!','もう、さびしくないよ。ありがとう！'],
+ bat:['Hello! Say hi, little one!','こんにちは！ほら、ごあいさつは？','It’s late. This time, we know the way home!','おそくなっちゃったわね。でも今度(こんど)は、帰(かえ)り道(みち)がちゃんとわかるわ！'],
+ candy:['Meow! Is there candy up there?','ニャー！あの上(うえ)に、キャンディーある？','Time to fly! Thank you, Cat-apult!','いよいよ、とぶ時間(じかん)だ！ありがとう、キャットアパルト！'],
  dragon:['Your door is very small.','おまえの家(いえ)のドアは、小(ちい)さいな。','It is not bad here. I will come again.','ここは、悪(わる)くない。また来(く)る。'],
  goblin:['I will guard this room! ...Nobody asked me.','この部屋(へや)を守(まも)るぞ！…だれにもたのまれてないけど。','I have to go! My bridge needs me!','もう行(い)くぞ！橋(はし)が待(ま)ってるからな！'],
  orc:['Hm. Nice room. Is that treasure?','ふむ。いい部屋(へや)だ。それは宝(たから)か？','I’m going. I took nothing. Look.','おれは帰(かえ)る。何(なに)も取(と)ってないぞ。ほら。'],
@@ -106,7 +112,8 @@ const BYE={friend:['Hi! I like your room!','おじゃまします！いい部屋
  wind:['Whoosh! Sorry! Was that your homework?','ヒュー！ごめん！今(いま)の、きみの宿題(しゅくだい)？','I go where the wind goes. Bye!','風(かぜ)のふくほうへ行(い)くよ。またね！'],
  thunder:['ZAP! Surprise! It’s me!','ビリッ！びっくりした？','I’m fast, like lightning! Bye! ZAP!','いなずまみたいに速(はや)いよ！またね！ビリッ！'],
  shadow:['...Hello. I was here first.','…こんにちは。先(さき)に来(き)てたよ。','Good night. ...Is it still noon?','おやすみ。…え、まだお昼(ひる)？']};
-const FOE={mimic:0,golem:1,dragon:2,winter:3,goblin:4},HZ=10.3,other=()=>K.me()==='girl'?'boy':'girl',key=v=>v==='friend'?other():v;
+const BOOK={ghost:0,scarecrow:0,bat:0,candy:1},BOOKS=[['Lumi Lights the Way','ルミがてらすみち'],['The Candy Cats of Candy Forest','キャンディーのもりの キャンディーキャットたち']];
+const FOE={mimic:0,golem:1,dragon:2,winter:3,goblin:4,ghost:5,scarecrow:6,bat:7,candy:8},HZ=10.3,other=()=>K.me()==='girl'?'boy':'girl',key=v=>v==='friend'?other():v;
 /* the player's own hero lives here and goes where the player taps. Everyone else only comes to visit */
 const P={girl:{x:860,y:1650,d:'down',f:0},boy:{x:1130,y:1650,d:'down',f:0},lumi:{x:600,y:1700,d:'down',f:0}};let V=[];
 const here=()=>[K.me(),...V.map(v=>key(v.k))],who=h=>P[h]||V.find(v=>v.k===h);
@@ -116,7 +123,7 @@ function spot(){const F=shown().filter(i=>/floor|air/.test(D[i].kind)||D[i].kind
 /* who comes next: somebody new first, then anybody but the last ones. Favorites come more often */
 const fav=k=>R.fav.includes(k),open_=()=>Object.keys(WHO).filter(k=>!WHO[k][2]||done(WHO[k][2]));
 function choose(){const L=open_().filter(k=>!V.some(v=>v.k===k)),N=L.filter(k=>!R.met.includes(k)&&k!==R.no);if(N.length)return N[0];const M=L.filter(k=>k!==R.no&&(!R.last.includes(k)||fav(k)&&R.last[0]!==k)),B=(M.length?M:L).flatMap(k=>fav(k)?[k,k,k,k]:[k]);return B[Math.random()*B.length|0];}
-const fetch_=k=>{if(FOE[k]!=null)A.load('foes');else if(k==='lumi')A.load('lumi');else if(k!=='friend')A.npc(null,k,0);};
+const fetch_=k=>{if(FOE[k]!=null)A.load(FOE[k]>4?'pals':'foes');else if(k==='lumi')A.load('lumi');else if(k!=='friend')A.npc(null,k,0);};
 /* somebody is in the room. After a minute without a tap on them they say goodbye and go home (not while the player shops, moves things or stands at the mirror).
    When the page is closed and opened again within three minutes they are still here */
 const STAY=60;
@@ -128,7 +135,7 @@ let seen=0;function guests(dt){const nw=performance.now(),sec=Math.min(1,(nw-see
  const n=V.length;V=V.filter(v=>v.a>0||!v.out);if(V.length<n)calm=Math.max(calm,25+Math.random()*30);
  if(!mode&&!talking&&!knock&&!HPA.open()&&!HPA.load().n.length&&!document.body.classList.contains('in')&&V.length<(open_().length>5?2:1)&&(calm-=dt)<0){calm=V.length?25+Math.random()*20:30;if(V.length&&Math.random()<.4)return;if(open_().length<2&&R.met.length&&Math.random()<.5)return;ring(choose());}}
 /* ── a knock on the door ── */
-let knock=null;const nameOf=k=>k==='friend'?[esc(K.name(other())),esc(K.name(other()))]:[(/^(lumi|mimic|golem|dragon|winter)$/.test(k)?'':'The ')+WHO[k][0],ruby(WHO[k][1])];
+let knock=null;const nameOf=k=>k==='friend'?[esc(K.name(other())),esc(K.name(other()))]:[(/^(lumi|mimic|golem|dragon|winter|bat)$/.test(k)?'':'The ')+WHO[k][0],ruby(WHO[k][1])];
 function ring(k){if(!k||knock)return;fetch_(k);const n=nameOf(k),d=knock=document.createElement('div');d.id='knock';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','kn');
  d.innerHTML=`<div><h2>${two('Knock, knock!','トントン！')}</h2><div class="kw"><canvas id="kv" width="220" height="220"></canvas><b id="kn">${two(n[0]+(k==='little'?' are':' is')+' here to visit!',n[1]+'が あそびに きたよ！')}</b></div><div class="btns"><button class="b go" data-k="1">${two('COME IN!','どうぞ！')}</button><button class="b">${two('Sorry, next time!','ごめんね、また こんどね！')}</button></div></div>`;
  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;d.remove();knock=null;if(b.dataset.k){calm=15+Math.random()*25;come(k);}else{R.no=k;save();calm=50+Math.random()*40;card0(two(n[0]+' will come another day.',n[1]+'は、また きてくれるよ。'));}};
@@ -175,11 +182,11 @@ function front(n){const d=D[n];if(d.kind!=='flat'&&!d.slot)return;for(const i in
 const back='<button class="b" data-do="home">'+two('Back','もどる')+'</button>';
 function home(m){mode='';sel=null;talking='';to={x:0,y:0,w:2048};cv.style.touchAction='';$('hero').textContent=K.name(K.me());tick();card(`<div class="btns"><button class="b go" data-do="move">${two('MOVE THINGS','もようがえ')}</button><button class="b go fun" data-do="shop">${two('TICKET SHOP','チケット こうかんじょ')}</button></div><p class="tip${typeof m==='string'?' good':''}">${typeof m==='string'?m:two('Tap the mirror, the shelf or the window!','かがみや たなや まどを タップしよう！')}</p>`);}const card0=m=>home(m);
 const tick=()=>{$('tix').innerHTML=TIX+HPW.tickets();};
-const ruby=s=>s.replace(/([一-龠々]+)\(([ぁ-ん]+)\)/g,'<ruby>$1<rt>$2</rt></ruby>');let talking='';
+const ruby=s=>s.replace(/([一-龠々]+)\(([ぁ-ん]+)\)/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/[ァ-ヶー]{5,11}[！、]?/g,'<span style="white-space:nowrap">$&</span>')/* long katakana words stay in one piece */;let talking='';
 /* somebody who visits: their name, their words, and where they come from */
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 3.8 12.6C1.4 10.2 1.6 6.6 4 4.8c2.5-1.9 5.9-1.2 8 1.6 2.1-2.8 5.5-3.5 8-1.6 2.4 1.8 2.6 5.4.2 7.8z"/></svg>';
 function hello(v,hint){const k=v.k,h=key(k),w=WHO[k],f=FROM[w[2]],on=fav(k);talking=k;v.alone=0;if(!hint){v.hi=1.5;if(P[h]){P[h].tx=null;P[h].d='down';P[h].cheer=1;}if(!v.bye)say(v,w[3],w[4]);}const nm=k==='friend'?two(esc(K.name(h)),'ともだち'):two(w[0],ruby(w[1]));
- card(`<div class="it who"><canvas id="vt" width="220" height="220"></canvas><div><b>${nm}</b><small>${hint&&on?two('They will visit more!','もっと きてくれるよ！'):k==='friend'?two('Your friend','いっしょに ぼうけんする なかま'):f?two('From the '+f[0],f[1]+'から'):two('From the magic school','まほうがっこうから')}</small></div><button class="fv${on?' on':''}" data-do="fav" data-n="${k}" aria-pressed="${on}">${HEART}<span>${two('Favorite','おきにいり')}</span></button></div><div class="btns"><button class="b go fun" data-do="bye" data-n="${k}">${two('SEE YOU LATER!','またね！')}</button>${back}</div>`);face('vt',k,()=>talking===k);}
+ card(`<div class="it who"><canvas id="vt" width="220" height="220"></canvas><div><b>${nm}</b><small>${hint&&on?two('They will visit more!','もっと きてくれるよ！'):k==='friend'?two('Your friend','いっしょに ぼうけんする なかま'):BOOK[k]!=null?two('From the book “'+BOOKS[BOOK[k]][0]+'”',ruby('絵本(えほん)『'+BOOKS[BOOK[k]][1]+'』より')):f?two('From the '+f[0],f[1]+'から'):two('From the magic school','まほうがっこうから')}</small></div><button class="fv${on?' on':''}" data-do="fav" data-n="${k}" aria-pressed="${on}">${HEART}<span>${two('Favorite','おきにいり')}</span></button></div><div class="btns"><button class="b go fun" data-do="bye" data-n="${k}">${two('SEE YOU LATER!','またね！')}</button>${back}</div>`);face('vt',k,()=>talking===k);}
 /* somebody's picture on a small canvas; drawn again until their sheet is here */
 function face(id,k,alive){const c=$(id).getContext('2d'),h=key(k);(function f(n){if(!$(id)||!alive())return;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,220,220);c.translate(110,FOE[k]!=null?205:k==='fairy'?214:212);const z=FOE[k]!=null?4.3:k==='orc'?3.9:4.2;c.scale(z,z);if(k==='lumi')A.walk(c,'lumi','down',0,0,0);else if(P[h])A.person(c,h,'down',0,0,0);else if(FOE[k]!=null)A.foe(c,FOE[k],3,0,0);else A.npc(c,k,2,0,0);if(n<14)setTimeout(()=>f(n+1),250);})(0);}
 function info(i){const d=D[i];sel=null;const src=d.st!=null?two('From the story: Stage '+d.st,'ストーリーの ステージ '+d.st+'から'):d.price?two('From the ticket shop','チケット こうかんじょから'):two('In the room from the start','さいしょから ある もの');
