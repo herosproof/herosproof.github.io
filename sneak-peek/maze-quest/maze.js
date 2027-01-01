@@ -332,11 +332,11 @@ function draw(){
 }
 /* the title: a little chase that never ends */
 let DF=null;const VW=160,VH=104,VY=38;/* the camera is close and runs along */function demo(){
-  if(!DF){W=11;H=7;A.land('forest');DF=paintField(['###########','###########','###########','###########','...........','###########','###########'].map(r=>[...r]),WORLDS[1]);}
+  if(!DF){W=11;H=7;A.land('forest');A.load('pals');DF=paintField(['###########','###########','###########','###########','...........','###########','###########'].map(r=>[...r]),WORLDS[1]);}
   if(cv.width!==VW*SS||cv.height!==VH*SS)sizeTo(VW,VH);const y=118,p=(clk*50)%800,fw=p<430,x=fw?p-40:350-(p-430),cam=Math.max(0,Math.min(W*T-VW,x-(fw?VW*.72:VW*.5)));g.save();g.scale(SS,SS);g.translate(-Math.round(cam*SS)/SS,-VY);g.imageSmoothingEnabled=false;g.drawImage(DF,0,0,W*T,H*T);const deco=(L)=>{for(const[i,x,y,w]of L){const s=A.PROPS.forest[i],h=Math.round(w*s[3]/s[2]),c=A.prop('forest',i,w,h);if(c){shade(x,y,w*.45);g.drawImage(c,x-(w>>1),y-h,w,h);}}};deco([[0,30,95,74],[3,236,95,68],[6,74,92,42],[7,194,92,40],[10,96,97,28],[11,168,97,28]]);
   const fr=(clk*8|0)%4,t=(clk*4|0)%2;
   if(fw){for(let i=0;i<10;i++)if(i*24+8>x+14)g.drawImage(GEM[1][0],i*24+8,y-17);if(x<232)g.drawImage(LAMP,242,y-18);}
-  [2,1,0].forEach(i=>{const k=[0,1,2][i],X=fw?x-52-i*46:x-50-i*46;shade(X,y,12);A.foe(g,k,fw?t:2,X,y-(calm?0:t),{flip:!fw,k:.95});});
+  [2,1,0].forEach(i=>{const k=[0,GOBLIN,FOG][i],X=fw?x-52-i*46:x-50-i*46;shade(X,y,12);A.foe(g,k,fw?t:2,X,y-(calm?0:t),{flip:!fw,k:k===FOG?.8:.95});});
   shade(x,y,9);if(!fw)glow(x,y-16,28);A.run(g,cfg.hero,fw?'right':'left',fr,x,y);if(!fw)g.drawImage(LAMP,x-24,y-28);deco([[12,22,163,34],[10,74,165,32],[4,132,166,54],[13,190,165,34],[11,240,164,32]]);g.restore();
 }
 /* the arrows take all the room the maze does not need: three wide columns, and on phones Finish sits in the empty corner */
