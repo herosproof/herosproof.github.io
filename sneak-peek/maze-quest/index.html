@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/sneak-peek/quest-kit/kit.css?v=2">
 <link rel="stylesheet" href="/sneak-peek/arcade-kit/arcade.css?v=9">
 <link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=4">
-<link rel="stylesheet" href="/sneak-peek/maze-quest/maze.css?v=10">
+<link rel="stylesheet" href="/sneak-peek/maze-quest/maze.css?v=11">
 </head>
 <body>
 <div id="app">
@@ -37,11 +37,11 @@
       <header class="lk-bar"><button class="lk-ib" data-go="back" aria-label="Back もどる"><svg viewBox="0 0 16 16" width="22" height="22" fill="#ffd96a"><path d="M11 2v12L3 8z"/></svg></button><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" data-snd="all" aria-label="Sound おと">🔊</button></header>
       <div id="picked"></div>
       <div id="qbox"><h2 class="lk-h">Questions<span class="jp">もんだい</span></h2><div class="lk-g four" id="levels"></div><p class="qwhat jp" id="qwhat"></p></div>
-      <div><h2 class="lk-h">Maze<span class="jp">メイロ</span></h2><div class="lk-g four" id="sizes"></div></div>
+      <div><h2 class="lk-h">Maze<span class="jp">めいろ</span></h2><div class="lk-g four" id="sizes"></div><p class="qwhat jp" id="mwhat"></p></div>
       <div id="lenbox"><h2 class="lk-h">Length<span class="jp" data-r="長(なが)さ"></span></h2><div class="lk-g two" id="lens"></div></div>
       <div><h2 class="lk-h">Hero<span class="jp">ヒーロー</span></h2><div class="lk-g two" id="heroes"></div></div>
-      <button class="lk-go" id="go">START<span class="jp">はじめる</span></button>
-      <p class="best"><span>Your best <b id="hi">0</b></span><span>Lumi <b id="lu">0</b></span></p>
+      <div id="gobar"><button class="lk-go" id="go">START<span class="jp">はじめる</span></button></div>
+      <p class="best"><span>Your best <b id="hi">0</b><span class="jp">さいこう きろく</span></span><span>Lumi’s score <b id="lu">0</b><span class="jp">ルミの スコア</span></span></p>
       <div class="lk-links"><button class="lk-link" id="howb">❓ How to play<span class="jp">あそびかた</span></button></div>
     </section>
     <section class="pg" id="p-coins" hidden>
@@ -71,7 +71,7 @@
 <script src="/sneak-peek/arcade-kit/art.js?v=21" data-need="foes lumi"></script>
 <script src="/sneak-peek/arcade-kit/chip.js?v=2"></script>
 <script src="/sneak-peek/arcade-kit/pix.js?v=8"></script>
-<script src="/sneak-peek/maze-quest/questions.js?v=7"></script>
-<script src="/sneak-peek/maze-quest/maze.js?v=26"></script>
+<script src="/sneak-peek/maze-quest/questions.js?v=8"></script>
+<script src="/sneak-peek/maze-quest/maze.js?v=27"></script>
 </body>
 </html>

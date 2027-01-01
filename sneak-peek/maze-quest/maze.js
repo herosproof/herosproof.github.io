@@ -9,8 +9,8 @@ const OPT={
  /* two choices: q = how hard the questions are, sp = the maze (size, guardians, hearts) */
  q:[['easy','Easy','かんたん'],['mid','Normal','ふつう'],['hard','Hard','むずかしい'],['oni','Extreme','鬼(おに)']],
  sp:[['easy','Small','小(ちい)さい'],['mid','Medium','ふつう'],['hard','Big','大(おお)きい'],['oni','Huge','でっかい']]};
-/* how many fogs (n) in each of the four worlds. SIZE below: the maze in rooms [across, down] */
-const TUNE={easy:{hero:4.9,fog:1.3,smart:.45,hearts:5,power:9,n:[1,1,2,2]},mid:{hero:5.7,fog:2.2,smart:.7,hearts:4,power:7,n:[1,2,2,3]},hard:{hero:6.7,fog:3.4,smart:.88,hearts:3,power:5.5,n:[2,2,3,3],up:.09},oni:{hero:7.8,fog:4.3,smart:.95,hearts:3,power:4.5,n:[3,3,4,4],up:.1}};
+/* Small has to be the kindest and Huge the hardest: a tight maze needs fewer guardians than a wide one. How many fogs (n) in each of the four worlds. SIZE below: the maze in rooms [across, down] */
+const TUNE={easy:{hero:4.9,fog:1.2,smart:.3,hearts:5,power:9,n:[1,1,1,2]},mid:{hero:5.7,fog:2.1,smart:.6,hearts:4,power:7,n:[1,2,2,2]},hard:{hero:6.7,fog:3.4,smart:.88,hearts:3,power:5.5,n:[2,2,3,3],up:.09},oni:{hero:7.8,fog:4.6,smart:.97,hearts:3,power:4.5,n:[4,5,5,6],up:.1}};
 /* Hard and Oni: the guardians get faster in every new world (up), but never as fast as the Hero */
 const pace=()=>1+Math.min(.45,G.wk*(G.S.up||0));
 /* the maze is always square: this many rooms across and down, the same in every world and every mode. More rooms = smaller paths */
@@ -142,14 +142,14 @@ function world(k){
   G.lamps=[];if(n)for(let i=G.fun?(W*H>300?4:W*H>120?3:2):W*H>300?3:W*H>150?2:1;i>0;i--){const L=shuffle([...G.gem]).filter(c=>!G.homes.includes(c)&&gap(c,G.start)>1&&G.rows[(c/W|0)+1][c%W]!=='#').sort((a,b)=>Math.min(6,...G.lamps.map(l=>gap(b,l.c)))-Math.min(6,...G.lamps.map(l=>gap(a,l.c))));if(L.length)G.lamps.push({c:L[0],t:0});}G.lamps.forEach(l=>G.gem.delete(l.c));
   G.chest=null;G.chestAt=9+Math.random()*6;G.age=0;sizeTo(W*T-CX*2,H*T-CB);
 }
-function place(){const h=G.hero={c:G.start,to:G.start,t:0,dir:'down',want:null,face:'down',path:[],inv:0,walk:0,ox:0,oy:0};G.fogs.forEach((f,i)=>Object.assign(f,{c:f.home,to:f.home,t:0,dir:'down',prev:-1,wait:1.2+i*1.5,cured:0,back:0,flip:false}));G.lumi=null;G.lumiAt=G.age+9+Math.random()*4;G.power=0;G.chain=0;G.held=null;return h;}
+function place(){const h=G.hero={c:G.start,to:G.start,t:0,dir:'down',want:null,face:'down',path:[],inv:0,walk:0,ox:0,oy:0};G.fogs.forEach((f,i)=>Object.assign(f,{c:f.home,to:f.home,t:0,dir:'down',prev:-1,wait:1.2+i*1.5,cured:0,back:0,flip:false}));G.lumi=null;G.lumiAt=G.age+9+Math.random()*4;G.power=0;G.chain=0;G.held=null;G.spot=null;return h;}
 const later=(ms,f)=>{const me=G;setTimeout(()=>{const go=()=>{if(G!==me)return;if(paused)return setTimeout(go,200);f();};go();},ms);};
 const boardClass=()=>'board'+(PICS()?' pics':' long')+(NAMES()?' named':'')+(cfg.lv==='gap'?' gap':'');
 const signs=L=>L.map((a,i)=>`<button class="sign" data-i="${i}" style="--c:${a.col||COL[i]}"${PICS()?' tabindex="-1"':''}><u>${a.l||'A'}</u>${a.ic?`<img src="${HPI.src(a.ic)}" alt="">`:''}${PICS()?(NAMES()?`<span>${HP.esc(a.t)}</span>`:''):`<span>${HP.esc(a.t)}</span>${cfg.lv==='gap'?'':'<em>🔊</em>'}`}</button>`).join('');
-/* keep room for the longest question of this mode, so the map never changes size from one question to the next */
+/* keep room for the longest question of this game, so the map never changes size from one question to the next */
 function reserve(){
-  const B=$('board');B.style.minHeight='';if(!G||G.fun||matchMedia('(min-width:760px) and (orientation:landscape)').matches)return;
-  const e=$('qe').textContent,h=$('signs').innerHTML,c=B.className,off=B.hidden,Q=PICS()?G.qs:bank().map(q=>({en:q[0],a:q.slice(2).map(a=>{const p=a.split(':');return p[1]?{ic:p[0],t:p[1]}:{t:a};})}));let m=0;B.hidden=false;B.className=boardClass();
+  const B=$('board');B.style.minHeight='';if(!G||G.fun||getComputedStyle($('game')).display==='grid')return;
+  const e=$('qe').textContent,h=$('signs').innerHTML,c=B.className,off=B.hidden,Q=G.qs;let m=0;B.hidden=false;B.className=boardClass();
   for(const q of Q){const a=[...q.a].sort((x,y)=>y.t.length-x.t.length);$('qe').textContent=q.en;$('signs').innerHTML=signs([a[0],a[2],a[1],a[3]]);m=Math.max(m,B.offsetHeight);}
   $('qe').textContent=e;$('signs').innerHTML=h;B.className=c;B.hidden=off;B.style.minHeight=m+'px';
 }
@@ -165,12 +165,12 @@ function round(){
    <div class="cq"><img src="${HP.lumi('happy')}" alt="Lumi"><div><b id="cb" class="${SHOWN(q).length<12?'xl':''}">${HP.esc(SHOWN(q))}</b><span class="jp" id="cj"${G.jp?'':' hidden'}>${ruby(q.jp)}</span></div></div>
    <div class="ct"><button class="rep" id="crep">🔊 Listen again<span class="jp">もういちど きく</span></button>${EARS()&&cfg.q==='oni'?'':`<button class="rep h" id="chint">💡<span class="jp">${EARS()?'ヒント':'日本語'}</span></button>`}</div>
    <div class="ca ${pic?'pic':''}${NAMES()?' named':''}">${G.gates.map((a,i)=>`<${pic?'div':'button'} class="an" data-i="${i}" style="--c:${a.col}"><u>${a.l}</u>${a.ic?`<img src="${HPI.src(a.ic)}" alt="${pic?a.l:''}">`:''}${pic?(NAMES()?`<span>${HP.esc(a.t)}</span>`:''):`<span>${HP.esc(a.t)}</span>${cfg.lv==='gap'?'':'<em>🔊</em>'}`}</${pic?'div':'button'}>`).join('')}</div>
-   ${pic||cfg.lv==='gap'?'':`<div class="tipx">${ruby('こたえも タップすると 音(おと)が きけるよ')}</div>`}<button class="go" id="cgo">GO!<span class="jp">メイロへ！</span></button>`;
-  $('card').hidden=false;$('card').scrollTop=0;fit();$('cgo').focus({preventScroll:true});Pix.duck(true);later(calm?100:450,()=>{if(G.mode==='card')G.q.say();});
+   ${pic||cfg.lv==='gap'?'':`<div class="tipx">${ruby('こたえも タップすると 音(おと)が きけるよ')}</div>`}<button class="go" id="cgo">GO!<span class="jp">めいろへ！</span></button>`;
+  $('card').hidden=false;document.body.classList.add('reading');$('card').scrollTop=0;fit();$('cgo').focus({preventScroll:true});Pix.duck(true);later(calm?100:450,()=>{if(G.mode==='card')G.q.say();});
 }
 $('card').addEventListener('click',e=>{if(!G||G.mode!=='card')return;const b=e.target.closest('button');if(!b)return;if(b.id==='crep')G.q.say();else if(b.id==='chint'){G.jp=!G.jp;$('cj').hidden=!G.jp;if(EARS()){$('cb').textContent=G.jp?G.q.en:'Listen!';$('cb').className=$('cb').textContent.length<12?'xl':'';}Pix.sfx.tap();}else if(b.id==='cgo'){Q.hush();$('card').hidden=true;Pix.duck(false);Pix.sfx.tap();showStart();}else if(b.dataset.i&&cfg.lv!=='gap')G.gates[+b.dataset.i].say();});
 /* spotlight on the Hero, so everyone knows where they begin */
-function showStart(){G.mode='show';G.showAt=clk;hud();Pix.sfx.stage();msg('START HERE!','ここから スタート！','tp');later(calm?900:1500,()=>{if(G.mode==='show'){G.mode='wait';msg('MOVE!','うごいてね！','tp');}});}
+function showStart(){document.body.classList.remove('reading');G.mode='show';G.showAt=clk;hud();Pix.sfx.stage();msg('START HERE!','ここから スタート！','tp');later(calm?900:1500,()=>{if(G.mode==='show'){G.mode='wait';msg('MOVE!','うごいてね！','tp');}});}
 function msg(en,jp,cls){const m=$('msg');m.hidden=!en;m.className='msg '+(cls||'');if(en)m.innerHTML=`<b>${en}</b><span class="jp">${ruby(jp)}</span>`;
   if(en&&cls==='tp'&&G){const up=(G.start/W|0)>H/2-1;m.style.top=up?'6%':'auto';m.style.bottom=up?'auto':'5%';}else m.style.top=m.style.bottom='';}
 function banner(en,jp){msg(en,jp,'mid');}
@@ -261,7 +261,8 @@ function land(){
 }
 function hurt(){G.hearts--;const h=G.hero;h.inv=2.4;G.power=0;hud();if(G.hearts<=0){G.mode='end';Pix.stopMusic();later(500,()=>Pix.sfx.over());G.sad=clk;cheer();later(2900,()=>over(false));return true;}G.hurtAt=clk;G.freeze=.7;return false;}
 /* Lumi comes to stand beside the Hero, on the roomier side */
-function cheer(){const h=G.hero,[x,y]=pos(h),n=h.t>.5?h.to:h.c,s=x<W*T/2?1:-1,free=k=>!wall(n+k);G.pal={x:x+32*(free(s)||!free(-s)?s:-s),y:y+1,at:clk+.12};G.lumi=null;}
+function cheer(){const h=G.hero,[x,y]=pos(h),n=h.t>.5?h.to:h.c,s=x<W*T/2?1:-1,free=k=>!wall(n+k),gt=!G.fun&&G.mode==='open',Y=Math.max(y,50);G.spot=null;
+  if(gt){const X=(n%W)*T+41*s;G.spot={x:X,y:Y,x0:x,y0:y,at:clk};G.pal={x:X+34*s,y:Y+1,at:clk+.12};}else{G.pal={x:x+32*(free(s)||!free(-s)?s:-s),y:Y+1,at:clk+.12};if(Y!==y)G.spot={x,y:Y,x0:x,y0:y,at:clk};}G.lumi=null;}
 /* which picture of a jump for joy, and how high: one leap, then the pose, then again */
 const joy=a=>{if(a<0)return[0,0];const t=a%1.5;return calm?[3,0]:t<.14?[0,0]:t<.28?[1,3]:t<.52?[2,8-Math.abs(t-.4)*20]:t<.62?[1,2]:[3,0];},sad=a=>[4+(a<.45?0:a<.85?1:a<1.5?2:3),0];
 /* caught: back to the start circle, and nothing moves until the player does */
@@ -306,12 +307,12 @@ function draw(){
   for(const l of G.lamps)if(l.t<=0){const x=l.c%W*T,y=(l.c/W|0)*T+TOP;g.globalAlpha=.28+.14*Math.sin(clk*6);g.fillStyle='#ffe07a';g.beginPath();g.arc(x+12,y+12,15,0,7);g.fill();g.globalAlpha=1;g.drawImage(LAMP,x+5,y+3+Math.round(Math.sin(clk*4)));}
   if(G.chest&&(G.chest.t>2.5||clk*8%2<1))g.drawImage(CHEST,G.chest.c%W*T+2,(G.chest.c/W|0)*T+4+TOP-Math.abs(Math.round(Math.sin(clk*5)*2)));
   const Q2=[],[hx,hy]=pos(h),lit=G.mode==='show'||G.mode==='wait'||G.mode==='card'||G.mode==='intro';
-  const man=()=>{const fr=h.walk?(h.walk|0)%4:0,X=hx+12+h.ox*T,Y=hy+22+h.oy*T,ow=clk-(G.hurtAt||-9),ps=G.mode==='open'?joy(clk-G.cheer):G.mode==='end'&&G.sad?sad(clk-G.sad):ow<(G.mode==='hit'?1.1:.7)?[ow<.5?4:5,0]:null;if(ps){shade(X,Y,9);A.pose(g,cfg.hero,ps[0],X,Y-ps[1]);return;}if(h.inv>0&&G.mode==='run'&&clk*12%2<1)return;shade(X,Y,9);
+  const man=()=>{const fr=h.walk?(h.walk|0)%4:0,sp=G.spot,u=sp?Math.min(1,(clk-sp.at)/.22):0,X=(sp?sp.x0+(sp.x-sp.x0)*u:hx+h.ox*T)+12,Y=(sp?sp.y0+(sp.y-sp.y0)*u:hy+h.oy*T)+22,ow=clk-(G.hurtAt||-9),ps=G.mode==='open'?joy(clk-G.cheer):G.mode==='end'&&G.sad?sad(clk-G.sad):ow<(G.mode==='hit'?1.1:.7)?[ow<.5?4:5,0]:null;if(ps){shade(X,Y,9);A.pose(g,cfg.hero,ps[0],X,Y-ps[1]);return;}if(h.inv>0&&G.mode==='run'&&clk*12%2<1)return;shade(X,Y,9);
     if(G.power)glow(X,Y-16,26+Math.sin(clk*10));(h.walk?A.run:A.person)(g,cfg.hero,h.face,fr,X,Y);if(G.power)g.drawImage(LAMP,Math.round(X+(h.face==='left'?-20:7)),Math.round(Y-27),14,17);};
   /* shards are drawn after any scenery that reaches over them, so none can hide. The last few glow and get an arrow */
   if(G.front!==G.props){G.front=G.props;G.fy={};for(let c=0;c<W*H;c++){const x=c%W*T+12,y=(c/W|0)*T+12;let f=y-12;for(const p of G.props)if(Math.abs(p.x-x)<p.w/2+6&&p.y>y-7&&p.y-p.h<y+8)f=Math.max(f,p.y-21.9);G.fy[c]=f;}}
   const few=G.fun&&G.gem.size<=6&&G.mode==='run';for(const c of G.gem){const x=c%W,y=c/W|0;Q2.push({y:G.fy[c]-.02,d(){const X=x*T+12,Y=y*T+12+TOP;g.imageSmoothingEnabled=false;if(few){const u=calm?.5:(clk*1.2+x*.1)%1;g.strokeStyle=G.wd.gem[0];g.lineWidth=2;g.globalAlpha=1-u*.8;g.beginPath();g.arc(X,Y,8+u*8,0,7);g.stroke();g.globalAlpha=1;const b=calm?0:Math.round(Math.abs(Math.sin(clk*5))*3);for(const[o,k]of[[1,K],[0,'#fff']])for(let i=0;i<4;i++)px(X-4+i-o,Y-17+i-b-o,8-i*2+o*2,1+o*2,k);}g.drawImage(GEM[G.wk%4][(tw+x+y)%7===0?1:0],X-6,Y-7);}});}
-  Q2.push({y:hy,d:man});for(const p of G.props)Q2.push({y:p.y-22,d(){const c=A.prop(G.wd.id,p.i,p.w,p.h);if(c)g.drawImage(c,Math.round(p.x-p.w/2),p.y-p.h,p.w,p.h);}});
+  Q2.push({y:G.spot?G.spot.y+40:hy,d:man});for(const p of G.props)Q2.push({y:p.y-22,d(){const c=A.prop(G.wd.id,p.i,p.w,p.h);if(c)g.drawImage(c,Math.round(p.x-p.w/2),p.y-p.h,p.w,p.h);}});
   G.fogs.forEach((f,i)=>Q2.push({y:pos(f)[1]-.1,d(){const[x,y]=pos(f),X=x+12,Y=y+22,st=(clk*4+i|0)%2;if((G.mode==='end'||G.mode==='open')&&Math.hypot(x-hx,y-hy)<44)return;if(f.cured>0){const a=clk-f.at;if(a>1)return;g.globalAlpha=Math.min(1,(1-a)*2);A.foe(g,f.who,3,X,Y-(calm?0:a*16),{flip:f.flip});g.globalAlpha=1;return;}shade(X,Y,11);
     if(G.power){const end=G.power<2&&!calm?Math.sin(clk*38)*.9:0;A.nap(g,f.who,calm?0:(clk*1.3+i|0)%2,X+end,Y,{flip:f.flip});if(G.power>=2)for(let z=0;z<2;z++){const u=calm?.4+z*.3:(clk*.55+z*.5+i*.3)%1;g.globalAlpha=Math.min(1,(1-u)*2.5);zed(Math.round(X+8+u*9),Math.round(Y-24-u*18),4+Math.round(u*3));g.globalAlpha=1;}return;}
     if(f.wait>0&&G.mode==='run')g.globalAlpha=.65;if(G.mode==='end'||G.mode==='open')g.globalAlpha=.3;A.foe(g,f.who,st,X,Y-(calm?0:st),{flip:f.flip});g.globalAlpha=1;}}));
@@ -334,8 +335,16 @@ let DF=null;const VW=160,VH=104,VY=38;/* the camera is close and runs along */fu
   [2,1,0].forEach(i=>{const k=[0,1,2][i],X=fw?x-52-i*46:x-50-i*46;shade(X,y,12);A.foe(g,k,fw?t:2,X,y-(calm?0:t),{flip:!fw,k:.95});});
   shade(x,y,9);if(!fw)glow(x,y-16,28);A.run(g,cfg.hero,fw?'right':'left',fr,x,y);if(!fw)g.drawImage(LAMP,x-24,y-28);deco([[12,22,163,34],[10,74,165,32],[4,132,166,54],[13,190,165,34],[11,240,164,32]]);g.restore();
 }
+/* the arrows take all the room the maze does not need: three wide columns, and on phones Finish sits in the empty corner */
+const pad=$('pad');
+function padFit(){
+  if(!G||getComputedStyle(pad).display==='none')return;const gm=$('game'),B=gm.getBoundingClientRect(),side=getComputedStyle(gm).display==='grid',bd=$('board'),hud=$('hud').offsetHeight;let w,h;
+  if(side){const tp=$('quit').parentNode.getBoundingClientRect(),bb=bd.getBoundingClientRect(),t=G.fun||bb.left>tp.right?tp.bottom:bb.bottom;w=Math.min(tp.width,440);h=Math.min(w*.85,B.bottom-t-16);}
+  else{const S=$('stage').offsetHeight+pad.offsetHeight,full=Math.min(B.width-14,820)*1.03+hud+24;h=Math.max(Math.min(190,Math.max(104,S*.28)),Math.min(300,S-full));w=Math.max(180,Math.min(B.width-2,h*2.6,460));}
+  h=Math.round(Math.max(96,h));w=Math.round(w);const q=document.body.style;q.setProperty('--pw',w+'px');q.setProperty('--ph',h+'px');document.body.classList.toggle('slim',h<190);
+}
 function fit(){
-  const host=G?$('stage'):$('tstage'),r=host.getBoundingClientRect(),hh=G?$('hud').offsetHeight:0,w=G?W*T-CX*2:VW,h=G?H*T-CB:VH,k=G?1.03:h/w,cw=Math.floor(Math.min(r.width-14,(r.height-14-hh)/k,G?820:800)),s=Math.max(.6,cw/w);cv.style.width=Math.floor(w*s)+'px';cv.style.height=Math.floor(w*s*k)+'px';const n=Math.max(2,Math.min(6,Math.ceil(s*(devicePixelRatio||1)-.15)));if(n!==SS){SS=n;if(now_[0])sizeTo(...now_);}
+  padFit();const host=G?$('stage'):$('tstage'),r=host.getBoundingClientRect(),hh=G?$('hud').offsetHeight:0,w=G?W*T-CX*2:VW,h=G?H*T-CB:VH,k=G?1.03:h/w,cw=Math.floor(Math.min(r.width-14,(r.height-14-hh)/k,G?820:800)),s=Math.max(.6,cw/w);cv.style.width=Math.floor(w*s)+'px';cv.style.height=Math.floor(w*s*k)+'px';const n=Math.max(2,Math.min(6,Math.ceil(s*(devicePixelRatio||1)-.15)));if(n!==SS){SS=n;if(now_[0])sizeTo(...now_);}
 }
 addEventListener('resize',()=>{reserve();fit();setTimeout(()=>{reserve();fit();},250);});if(document.fonts)document.fonts.ready.then(()=>{if(G){reserve();fit();}});
 let last=0;let mel=null;function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(document.hidden)return;
@@ -345,14 +354,14 @@ let last=0;let mel=null;function frame(t){requestAnimationFrame(frame);const dt=
 /* early = the player pressed Finish */
 function over(won,early){
   const at=G.i;G.mode='end';Pix.stopMusic();msg();if(won){G.score+=G.hearts*200;Pix.sfx.win();}const sc=Math.round(G.score),hi=store.get(bestKey(),0),nb=sc>hi;if(nb)store.set(bestKey(),sc);
-  document.body.classList.remove('playing');$('game').hidden=true;const E=$('res');if(early&&!G.fun)HPF.earn(at||.5,G.n);else HPW.earn(Math.ceil((won?10:5)*G.n/8));if(window.HPA&&!G.fun)HPA.game('maze',{won,early,clean:!G.miss.length,gold:won&&cfg.q==='oni'&&cfg.sp==='oni'},$('res'));const hw=early&&HPF.words(at);E.hidden=false;const L=(G.miss.length?G.miss:G.done).slice(0,8);
-  E.innerHTML=`<img class="lm" src="${HP.lumi(won||early?'laugh':'happy')}" alt="Lumi"><h2>${won?'You made it!':early?hw.en:'Good try!'}</h2><span class="jp">${ruby(early?hw.jp+' また あそぼうね！':won?'ぜんぶの 門(もん)を とおったよ！':'よく がんばったね！ もういちど いってみよう！')}</span><div class="big">${sc.toLocaleString()}</div>${nb?'<div class="nb">New best! さいこうきろく！</div>':`<span class="jp">Best さいこう ${hi.toLocaleString()}</span>`}<b>${sc>GOAL()?"You beat Lumi's score!":"Lumi's score: "+GOAL().toLocaleString()}</b>
-   <div class="row"><button class="lk-go" id="again">AGAIN${HPW.ON&&cfg.lv==='fun'?`<img class="cn1" src="${HPI.src('coin1')}" alt="1 coin">`:''}<span class="jp">もういちど</span></button><button class="lk-go fun" id="menu">MENU<span class="jp">メニュー</span></button></div>${L.length?`<b>${G.miss.length?'Look at these again':'Your answers'}<span class="jp">${ruby('タップで 音(おと)')}</span></b><div class="rl">${L.map((q,i)=>`<button data-i="${i}">${q.a[0].ic?`<img src="${HPI.src(q.a[0].ic)}" alt="" width="34">`:''}<span>${HP.esc(q.en)}${PICS()?'':` <em>${HP.esc(q.a[0].t)}</em>`}<span class="jp">${ruby(q.jp)}</span></span>🔊</button>`).join('')}</div>`:''}`;
+  document.body.classList.remove('playing');$('game').hidden=true;const E=$('res');/* tickets: 10 for all 8 questions; out of hearts 5 or more, by how far it went; stopping early never brings more than that */if(early&&!G.fun)HPW.earn(Math.max(1,Math.ceil(at*9/8)));else HPW.earn(won?Math.ceil(10*G.n/8):G.fun?5:Math.max(Math.ceil(5*G.n/8),Math.ceil(at*9/8)));if(window.HPA&&!G.fun)HPA.game('maze',{won,early,clean:!G.miss.length,gold:won&&cfg.q==='oni'&&cfg.sp==='oni'},$('res'));const hw=early&&HPF.words(at);E.hidden=false;const L=(G.miss.length?G.miss:G.done).slice(0,8);
+  E.innerHTML=`<img class="lm" src="${HP.lumi(won||early?'laugh':'happy')}" alt="Lumi"><h2>${won?'You made it!':early?hw.en:'Good try!'}</h2><span class="jp">${ruby(early?hw.jp+' また あそぼうね！':won?'ぜんぶの 門(もん)を とおったよ！':'よく がんばったね！ もういちど いってみよう！')}</span><div class="big">${sc.toLocaleString()}</div>${nb?'<div class="nb">New best! さいこうきろく！</div>':`<span class="jp">Best さいこう ${hi.toLocaleString()}</span>`}<b>${sc>GOAL()?"You beat Lumi's score!":"Lumi's score: "+GOAL().toLocaleString()}<span class="jp">${sc>GOAL()?'ルミの スコアに かったよ！':'ルミの スコアを めざそう！'}</span></b>
+   <div class="row"><button class="lk-go" id="again">AGAIN${HPW.ON&&cfg.lv==='fun'?`<img class="cn1" src="${HPI.src('coin1')}" alt="1 coin">`:''}<span class="jp">もういちど</span></button><button class="lk-go fun" id="menu">MENU<span class="jp">メニュー</span></button></div>${L.length?`<b>${G.miss.length?'Look at these again':'Your answers'}<span class="jp">${ruby((G.miss.length?'もういちど 見(み)てみよう':'きみの 答(こた)え')+' ・ タップで 音(おと)')}</span></b><div class="rl">${L.map((q,i)=>`<button data-i="${i}">${q.a[0].ic?`<img src="${HPI.src(q.a[0].ic)}" alt="" width="34">`:''}<span>${HP.esc(q.en)}${PICS()?'':` <em>${HP.esc(q.a[0].t)}</em>`}<span class="jp">${ruby(q.jp)}</span></span>🔊</button>`).join('')}</div>`:''}`;
   setTimeout(()=>{if(!E.hidden)Pix.tune('dash');},won?1500:300);
   E.onclick=e=>{const b=e.target.closest('.rl button');if(b){const q=L[+b.dataset.i];q.say();if(!PICS())setTimeout(()=>{if(!E.hidden)q.a[0].say();},900+q.en.length*62);}};$('again').onclick=()=>{Pix.sfx.tap();play();};$('menu').onclick=()=>{Pix.sfx.tap();menu();};E.scrollTop=0;
 }
 /* the start pages: welcome → quest → level and Hero */
-const LV={easy:['🌱','lk-easy'],mid:['⚔️','lk-normal'],hard:['🔥','lk-hard'],oni:['💀','lk-ext']},QI={words:'word',listen:'listen',which:'think',where:'map',talk:'speak',gap:'pencil',fun:'playinggames'},FROM={words:'小学生(しょうがくせい)から',listen:'小学生(しょうがくせい)から',which:'小(しょう)6から',where:'中学生(ちゅうがくせい)から',talk:'中学生(ちゅうがくせい)から',gap:'中学生(ちゅうがくせい)から'};
+const LV={easy:['🌱','lk-easy'],mid:['⚔️','lk-normal'],hard:['🔥','lk-hard'],oni:['💀','lk-ext']},QI={words:'word',listen:'listen',which:'think',where:'map',talk:'speak',gap:'pencil',fun:'playinggames'},FROM={words:'小学生(しょうがくせい)から',listen:'小学生(しょうがくせい)から',which:'6年生(ねんせい)から',where:'中学生(ちゅうがくせい)から',talk:'中学生(ちゅうがくせい)から',gap:'中学生(ちゅうがくせい)から'};
 let pgNow='home',pgBack='home';
 /* a tiny picture of a real maze of each size */
 const MINI={},mini=k=>{if(!MINI[k]){const n=SIZE[k],w=W,h=H,r=make(n,n),c=document.createElement('canvas'),x=c.getContext('2d'),m=r.length,z=Math.round(168/m);c.width=c.height=m*z;x.fillStyle='#4f7a3a';x.fillRect(0,0,m*z,m*z);x.fillStyle='#f3dfa6';r.forEach((l,j)=>[...l].forEach((q,i)=>{if(q!=='#')x.fillRect(i*z,j*z,z,z);}));MINI[k]=c.toDataURL();if(w){W=w;H=h;}}return `<img class="mini" src="${MINI[k]}" alt="">`;};
@@ -361,16 +370,18 @@ const WHAT=()=>{const e=cfg.q,v=cfg.lv;if(v==='fun')return'';if(v==='gap')return
   if(PICS())return{easy:'絵(え)に 名前(なまえ)が ついているよ',mid:'絵(え)だけで えらぼう',hard:'もじは 出(で)ないよ。よく 聞(き)いて！',oni:(v==='words'?'むずかしい ことば。':'')+'もじも ヒントも なし！'}[e];
   if(v==='talk')return{easy:'日本語(にほんご)つき',mid:'英語(えいご)だけ',hard:'むずかしい へんじも 出(で)るよ',oni:'むずかしい へんじ。しつもんは 聞(き)くだけ！'}[e];
   return{easy:'日本語(にほんご)つき',mid:'英語(えいご)だけ',hard:'しつもんは 聞(き)くだけ',oni:'聞(き)くだけ。ヒントも なし！'}[e];};
+/* and one line about the maze */
+const SAYS=()=>{const f=cfg.lv==='fun',h=n=>f?'':`ハート ${n}つ ・ `;return h(TUNE[cfg.sp].hearts)+{easy:'みちが 短(みじか)くて、ゆっくり',mid:'ちょうど いい はやさ',hard:'広(ひろ)くて はやい！',oni:'いちばん 広(ひろ)くて、いちばん はやい！'}[cfg.sp];};
 function page(n){if(n==='coins')pgBack=pgNow==='coins'?pgBack:pgNow;pgNow=n;for(const k of['home','quest','level','coins'])$('p-'+k).hidden=k!==n;opts();if(n==='home')fit();$('p-'+n).scrollTop=0;}
 function back(){Pix.sfx.tap();page(pgNow==='coins'?pgBack:pgNow==='level'&&cfg.lv!=='fun'?'quest':'home');}
-function menu(){const was=G;G=null;hs=hh='';paused=false;Q.hush();Pix.stopMusic();Pix.duck(false);if(was)Pix.tune('dash');document.body.classList.remove('playing','fun');msg();document.querySelectorAll('.pop').forEach(p=>p.remove());['game','res','card'].forEach(i=>$(i).hidden=true);$('title').hidden=false;$('logo').hidden=false;$('hud').hidden=true;$('tstage').append($('crt'));W=11;H=7;page('home');}
+function menu(){const was=G;G=null;hs=hh='';paused=false;Q.hush();Pix.stopMusic();Pix.duck(false);if(was)Pix.tune('dash');document.body.classList.remove('playing','fun','reading','paused');msg();document.querySelectorAll('.pop').forEach(p=>p.remove());['game','res','card'].forEach(i=>$(i).hidden=true);$('title').hidden=false;$('logo').hidden=false;$('hud').hidden=true;$('tstage').append($('crt'));W=11;H=7;page('home');}
 const card=(k,v,on,c,h)=>`<button type="button" class="lk-c ${c}" data-k="${k}" data-v="${v}"${on==null?'':` aria-pressed="${on}"`}>${h}</button>`,named=o=>`${o[1]}<span class="jp">${ruby(o[2])}</span>`,
  qrow=(o,pill)=>`<img src="${HPI.src(QI[o[0]])}" alt=""><div>${named(o)}</div><span class="lk-pill">${pill}</span>`;
 function opts(){
   $('quests').innerHTML=OPT.lv.filter(o=>o[0]!=='fun').map(o=>card('lv',o[0],null,'lk-row',qrow(o,ruby(FROM[o[0]])))).join('');
   const o=OPT.lv.find(o=>o[0]===cfg.lv);$('picked').innerHTML=card('back','',null,'lk-row',qrow(o,cfg.lv==='fun'&&HPW.ON?`<img src="${HPI.src('coin1')}" alt="coin">1`:'かえる'));
   $('levels').innerHTML=OPT.q.map(o=>card('q',o[0],o[0]===cfg.q,'lk-lv '+LV[o[0]][1],`<i>${LV[o[0]][0]}</i>${named(o)}`)).join('');$('qbox').hidden=cfg.lv==='fun';
-  $('sizes').innerHTML=OPT.sp.map(o=>card('sp',o[0],o[0]===cfg.sp,'lk-lv '+LV[o[0]][1],`<i>${mini(o[0])}</i>${named(o)}`)).join('');$('qwhat').innerHTML=ruby(WHAT());
+  $('sizes').innerHTML=OPT.sp.map(o=>card('sp',o[0],o[0]===cfg.sp,'lk-lv '+LV[o[0]][1],`<i>${mini(o[0])}</i>${named(o)}`)).join('');$('qwhat').innerHTML=ruby(WHAT());$('mwhat').innerHTML=ruby(SAYS());
   $('lens').innerHTML=OPT.n.map(o=>card('n',o[0],o[0]===cfg.n,'lk-len',named(o))).join('');$('lenbox').hidden=cfg.lv==='fun';
   $('heroes').innerHTML=OPT.hero.map(o=>card('hero',o[0],o[0]===cfg.hero,'hero',`<canvas class="spr" width="132" height="132"></canvas><div>${named(o)}</div>`)).join('');A.ready(()=>document.querySelectorAll('#heroes [data-v]').forEach(b=>{const x=b.querySelector('canvas').getContext('2d');x.setTransform(3,0,0,3,0,0);x.clearRect(0,0,44,44);x.imageSmoothingQuality='high';A.person(x,b.dataset.v,'down',0,22,43);if(window.HPHero)b.querySelector('div').firstChild.data=HPHero.name(b.dataset.v);}));
   $('hi').textContent=store.get(bestKey(),0).toLocaleString();$('lu').textContent=GOAL().toLocaleString();$('dcoin').textContent=HPW.daily()?'+1':'つかったよ';HPW.paint();(store.set('hp-hero',cfg.hero),store.set('hp-maze-cfg',cfg));}
@@ -386,8 +397,8 @@ $('funb').onclick=()=>{Pix.sfx.tap();cfg.lv='fun';page('level');};
 function play(){if(cfg.lv==='fun'&&!HPW.spend(1)){Pix.sfx.tap();if($('title').hidden)menu();page('coins');return;}begin();}
 $('go').onclick=play;$('quit').onclick=()=>setPause(true);
 /* stop now and keep the score. Nothing won yet: straight to the menu */
-function finish(){if(!G||G.mode==='end')return;paused=false;$('pause').hidden=true;$('card').hidden=true;Pix.duck(false);if(G.score<1&&!G.i)return menu();over(false,true);}
-function setPause(on){if(!G||G.mode==='end')return;paused=on;$('pause').hidden=!on;if(on){Q.hush();$('resume').focus();}Pix.duck(!on&&G.mode==='card');}
+function finish(){if(!G||G.mode==='end')return;document.body.classList.remove('reading','paused');paused=false;$('pause').hidden=true;$('card').hidden=true;Pix.duck(false);if(G.score<1&&!G.i)return menu();over(false,true);}
+function setPause(on){if(!G||G.mode==='end')return;paused=on;$('pause').hidden=!on;document.body.classList.toggle('paused',on);if(on){Q.hush();$('resume').focus();}Pix.duck(!on&&G.mode==='card');}
 $('resume').onclick=()=>setPause(false);$('leave').onclick=()=>{setPause(false);finish();};$('fin').onclick=()=>{if(!G||G.mode==='end')return;setPause(true);$('pause').hidden=true;HPF.ask(finish,()=>setPause(false));};document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.mode!=='card'&&!HPF.open)setPause(true);});
 function snds(){document.querySelectorAll('[data-snd]').forEach(b=>{const k=b.dataset.snd,on=k==='all'?HP.snd.sfx||HP.snd.music:HP.snd[k];b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on);if(k==='all')b.textContent=on?'🔊':'🔇';});}
 document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>{const k=b.dataset.snd;if(k==='all'){const on=!(HP.snd.sfx||HP.snd.music);HP.snd.sfx=HP.snd.voice=HP.snd.music=on;}else{HP.snd[k]=!HP.snd[k];if(k==='sfx')HP.snd.voice=HP.snd.sfx;}store.set('hp-kit-sound',HP.snd);snds();Pix.refresh();Pix.sfx.tap();});snds();
@@ -397,7 +408,7 @@ const KEY={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'
 const down=[];addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='p')return setPause(!paused);const d=KEY[e.key];if(!d||!G||paused||G.mode==='card'||G.mode==='end')return;e.preventDefault();if(!e.repeat){if(!down.includes(d))down.push(d);G.held=d;steer(d);}});addEventListener('keyup',e=>{const d=KEY[e.key],i=down.indexOf(d);if(i>=0)down.splice(i,1);if(G&&d===G.held){G.held=down[down.length-1]||null;if(G.held)steer(G.held);}});
 /* one thumb stick for the arrow pad and the maze: after the first touch, a small slide in any direction turns the Hero,
    wherever the thumb is. The centre follows the thumb, so a turn never needs a long reach */
-const pad=$('pad'),st=$('stage'),SLIDE=9;let sk=null;
+const st=$('stage'),SLIDE=9;let sk=null;
 const lamp=d=>pad.querySelectorAll('i').forEach(i=>i.classList.toggle('on',!!d&&i.classList.contains(d))),
  turn=d=>{sk.d=d;if(G)G.held=d;steer(d);lamp(d);},
  slide=e=>{if(!sk||sk.id!==e.pointerId)return;const x=e.clientX-sk.x,y=e.clientY-sk.y,a=Math.abs(x),b=Math.abs(y),n=Math.hypot(x,y);if(n<(sk.pad||sk.d?SLIDE:13))return;
@@ -405,7 +416,7 @@ const lamp=d=>pad.querySelectorAll('i').forEach(i=>i.classList.toggle('on',!!d&&
   sk.x=e.clientX-x/n*SLIDE;sk.y=e.clientY-y/n*SLIDE;},
  lift=e=>{if(!sk||sk.id!==e.pointerId)return;sk=null;if(G)G.held=null;lamp();};
 pad.addEventListener('pointerdown',e=>{e.preventDefault();try{pad.setPointerCapture(e.pointerId);}catch(_){}sk={id:e.pointerId,x:e.clientX,y:e.clientY,d:null,pad:1};
- const r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=(e.clientY-r.top-r.height/2)*r.width/r.height;if(Math.hypot(x,y)>10)turn(Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up'));});
+ const r=pad.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;if(Math.abs(x)>.165||Math.abs(y)>.04)turn(Math.abs(x)>.165?(x>0?'right':'left'):(y>0?'down':'up'));});
 st.addEventListener('pointerdown',e=>{sk={id:e.pointerId,x:e.clientX,y:e.clientY,d:null};try{st.setPointerCapture(e.pointerId);}catch(_){}});
 for(const el of[pad,st]){el.addEventListener('pointermove',slide);el.addEventListener('pointercancel',lift);}
 pad.addEventListener('pointerup',lift);
@@ -414,10 +425,10 @@ document.addEventListener('contextmenu',e=>{if(document.body.classList.contains(
 menu();if(HPW.ON&&location.hash==='#coins')page('coins');requestAnimationFrame(frame);
 /* music needs a first touch */addEventListener('pointerup',()=>{if(!G&&!$('title').hidden)Pix.tune('dash');},{once:true});
 /* what everything does */
-function how(on){const E=$('how');E.hidden=!on;if(!on)return;const row=(id,en,tag,txt,jp)=>`<li><i>${id==='lumi'?`<img src="${HP.lumi('laugh')}" alt="">`:`<canvas data-p="${id}" width="132" height="132"></canvas>`}</i><div><b>${en}</b>${tag?`<em>${tag}</em>`:''}<p>${txt}</p><span class="jp">${ruby(jp)}</span></div></li>`;
-  E.innerHTML=`<div class="cn">How to play<span class="jp">あそびかた</span></div><p class="h1st">Listen to the question. Run to the right answer!<span class="jp">${ruby('しつもんを 聞(き)いて、正(ただ)しい 答(こた)えまで 走(はし)ろう！')}</span></p><ul>${row('gem','Crystal shards','','10 points each. Take them all for 300 more!','1つ 10点(てん)。ぜんぶ とると ＋300点(てん)！')}${row('lamp','Magic lantern','','Everyone falls asleep! Touch a sleeper: 200 points, and it disappears for a while.','みんな ねむるよ！ ねている あいてに さわると ＋200点(てん)。しばらく きえるよ。')}${row('chest','Treasure chest','','Just for fun: 500 points. With questions: one heart back, or 300 points if your hearts are full.','「Just for fun」は 500点(てん)。もんだいの ときは ハートが 1つ もどるよ。')}${row('safe','Safe corners','Just for fun','Nobody can catch you here, and everyone turns back. The side you came in by then locks for 5 seconds.','ここは あんぜん！ みんな もどって いくよ。入(はい)った がわは 5秒(びょう) しまるよ。')}${row('lumi','Lumi','Just for fun','They chase her, not you! Bump into her for a heart (up to 5), then 500 points.','みんなが ルミを おいかけるよ。ルミに ぶつかると ハート ＋1（5つまで）！')}</ul><button class="go" id="hok">OK!</button>`;
-  E.querySelectorAll('canvas').forEach(c=>{const x=c.getContext('2d'),p=c.dataset.p;x.imageSmoothingEnabled=false;const im={gem:GEM[1][1],lamp:LAMP,chest:CHEST}[p],k=p==='gem'?10:6;if(p==='safe'){x.fillStyle='#40242a';x.fillRect(0,44,132,46);x.fillStyle='#2fa35a';x.fillRect(4,48,124,38);x.font="700 36px Fredoka,sans-serif";x.textAlign='center';x.fillStyle='#fff';x.fillText('SAFE',68,82);}else if(p==='lamp')A.ready(()=>{x.imageSmoothingEnabled=true;A.nap(x,4,0,58,124,{k:2.3});x.imageSmoothingEnabled=false;x.drawImage(im,84,2,48,58);});else x.drawImage(im,66-im.width*k/2,66-im.height*k/2,im.width*k,im.height*k);});
+function how(on){const E=$('how');E.hidden=!on;if(!on)return;const row=(id,en,tag,txt,jp)=>`<li><i>${id==='lumi'?`<img src="${HP.lumi('laugh')}" alt="">`:id==='heart'?'<img src="/sneak-peek/icons/ui/heart_red.webp" alt="">':`<canvas data-p="${id}" width="132" height="132"></canvas>`}</i><div><b>${en}</b>${tag?`<em>${tag}</em>`:''}<p>${txt}</p><span class="jp">${ruby(jp)}</span></div></li>`;
+  E.innerHTML=`<div class="cn">How to play<span class="jp">あそびかた</span></div><p class="h1st">Listen to the question. Run to the right answer!<span class="jp">${ruby('しつもんを 聞(き)いて、正(ただ)しい 答(こた)えまで 走(はし)ろう！')}</span></p><ul>${row('pad','Move','','Hold an arrow to run. You can also slide a finger on the maze, or tap a place.','やじるしを おしつづけると 走(はし)るよ。めいろを 指(ゆび)で なぞっても、行(い)きたい ところを タップしても OK！')}${row('heart','Hearts','','A wrong answer or getting caught costs one heart.','まちがえたり、つかまったり すると ハートが 1つ へるよ。')}${row('gem','Crystal shards','','10 points each. Take them all for 300 more!','1つ 10点(てん)。ぜんぶ とると ＋300点(てん)！')}${row('lamp','Magic lantern','','Everyone falls asleep! Touch a sleeper: 200 points, and it disappears for a while.','みんな ねむるよ！ ねている あいてに さわると ＋200点(てん)。しばらく きえるよ。')}${row('chest','Treasure chest','','Just for fun: 500 points. With questions: one heart back, or 300 points if your hearts are full.','「Just for fun」は 500点(てん)。もんだいの ときは ハートが 1つ もどるよ。')}${row('safe','Safe corners','Just for fun','Nobody can catch you here, and everyone turns back. The side you came in by then locks for 5 seconds.','ここは あんぜん！ みんな もどって いくよ。入(はい)った がわは 5秒(びょう) しまるよ。')}${row('lumi','Lumi','Just for fun','They chase her, not you! Bump into her for a heart (up to 5), then 500 points.','みんなが ルミを おいかけるよ。ルミに ぶつかると ハート ＋1（5つまで）！')}</ul><button class="go" id="hok">OK!</button>`;
+  E.querySelectorAll('canvas').forEach(c=>{const x=c.getContext('2d'),p=c.dataset.p;x.imageSmoothingEnabled=false;const im={gem:GEM[1][1],lamp:LAMP,chest:CHEST}[p],k=p==='gem'?10:6;if(p==='pad'){for(const[a,b,q]of[[48,4,0],[88,46,1],[48,88,2],[8,46,3]]){x.fillStyle='#5a3f98';x.beginPath();x.roundRect(a,b,38,38,9);x.fill();x.save();x.translate(a+19,b+19);x.rotate(q*Math.PI/2);x.fillStyle='#ffd34a';x.beginPath();x.moveTo(0,-10);x.lineTo(11,8);x.lineTo(-11,8);x.fill();x.restore();}}else if(p==='safe'){x.fillStyle='#40242a';x.fillRect(0,44,132,46);x.fillStyle='#2fa35a';x.fillRect(4,48,124,38);x.font="700 36px Fredoka,sans-serif";x.textAlign='center';x.fillStyle='#fff';x.fillText('SAFE',68,82);}else if(p==='lamp')A.ready(()=>{x.imageSmoothingEnabled=true;A.nap(x,4,0,58,124,{k:2.3});x.imageSmoothingEnabled=false;x.drawImage(im,84,2,48,58);});else x.drawImage(im,66-im.width*k/2,66-im.height*k/2,im.width*k,im.height*k);});
   E.scrollTop=0;$('hok').onclick=()=>{Pix.sfx.tap();how(false);};}
 $('howb').onclick=()=>{Pix.sfx.tap();how(true);};$('howp').onclick=()=>{Pix.sfx.tap();how(true);};
-if(/[?&]debug/.test(location.search))window.__maze={g:()=>G,make,corners,TUNE,cfg,goTo,lumiRun,world:k=>{world(k);round();},round,way,begin,over,draw,frame,setPause,size:()=>[W,H]};
+if(/[?&]debug/.test(location.search))window.__maze={g:()=>G,update,round2:place,make,corners,TUNE,cfg,goTo,lumiRun,world:k=>{world(k);round();},round,way,begin,over,draw,frame,setPause,size:()=>[W,H]};
 })();
