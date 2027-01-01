@@ -11,7 +11,7 @@ const TWIN={
 const COLORS=['red','blue','yellow','green','pink','purple','orange','brown','black','white'],COLJ={red:'赤(あか)',blue:'青(あお)',yellow:'黄色(きいろ)',green:'みどり',pink:'ピンク',purple:'むらさき',orange:'オレンジ',brown:'茶色(ちゃいろ)',black:'黒(くろ)',white:'白(しろ)'},HEX={red:'#e8383c',blue:'#2f6fe0',yellow:'#ffd92e',green:'#35a84c',pink:'#ff9cc8',purple:'#8a4ad0',orange:'#ff8f1f',brown:'#8a5a32',black:'#2a2630',white:'#ffffff'};
 const HERO=[['girl','Girl','おんなのこ'],['boy','Boy','おとこのこ']];
 const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),NEAR={B:'DPR',D:'BPO',P:'BDQ',Q:'OPG',M:'NW',N:'MU',U:'VN',V:'UW',W:'VM',E:'FC',F:'ET',C:'GO',G:'CQ',O:'CQ',I:'JT',L:'KT',J:'IG'};
-const cfg=Object.assign({mode:'abc',abc:'up',pair:'lr',th:'animals',sp:'slow',len:'5'},store.get('hp-star2',{}));if(!LEN.some(l=>l[0]===cfg.len))cfg.len='5';cfg.hero=store.get('hp-hero','girl')==='boy'?'boy':'girl';let G=null,clk=0,MD=cfg.mode;
+const cfg=HP.cfg('hp-star2',{mode:'abc',abc:'up',pair:'lr',th:'animals',sp:'mid',len:'5'},{sp:'mid',len:'5'});if(!LEN.some(l=>l[0]===cfg.len))cfg.len='5';cfg.hero=store.get('hp-hero','girl')==='boy'?'boy':'girl';let G=null,clk=0,MD=cfg.mode;
 const ic=n=>`<img src="${PV.ui(n)}" alt="">`,any=a=>a[Math.random()*a.length|0],some=(a,n)=>shuffle(a).slice(0,n);
 /* ---- each wall: the pieces to catch (ok), the pieces to leave (no), what Lumi says, what is written ---- */
 function rounds(m,sub,N){

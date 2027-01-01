@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=6"><link rel="stylesheet" href="game.css?v=3"></head>
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=6"><link rel="stylesheet" href="game.css?v=4"></head>
 <body data-page="spell-builder">
 <main id="title"><div class="tl">
   <header class="lk-bar"><a class="lk-ib" id="hm" href="/sneak-peek/" aria-label="Home ホーム"></a><img class="lk-logo" src="/assets/logo.webp" alt="Hero's Proof 勇者の証"><button class="lk-ib" id="snd" aria-label="Sound おと"></button></header>
@@ -17,11 +17,11 @@
   <section><h2 class="lk-h">Level<span class="jp">むずかしさ</span></h2><div class="lk-g three" id="o-lv"></div></section>
   <section><h2 class="lk-h">Length<span class="jp" data-r="長(なが)さ"></span></h2><div class="lk-g two" id="o-len"></div></section>
   <section><h2 class="lk-h">Hero<span class="jp">ヒーロー</span></h2><div class="lk-g two" id="o-hero"></div></section>
-  <button class="lk-go" id="go">CHOOSE A STORY<span class="jp">おはなしを えらぶ</span></button>
+  <button class="lk-go" id="go">CHOOSE A THEME<span class="jp">テーマを えらぶ</span></button>
   <div class="hbs"><button class="hb" id="hb"><img data-ui="question" alt=""><span>How to play<span class="jp">あそびかた</span></span></button></div>
   </div>
 </main>
-<main id="pick" hidden><header class="lk-bar"><button class="lk-ib" id="back" aria-label="Back もどる"><svg viewBox="0 0 16 16" width="22" height="22" fill="#ffd96a"><path d="M11 2v12L3 8z"/></svg></button><h2>Choose a story<span class="jp">おはなしを えらぼう</span></h2><span></span></header><div class="scr"><div id="grid"></div></div></main>
+<main id="pick" hidden><header class="lk-bar"><button class="lk-ib" id="back" aria-label="Back もどる"><svg viewBox="0 0 16 16" width="22" height="22" fill="#ffd96a"><path d="M11 2v12L3 8z"/></svg></button><h2>Choose a theme<span class="jp">テーマを えらぼう</span></h2><span></span></header><div class="scr"><div id="grid"></div></div></main>
 <main id="game" hidden>
   <div class="gbar"><span data-finish="fin"></span><span id="round" role="img"></span><span id="pts" aria-label="Points"></span><span id="stars"></span></div>
   <div id="field"><canvas id="cv" role="img" aria-label="Your Hero and Lumi, with a guardian in the fog"></canvas><div id="bank"></div><div id="msg" hidden aria-live="polite"></div></div>
@@ -33,17 +33,18 @@
   <ul><li><img data-ui="scroll" alt=""><span>Shoot the words in the right order!<span class="jp" data-r="日本語(にほんご)を 見(み)て、英語(えいご)を 正(ただ)しい じゅんばんに タップしよう！"></span></span></li>
   <li><img data-ui="sound" alt=""><span>Tap the speaker to listen.<span class="jp" data-r="スピーカーを おすと、Lumiの おてほんが 聞(き)けるよ。"></span></span></li>
   <li><img data-ui="star" alt=""><span>No mistakes? You get a star!<span class="jp" data-r="まちがえずに できると、星(ほし)が もらえるよ。"></span></span></li>
-  <li><img data-ui="fire" alt=""><span>Hurry! The fog comes closer!<span class="jp" data-r="ゆっくりしていると、きりが 近(ちか)づいてくるよ。（「かんたん」では 来(こ)ないよ）"></span></span></li></ul>
+  <li><img data-ui="fire" alt=""><span>Hurry! The fog comes closer!<span class="jp" data-r="ゆっくりしていると、きりが 近(ちか)づいてくるよ。（「かんたん」では 来(こ)ないよ。）"></span></span></li></ul>
   <button class="lk-go" id="howx">OK!</button></div></div>
 <div id="load">Loading… よみこみちゅう…</div>
 <script src="/sneak-peek/icons/icons.js?v=5"></script>
-<script src="/sneak-peek/quest-kit/kit.js?v=4"></script>
+<script src="/sneak-peek/quest-kit/kit.js?v=5"></script>
 <script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
 <script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
 <script src="/sneak-peek/arcade-kit/art.js?v=21" data-need="lumi"></script>
 <script src="/sneak-peek/arcade-kit/chip.js?v=2"></script>
 <script src="/sneak-peek/arcade-kit/pix.js?v=8"></script>
-<script src="data.js?v=1"></script>
-<script src="game.js?v=5"></script>
+<script src="/sneak-peek/quest-kit/lines.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="game.js?v=6"></script>
 
 </body></html>

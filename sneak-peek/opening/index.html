@@ -1166,11 +1166,11 @@ const VN_SCENES=[
   const TOTAL_SCENES=22;
 
   /* ── settings: separate voice & text language, volume, speed ──
-     modes cycle: 'en' → 'both' → 'jp'. Defaults to English-only. */
+     modes cycle: 'en' → 'both' → 'jp'. The voice starts in English, the text in English and Japanese. */
   const MODES=['en','both','jp'];
   const MODE_LABEL={en:'English',both:'EN + 日本語',jp:'日本語'};
   const MODE_SHORT={en:'EN',both:'EN+JP',jp:'JP'};
-  let voiceMode='en',textMode='en',volume=0.9,speed=1;
+  let voiceMode='en',textMode='both',volume=0.9,speed=1;
 
   /* flatten scenes into linear steps */
   const steps=[],sceneStart={};

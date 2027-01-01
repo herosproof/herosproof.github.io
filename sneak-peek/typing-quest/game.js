@@ -2,7 +2,7 @@
 (function(){'use strict';
 const{$,ruby,shuffle,store,calm,esc}=HP,A=HPArt,sfx=Pix.sfx,H=112,LIMIT=30,HINT=8;/* the whole word shows after HINT seconds */
 const MODE=[['words','word','Words','ことば'],['gap','pencil','Fill the gap','あなうめ']],LEN=[['5','5 words','みじかい'],['10','10 words','ふつう'],['20','20 words','たっぷり']];
-const cfg=Object.assign({mode:'words',len:'5'},store.get('hp-tq2',{}));cfg.hero=store.get('hp-hero','girl')==='boy'?'boy':'girl';/* the same Hero in every game */
+const cfg=HP.cfg('hp-tq2',{mode:'words',len:'5'},{len:'5'});cfg.hero=store.get('hp-hero','girl')==='boy'?'boy':'girl';/* the same Hero in every game */
 const HERO=[['girl','Girl','おんなのこ'],['boy','Boy','おとこのこ']];
 if(!LEN.some(l=>l[0]===cfg.len))cfg.len='5';let G=null,clk=0,lock=false;
 const WD=[{id:'castle',song:'skip',land:['#7fb45c','#93c76c','#679c4b','#44703a'],path:['#ead7bb','#f4e8d2','#dcc6a4','#b79c7a']},{id:'forest',song:'lantern',land:['#4f9150','#62a65c','#3f7a45','#28533a'],path:['#dcc592','#e8d6a8','#ccb27c','#a98d58']},{id:'mountain',song:'chase',land:['#86594c','#966858','#70473f','#472a2c'],path:['#cfa585','#dcb698','#bd9070','#8f6549']},{id:'sky',song:'dash',land:['#dcebfb','#f1f8ff','#c4daf2','#7f9fcf'],path:['#b2cdec','#c6dcf4','#9cbbe0','#7f9fcf']}];

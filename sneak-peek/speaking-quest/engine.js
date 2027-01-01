@@ -29,6 +29,9 @@ function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
     for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
     prev=cur;}
   return prev[n];}
+/* an important word must be there, or something that sounds close to it: "vet" is not "doctor", but "docter" is */
+const SMALL=/^(a|an|the|is|are|am|was|were|to|of|at|in|on|it|i|and|for|do|does|did|not|will|would|us|has|have|my|so|too|very|please)$/;
+function keyWords(tt,st){const rest=st.filter(x=>!tt.includes(x));return tt.every(w=>SMALL.test(w)||st.includes(w)||rest.some(x=>lev(x,w)/Math.max(x.length,w.length)<=0.62));}
 function fuzzyPass(alts,item){
   const targets=(item.accept||[item.en]).map(normEn);
   for(let k=0;k<alts.length;k++){const s=normEn(alts[k]);if(!s)continue;
@@ -36,11 +39,12 @@ function fuzzyPass(alts,item){
       if(s===t)return true;
       const sq=s.replace(/[' ]/g,''),tq=t.replace(/[' ]/g,'');
       if(sq===tq)return true; /* "everyday" vs "every day" etc. */
-      if(tq.length>5&&lev(sq,tq)/tq.length<=0.18)return true; /* small mishears pass */
-      const st=s.split(' '),tt=t.split(' '),bag={};
+      const st=s.split(' '),tt=t.split(' ');
+      if(tq.length>5&&lev(sq,tq)/tq.length<=0.18&&(st.length!==tt.length||keyWords(tt,st)))return true; /* small mishears pass */
+      const bag={};
       st.forEach(w=>bag[w]=(bag[w]||0)+1);
       let hit=0;tt.forEach(w=>{if(bag[w]>0){bag[w]--;hit++;}});
-      if(hit/tt.length>=0.8&&st.length<=tt.length+3)return true;
+      if(hit/tt.length>=0.8&&st.length<=tt.length+3&&keyWords(tt,st))return true;
     }}
   return false;
 }

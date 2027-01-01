@@ -8,6 +8,8 @@ window.HP=(function(){
   const ruby=s=>esc(s).replace(/([\u4e00-\u9fff々]+)\(([\u3040-\u30ff]+)\)/g,'<ruby>$1<rt>$2</rt></ruby>');
   const plain=s=>String(s).replace(/([\u4e00-\u9fff々]+)\([\u3040-\u30ff]+\)/g,'$1');
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  /* settings of a game: what was saved, else def. fresh = the new starting settings (1 Jan 2027): everybody gets them once, after that the player's own choice stays */
+  const cfg=(key,def,fresh)=>{const c=Object.assign({},def,store.get(key,{})),d=store.get('hp-def',{});if(!d[key]){d[key]=1;store.set('hp-def',d);Object.assign(c,fresh);}return c;};
   const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
   const snd=Object.assign({music:true,sfx:true,voice:true},store.get('hp-kit-sound',{}));
 
@@ -51,5 +53,5 @@ window.HP=(function(){
   function clash(a,b){if(a.en===b.en)return true;const A=[a.a||a.en,a.b||a.en],B=[b.a||b.en,b.b||b.en];if(A.some(x=>B.includes(x)))return true;if(a.p&&a.p===b.p)return true;const pa=parts(a.jp),pb=parts(b.jp);return pa.some(x=>pb.includes(x));}
   const pic=o=>o.c?`<span class="sw" style="background:${o.c}"></span>`:o.n?`<span class="num">${o.n}</span>`:o.p?`<span class="em">${o.p}</span>`:'';
   const hasPic=o=>!!(o.c||o.n||o.p);
-  return{$,calm,esc,ruby,plain,shuffle,store,snd,sfx,speak,music,stopMusic,soundButtons,starfield,sparkle,clash,pic,hasPic,ctx,lumi:f=>'/sneak-peek/quest-kit/lumi/'+f+'.webp'};
+  return{$,calm,esc,ruby,plain,shuffle,store,cfg,snd,sfx,speak,music,stopMusic,soundButtons,starfield,sparkle,clash,pic,hasPic,ctx,lumi:f=>'/sneak-peek/quest-kit/lumi/'+f+'.webp'};
 })();

@@ -155,3 +155,17 @@ main[hidden]{display:none}
 #game{max-width:none;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:7px 14px;padding:7px 14px 10px}#game[hidden]{display:none}.gbar{grid-column:1/-1}#book{grid-column:1;grid-row:2}#book span{height:46px!important;max-height:46px;aspect-ratio:auto}.word{grid-column:1;grid-row:3;min-height:0;height:100%}#time{grid-column:1;grid-row:4}#tools{grid-column:1;grid-row:5}#tools button{min-height:50px;font-size:.92rem;padding-inline:3px}#paper{grid-column:2;grid-row:2/6;max-height:none;min-height:0;height:100%}}
 .hbs.n3 #hb{flex-grow:1.3}.hbs.n3 .hb{white-space:nowrap}
 .ov,#how{place-items:safe center!important}
+
+#pick{padding:8px 12px 12px;gap:10px;max-width:620px}#pick>*{width:100%;box-sizing:border-box}#pick h2{margin:0;text-align:center;font:700 1.35rem/1.2 var(--fd);color:#ffd96a;align-self:center}#pick h2 .jp{display:block;font:700 .86rem/1.4 var(--mg);color:#e4d8f7}.scr{flex:1 1 0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8a6ab8 transparent;padding:2px 4px 14px 2px}#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pk{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:7px 10px 7px 13px;text-align:left}.pk span{font:700 .92rem/1.55 var(--mg)}.pk .jp{font-size:.8rem}.pk i{font:600 .86rem/1 var(--fd);background:#e4d6fa;color:#4a2a70;border-radius:20px;padding:6px 9px}.pk:first-child{grid-column:1/-1;background:var(--sheet-on);border-color:#c09010}.pk:first-child span{font:600 1.1rem/1.3 var(--fd)}
+/* choosing a theme: a picture on every card, and a heading over every group */
+#grid h3{grid-column:1/-1;margin:8px 2px 0;font:600 1.12rem/1.3 var(--fd);color:#ffd96a}#grid h3 .jp{margin-left:8px;font:700 .82rem/1.3 var(--mg);color:#e4d8f7}
+.pk{justify-content:flex-start!important;gap:9px;padding:6px 9px 6px 7px!important}.pk>img{width:46px;height:46px;object-fit:contain;flex:none}.pk>span{flex:1;min-width:0;font:600 1rem/1.2 var(--fd)!important}.pk .jp{display:block;font:700 .78rem/1.5 var(--mg)!important;margin:0}.pk i{display:block;background:none!important;padding:0!important;color:#c07a00!important;font-size:.9rem!important;letter-spacing:.06em}.pk:first-child>img{width:52px;height:52px}
+/* the Hero's Proof logo is as big as the screen allows */
+@media(max-width:699px) and (orientation:portrait){#title .lk-logo{width:min(54vw,225px)!important}}
+@media(max-width:699px) and (max-height:690px) and (orientation:portrait){#title .lk-logo{width:min(42vw,165px)!important}}
+#q{display:grid;justify-items:center;gap:3px;line-height:1.5}.bl{display:flex;gap:5px;font-style:normal}.bl u{text-decoration:none;min-width:17px;height:27px;border-bottom:3px solid #b98cff;font:700 1.35rem/26px var(--qa);color:#6a35a0;text-align:center}
+@media(min-width:700px) and (min-height:640px){.bl{gap:8px}.bl u{min-width:26px;height:38px;font-size:1.9rem;line-height:36px}}
+@media(orientation:portrait){#paper{max-height:min(460px,58vh)}}
+/* Japanese lines break between phrases, never inside one */
+#ja,#ja span,.ml .jp,#q{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.pk .jp{word-break:keep-all;overflow-wrap:anywhere}@media(max-width:385px){.pk{gap:6px}.pk>img{width:36px;height:36px}.pk>span{font-size:.92rem!important}.pk .jp{font-size:.7rem!important}}

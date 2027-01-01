@@ -6,9 +6,9 @@ const BEAT=60/113,DIFF={easy:{w:18,time:180,p:5,g:3.5,l:1.5,x:-1.5,m:-1,perf:.25
 const LV=[['easy','sprout','Easy','かんたん'],['normal','swords','Normal','ふつう'],['hard','fire','Hard','むずかしい'],['extreme','skull','Extreme','鬼(おに)']],LEN=[['battle','Battle','バトル'],['5','5 words','みじかい'],['10','10 words','ふつう']];
 /* which words come at which level, and how often */
 const MIX={easy:{easy:1},normal:{easy:.3,normal:.7},hard:{easy:.12,normal:.2,hard:.48,blend:.2},extreme:{easy:.04,normal:.1,hard:.24,extreme:.42,blend:.2}};
-const cfg=Object.assign({lv:'easy',len:'battle'},store.get('hp-wq2',{}));cfg.hero=store.get('hp-hero','girl')==='boy'?'boy':'girl';/* the same Hero in every game */
+const cfg=HP.cfg('hp-wq2',{lv:'normal',len:'5'},{lv:'normal',len:'5'});cfg.hero=store.get('hp-hero','girl')==='boy'?'boy':'girl';/* the same Hero in every game */
 const HERO=[['girl','Girl','おんなのこ'],['boy','Boy','おとこのこ']];
-if(!DIFF[cfg.lv])cfg.lv='easy';if(!LEN.some(l=>l[0]===cfg.len))cfg.len='battle';let G=null,clk=0;
+if(!DIFF[cfg.lv])cfg.lv='normal';if(!LEN.some(l=>l[0]===cfg.len))cfg.len='5';let G=null,clk=0;
 const WD=[{id:'castle',song:'skip',land:['#7fb45c','#93c76c','#679c4b','#44703a'],path:['#ead7bb','#f4e8d2','#dcc6a4','#b79c7a']},{id:'forest',song:'lantern',land:['#4f9150','#62a65c','#3f7a45','#28533a'],path:['#dcc592','#e8d6a8','#ccb27c','#a98d58']},{id:'mountain',song:'chase',land:['#86594c','#966858','#70473f','#472a2c'],path:['#cfa585','#dcb698','#bd9070','#8f6549']},{id:'sky',song:'dash',land:['#dcebfb','#f1f8ff','#c4daf2','#7f9fcf'],path:['#b2cdec','#c6dcf4','#9cbbe0','#7f9fcf']}];
 WD.length=1;WD.push({id:'space'});A.land('castle');const LAND={easy:0,normal:1,hard:1,extreme:1};
 const ic=(n,z)=>`<img src="${PV.ui(n)}" alt=""${z?` width="${z}"`:''}>`;

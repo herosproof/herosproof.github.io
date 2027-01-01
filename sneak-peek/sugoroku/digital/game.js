@@ -9,7 +9,7 @@ const BCOL={castle:'#d9a514',forest:'#3f8a38',mountain:'#c83030',sky:'#2858b8'};
 const rnd=n=>Math.floor(Math.random()*n),shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a},wait=ms=>new Promise(r=>setTimeout(r,ms));
 let SPEED=1; /* the test script sets this to 0 */
 let S=store.get('game'),undo=[],busy=false,sound=store.get('sound')!==false;
-const opt=Object.assign({deck:'easy',diff:'easy',mode:'short',set:'',real:{},players:[100,101,37,42].map(face=>({name:'',face}))},store.get('opt')||{});
+const opt=Object.assign({deck:'easy',diff:'normal',mode:'short',set:'',real:{},players:[100,101,37,42].map(face=>({name:'',face}))},store.get('opt')||{});
 /* devices that saved the first line-up (no hero portraits yet) get the new one */
 if(opt.players.every(p=>!p.name)&&opt.players.map(p=>p.face).join()==='37,42,38,50')opt.players.forEach((p,i)=>p.face=[100,101,37,42][i]);
 opt.players.forEach(p=>{if(!FACES.includes(p.face))p.face=FACES.find(f=>!opt.players.some(q=>q.face===f))});

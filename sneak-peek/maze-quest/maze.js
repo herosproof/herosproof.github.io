@@ -17,7 +17,7 @@ const pace=()=>1+Math.min(.45,G.wk*(G.S.up||0));
 const SIZE={easy:5,mid:6,hard:7,oni:9};
 const short=()=>cfg.n==='4'&&cfg.lv!=='fun';
 const GOAL=()=>(cfg.lv==='fun'?{easy:2500,mid:4500,hard:7000,oni:10000}:{easy:7000,mid:8000,hard:9000,oni:10000})[cfg.sp]*(short()?.55:1);
-const cfg=(c=>Object.assign({hero:'girl',lv:'words',sp:'easy',q:c.sp||'easy',n:'8'},c))(store.get('hp-maze-cfg',{}));cfg.hero=store.get('hp-hero',cfg.hero);/* the same Hero in every game */for(const k in OPT)if(!OPT[k].some(o=>o[0]===cfg[k]))cfg[k]=OPT[k][0][0];
+const cfg=HP.cfg('hp-maze-cfg',{hero:'girl',lv:'words',sp:'mid',q:'mid',n:'4'},{sp:'mid',q:'mid',n:'4'});cfg.hero=store.get('hp-hero',cfg.hero);/* the same Hero in every game */for(const k in OPT)if(!OPT[k].some(o=>o[0]===cfg[k]))cfg[k]=OPT[k][0][0];
 const bestKey=()=>'hp-maze2-hi-'+cfg.lv+'-'+cfg.sp+(short()?'-4':'')+(cfg.lv==='fun'||cfg.q===cfg.sp?'':'-q'+cfg.q),PICS=()=>cfg.lv==='words'||cfg.lv==='listen',/* on Easy every picture has its name */NAMES=()=>PICS()&&cfg.q==='easy',
 /* Hard and Extreme: listen only, nothing written (unless Lumi's voice is turned off) */EARS=()=>HP.snd.voice&&(cfg.lv==='talk'?cfg.q==='oni':cfg.lv!=='gap'&&(cfg.q==='hard'||cfg.q==='oni')),SHOWN=q=>EARS()?'Listen!':q.en;
 const WORLDS=[
