@@ -1071,7 +1071,7 @@ function markDone(roomName){
 
 function openStage(st){
   stopSceneAudio();
-  cur=st;room='story';
+  cur=st;room='story';{const L=store.get('stage-open')||[];if(!L.includes(st.id)){L.push(st.id);store.set('stage-open',L);}}
   $('select-view').style.display='none';
   $('stage-view').classList.add('on');
   $('sv-title').innerHTML=`STAGE ${st.id} · ${st.nameEn}<span class="jp">${noFuri(st.nameJp)}</span>`;
