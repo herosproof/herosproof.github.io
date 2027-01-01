@@ -169,3 +169,4 @@ main[hidden]{display:none}
 /* Japanese lines break between phrases, never inside one */
 #ja,#ja span,.ml .jp,#q{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .pk .jp{word-break:keep-all;overflow-wrap:anywhere}@media(max-width:385px){.pk{gap:6px}.pk>img{width:36px;height:36px}.pk>span{font-size:.92rem!important}.pk .jp{font-size:.7rem!important}}
+.hbs.n3 #hb{flex-grow:1.12}.hbs.n3 #bb .jp{letter-spacing:-.03em}

@@ -14,7 +14,7 @@
   <h1 class="lk-h1"><img class="lk-title" src="/sneak-peek/quest-kit/titles/typing.webp" alt="Typing Quest タイピングクエスト"></h1>
   <div id="show"></div>
   </div><div class="tr">
-  <div class="lk-say"><img src="/sneak-peek/quest-kit/lumi/happy.webp" alt="Lumi"><div><b>Free my friends from the fog!</b><span class="jp" data-r="タイプして 霧(きり)を はらおう！"></span></div></div>
+  <div class="lk-say"><img src="/sneak-peek/quest-kit/lumi/happy.webp" alt="Lumi"><div><b>Free my friends from the fog!</b><span class="jp" data-r="タイプして、友(とも)だちを 霧(きり)から 助(たす)けよう！"></span></div></div>
   <section><h2 class="lk-h">Quest<span class="jp">クエスト</span></h2><div class="lk-g two" id="o-mode"></div></section>
   <section><h2 class="lk-h">Length<span class="jp" data-r="長(なが)さ"></span></h2><div class="lk-g three" id="o-len"></div></section>
   <section><h2 class="lk-h">Hero<span class="jp">ヒーロー</span></h2><div class="lk-g two" id="o-hero"></div></section>
@@ -26,29 +26,29 @@
   <div class="gbar"><span data-finish="fin"></span><span id="round" role="img"></span><span id="hearts" role="img"></span><b id="score">0</b></div>
   <div id="field"><canvas id="cv" role="img" aria-label="Lumi and a guardian in the fog"></canvas><span id="combo"></span><div id="cap" hidden aria-live="polite"></div><div id="msg" hidden aria-live="polite"></div></div>
   <div class="word" id="word"><button id="say" aria-label="Listen きく"></button><img id="pic" alt=""><div id="q"></div></div>
-  <div id="time"><img id="ti" alt=""><b id="sec" role="timer" aria-label="Seconds left のこり びょう">30</b><i id="clock"><u></u></i><span class="hk"><i class="st"></i>Hint<span class="jp">ヒント</span></span></div>
+  <div id="time"><img id="ti" alt=""><b id="sec" role="timer" aria-label="Seconds left のこり びょうすう">30</b><i id="clock"><u></u></i><span class="hk"><i class="st"></i>Hint<span class="jp">ヒント</span></span></div>
   <div class="tw"><label id="tiles" for="inp"></label></div>
   <input id="inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="Type here ここに タイプ">
   <p id="tip"></p>
 </main>
 <main id="res" hidden></main>
 <div id="how" hidden role="dialog" aria-modal="true" aria-label="How to play あそびかた"><div class="hs"><h2>How to play<span class="jp">あそびかた</span></h2>
-  <ul><li><img data-ui="keyboard" alt=""><span>Type the word in English.<span class="jp" data-r="英語(えいご)で タイプしよう。Lumiが 光(ひかり)の まほうを うつよ！"></span></span></li>
+  <ul><li><img data-ui="keyboard" alt=""><span>Type the word in English.<span class="jp" data-r="英語(えいご)で タイプしよう。ルミが 光(ひかり)の まほうを うつよ！"></span></span></li>
   <li><img data-ui="stopwatch" alt=""><span>You have 30 seconds.<span class="jp" data-r="1問(もん) 30秒(びょう)。はやいほど 点(てん)が 高(たか)いよ。"></span></span></li>
   <li><i class="st"></i><span>At the star, you get a hint.<span class="jp" data-r="ゲージが 星(ほし)まで へると、答(こた)えの ヒントが 出(で)るよ。"></span></span></li>
-  <li><b class="Aa">Aa</b><span>Names need a BIG letter: <b>J</b>apan, <b>M</b>onday<span class="jp" data-r="国(くに)、月(つき)、曜日(ようび)などは、大文字(おおもじ)で はじめよう。"></span></span></li>
-  <li><img data-ui="heart_red" alt=""><span>If time runs out, you lose a heart.<span class="jp" data-r="時間切(じかんぎ)れで ハートが 1こ へるよ。まちがえても へらないよ。"></span></span></li></ul>
+  <li><b class="Aa">Aa</b><span>Names need a BIG letter: <b>J</b>apan, <b>M</b>onday<span class="jp" data-r="国(くに)・月(つき)・曜日(ようび)などの 名前(なまえ)は、大文字(おおもじ)で はじめよう。"></span></span></li>
+  <li><img data-ui="heart_red" alt=""><span>If time runs out, you lose a heart.<span class="jp" data-r="時間切(じかんぎ)れで ハートが 1つ へるよ。まちがえても へらないよ。"></span></span></li></ul>
   <button class="lk-go" id="howx">OK!</button></div></div>
 <div id="scores" hidden role="dialog" aria-modal="true" aria-label="High scores ハイスコア"><div class="hs"><h2>High scores<span class="jp">ハイスコア</span></h2><div class="lk-g two" id="sm"></div><div class="lk-g three" id="sl"></div><ol id="st"></ol><button class="lk-go" id="sx">OK!</button></div></div>
 <div id="load">Loading… よみこみちゅう…</div>
 <script src="/sneak-peek/icons/icons.js?v=5"></script>
 <script src="/sneak-peek/quest-kit/kit.js?v=5"></script>
 <script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
-<script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
+<script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=2"></script>
 <script src="/sneak-peek/arcade-kit/art.js?v=21" data-need="lumi"></script>
 <script src="/sneak-peek/arcade-kit/chip.js?v=2"></script>
 <script src="/sneak-peek/arcade-kit/pix.js?v=8"></script>
 <script src="words.js?v=1"></script>
-<script src="game.js?v=6"></script>
+<script src="game.js?v=7"></script>
 
 </body></html>

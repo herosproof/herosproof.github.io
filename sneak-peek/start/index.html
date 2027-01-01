@@ -84,7 +84,7 @@ async function thumbs(){const n=++TN;for(const b of Q('.sty button')){if(n!==TN)
 const lab=a=>`${a[0]}<span class="jp" lang="ja">${a[1]}</span>`,DN={girl:'Michi',boy:'Teru'};
 const names=()=>{Q('[data-l]').forEach(e=>e.textContent=S[e.dataset.l].name);Q('[data-n]').forEach(e=>{if(e!==document.activeElement)e.value=S[e.dataset.n].name;});};
 function ui(){Q('#two .h').forEach(b=>b.classList.toggle('on',b.dataset.h===who));$('t').innerHTML=Object.keys(TB).map(k=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}">${lab(TB[k])}</button>`).join('');const v=S[who];
- if(tab==='s'){$('b').innerHTML='<div class="sty">'+Object.keys(ST).map(k=>`<button data-k="${k}" aria-pressed="${v.s===k}"><canvas width="144" height="144"></canvas>${lab(k==='own'&&who==='boy'?['Messy','ぼさぼさ']:ST[k])}</button>`).join('')+'</div>';thumbs();}
+ if(tab==='s'){$('b').innerHTML='<div class="sty">'+Object.keys(ST).map(k=>`<button data-k="${k}" aria-pressed="${v.s===k}"><canvas width="144" height="144"></canvas>${lab(k==='own'&&who==='boy'?['Messy','くせっけ']:ST[k])}</button>`).join('')+'</div>';thumbs();}
  else if(tab==='k')$('b').innerHTML='<div class="c few">'+Object.keys(SK).map(k=>`<button data-k="${k}" aria-label="${AL[k]}" aria-pressed="${v.k===k}" style="background:${SKS[k]}"></button>`).join('')+'</div>';
  else{const M=HC;$('b').innerHTML='<div class="c">'+Object.keys(M).map(k=>`<button data-k="${k}" aria-label="${AL[k]}" aria-pressed="${v[tab]===k}" style="background:${M[k].sw||M[k][2]}"></button>`).join('')+'</div>';}
  names();}

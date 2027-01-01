@@ -33,7 +33,7 @@ window.HPQ=(function(){
     if(o.stars>1)sfx.win();else sfx.good(0);tip(o.stars>1?'laugh':'happy',o.en,o.jp);$('game').hidden=true;
     const p=$('panel'),seen={},list=(o.list||[]).filter(x=>!seen[x.en]&&(seen[x.en]=1)).slice(0,10);
     p.innerHTML=`<img class="win" src="${lumi(o.stars>1?'laugh':'happy')}" alt="Lumi"><h2>${o.title}<span class="jp">${ruby(o.titleJp)}</span></h2><div class="stars" role="img" aria-label="${o.stars} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=o.stars?'on':''}" style="animation-delay:${i*.22}s">⭐</span>`).join('')}</div>${o.note?`<p>${o.note}</p>`:''}
-      ${list.length?`<p><b>${o.listEn||'Look at these again'}</b><span class="jp">${ruby(o.listJp||'もういちど 見(み)てみよう（タップで 音(おと)）')}</span></p><div class="list">${list.map((x,i)=>`<button class="li" data-i="${i}">${x.pic||''}<span><b>${HP.esc(x.en)}</b>${x.jp?`<span class="jp">${ruby(x.jp)}</span>`:''}</span><u>🔊</u></button>`).join('')}</div>`:''}
+      ${list.length?`<p><b>${o.listEn||'Look at these again'}</b><span class="jp">${ruby(o.listJp||'もういちど 見(み)てみよう（タップで 聞(き)けるよ）')}</span></p><div class="list">${list.map((x,i)=>`<button class="li" data-i="${i}">${x.pic||''}<span><b>${HP.esc(x.en)}</b>${x.jp?`<span class="jp">${ruby(x.jp)}</span>`:''}</span><u>🔊</u></button>`).join('')}</div>`:''}
       <div class="row"><button class="btn" id="again">▶ PLAY AGAIN<span class="jp">もういちど</span></button><button class="btn p" id="menu">MENU<span class="jp">メニュー</span></button></div>`;
     p.hidden=false;window.scrollTo(0,0);
     p.onclick=e=>{const l=e.target.closest('.li');if(l){const x=list[+l.dataset.i];(x.play||say)(x.say||x.en);}};

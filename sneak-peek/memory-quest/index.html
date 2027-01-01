@@ -36,7 +36,7 @@ body{padding:0 12px}
 .sec{background:rgba(35,17,66,.66);border:1px solid rgba(220,180,255,.28);border-radius:22px;padding:14px 12px 16px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .opt{background:var(--paper),linear-gradient(150deg,#fffaf0,#efe0bd)}
 .opt[aria-pressed=true]{background:linear-gradient(150deg,#fff3a0,#ffd84a)}
-.opt .jp{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}.sets .opt{position:relative}.sets.stage .opt i{font:400 1.05rem/2 var(--px);color:#7a3aa8}
+.opt .jp{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}#tj{word-break:keep-all;overflow-wrap:anywhere}.sets .opt{position:relative}.sets.stage .opt i{font:400 1.05rem/2 var(--px);color:#7a3aa8}
 .sets .opt[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#ffe24a;color:#5c2810;font:700 1rem/26px Fredoka,sans-serif}
 .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.tabs .ghost{color:#fff;background:rgba(20,8,45,.6)}.tabs .ghost[aria-pressed=true]{background:#ffe680;color:#5c2810;border-color:#ffe680;font-weight:600}
 .best{color:#ffe680;font-weight:600;text-align:center;font-size:1rem}
@@ -157,14 +157,14 @@ main{position:relative;z-index:1}
 <script src="/sneak-peek/quest-kit/words.js?v=4"></script>
 <script src="/sneak-peek/quest-kit/kit.js?v=5"></script>
 <script src="/sneak-peek/quest-kit/wallet.js?v=3"></script>
-<script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
+<script src="/sneak-peek/quest-kit/finish.js?v=1"></script><script src="/sneak-peek/quest-kit/award.js?v=2"></script>
 <script>
 (function(){
 'use strict';
 const{$,ruby,shuffle,store,sfx,speak,clash,pic,hasPic,lumi}=HP,W=HP_WORDS;
-const MODES=[['open','📖','Open Pages','ひらいたページ'],['memory','🃏','Memory','しんけい すいじゃく'],['time','⏳','Time Attack','60秒(びょう)チャレンジ']];
+const MODES=[['open','📖','Open Pages','ひらいたページ'],['memory','🃏','Memory','しんけい\u200bすいじゃく'],['time','⏳','Time Attack','60秒(びょう)チャレンジ']];
 const KINDS=[['pic','🖼️','Picture','絵(え)'],['jp','あ','Japanese','日本語(にほんご)'],['ear','👂','Listening','きいて さがす']];
-const SIZES=[[4,'','4 pairs','やさしい'],[6,'','6 pairs','ふつう'],[8,'','8 pairs','むずかしい']];
+const SIZES=[[4,'','4 pairs','かんたん'],[6,'','6 pairs','ふつう'],[8,'','8 pairs','むずかしい']];
 const BOARDS=3,TIME=60;
 const cfg=HP.cfg('hp-mq-cfg',{mode:'open',kind:'pic',set:'animals',size:6,tab:'t'},{size:6});
 const sets={};HP_THEMES.forEach(s=>sets[s.id]=s);HP_STAGES.forEach(s=>sets[s.id]=s);if(!sets[cfg.set])cfg.set='animals';
@@ -186,7 +186,7 @@ const dust={kind:'magic',p:[]};
   requestAnimationFrame(frame);})();
 
 /* ── title ── */
-$('tj').innerHTML=ruby('わたしの魔法(まほう)の本(ほん)が こわれちゃった！ページを そろえて くれる？');
+$('tj').innerHTML=ruby('わたしの魔法(まほう)の本(ほん)が ばらばらに なっちゃった！ページを そろえて くれる？');
 document.querySelectorAll('h2 .jp').forEach(e=>{if(e.textContent.startsWith('英語'))e.innerHTML=ruby('英語(えいご)と なにを あわせる？');});
 function opts(el,list,key){el.innerHTML=list.map(o=>`<button class="opt" data-v="${o[0]}" aria-pressed="${String(cfg[key])===String(o[0])}">${o[1]?`<i>${o[1]}</i>`:''}<b>${o[2]}</b><span class="jp">${ruby(o[3])}</span></button>`).join('');
   el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;cfg[key]=key==='size'?+b.dataset.v:b.dataset.v;sfx.tap();draw();};}

@@ -8,7 +8,7 @@ window.HPA=(function(){
   'use strict';
   const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d;}catch(e){return d;}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const G='word speaking typing writing beat star spell maze memory sugoroku'.split(' '),TR='proof guard cup crown book mic ear never compass handmirror'.split(' ');
-  const NAME={word:['Word Quest','ワード クエスト'],speaking:['Speaking Quest','スピーキング クエスト'],typing:['Typing Quest','タイピング クエスト'],writing:['Writing Quest','ライティング クエスト'],beat:['Beat Challenge','ビート チャレンジ'],star:['Star Catch','スター キャッチ'],spell:['Spell Builder','スペル ビルダー'],maze:['Maze Quest','めいろ クエスト'],memory:['Memory Quest','しんけいすいじゃく'],sugoroku:['Sugoroku','すごろく']};
+  const NAME={word:['Word Quest','ワードクエスト'],speaking:['Speaking Quest','スピーキングクエスト'],typing:['Typing Quest','タイピングクエスト'],writing:['Writing Quest','ライティングクエスト'],beat:['Beat Challenge','ビートチャレンジ'],star:['Star Catch','スターキャッチ'],spell:['Spell Builder','スペルビルダー'],maze:['Maze Quest','めいろクエスト'],memory:['Memory Quest','しんけいすいじゃく'],sugoroku:['Sugoroku','すごろく']};
   const TIER=[,['Bronze medal','どうメダル'],['Silver medal','ぎんメダル'],['Gold medal','きんメダル']];
   const TROPHY={proof:['Hero’s Proof','ゆうしゃの あかし'],guard:['Guardian’s Friend','しゅごしゃの ともだち'],cup:['All-Rounder','なんでも ヒーロー'],crown:['Golden Hero','きんの ヒーロー'],book:['Word Collector','たんご コレクター'],mic:['Brave Voice','ゆうきの こえ'],ear:['Sharp Ears','すごい みみ'],never:['Never Give Up','あきらめない こころ'],compass:['Seven Adventures','ななつの ぼうけん'],handmirror:['My Style','わたしの スタイル']};
   const load=()=>{const a=Object.assign({m:{},t:{},say:0,hear:0,days:[],lost:{},n:[]},get('hp-awards',{}));return a;},save=a=>put('hp-awards',a);
