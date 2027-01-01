@@ -127,7 +127,7 @@ const seenOf=k=>store.get('hp-maze-seen-'+k,[]),keep=(k,old,L,max)=>store.set('h
 function begin(){
   HP.ctx();const S=TUNE[cfg.sp];document.body.classList.add('playing');document.body.classList.toggle('fun',cfg.lv==='fun');['title','res','pause'].forEach(i=>$(i).hidden=true);$('game').hidden=false;$('stage').append($('crt'));$('logo').hidden=true;$('hud').hidden=false;paused=false;
   G={fun:cfg.lv==='fun',S,score:0,show:0,i:0,n:short()?4:8,hearts:cfg.lv==='fun'?3:S.hearts,streak:0,miss:[],done:[],sparks:[],past:[],qs:cfg.lv==='fun'?[]:questions()};
-  Pix.sfx.stage();world(0);round();
+  G.pal0=Math.random()*4|0;if(cfg.sp==='easy'||cfg.sp==='mid')A.load('pals');Pix.sfx.stage();world(0);round();
 }
 function world(k){
   const wd=G.wd=WORLDS[k%4],lv=Math.min(3,k);A.land(wd.id);A.land(WORLDS[(k+1)%4].id);Pix.tune(wd.song);G.wk=k;G.gem=new Set();let cs,tries=0;
@@ -138,7 +138,8 @@ function world(k){
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=y*W+x;if(G.rows[y][x]==='.'&&!cs.includes(c)&&c!==G.start)G.gem.add(c);}
   const n=G.fun?Math.min(cfg.sp==='oni'?5:3,G.S.n[lv]+(k>3?1:0)):G.S.n[lv];
   G.homes=[];/* far from the start, and far from each other */while(G.homes.length<n){const d=c=>Math.min(gap(c,G.start)*1.15,...G.homes.map(h=>gap(c,h)))+Math.random()*1.5-(cs.some(k=>gap(k,c)<2)?2:0);G.homes.push([...G.gem].filter(c=>!G.homes.includes(c)).map(c=>[d(c),c]).sort((a,b)=>b[0]-a[0])[0][1]);}
-  /* the guardian of this place comes first, with Goblins to help */G.fogs=G.homes.map((c,i)=>({k:i%3,who:i?GOBLIN:k%4,home:c}));
+  /* who is in the maze. Small: only the forest friends (they just play tag). Medium: the guardian of this place, with forest friends. Big and Huge: the guardian, with Goblins to help */
+  const pal=i=>5+(G.pal0+k+i)%4,sp=cfg.sp;G.fogs=G.homes.map((c,i)=>({k:i%3,who:sp==='easy'?pal(i):i?(sp==='mid'?pal(i):GOBLIN):k%4,home:c}));
   G.lamps=[];if(n)for(let i=G.fun?(W*H>300?4:W*H>120?3:2):W*H>300?3:W*H>150?2:1;i>0;i--){const L=shuffle([...G.gem]).filter(c=>!G.homes.includes(c)&&gap(c,G.start)>1&&G.rows[(c/W|0)+1][c%W]!=='#').sort((a,b)=>Math.min(6,...G.lamps.map(l=>gap(b,l.c)))-Math.min(6,...G.lamps.map(l=>gap(a,l.c))));if(L.length)G.lamps.push({c:L[0],t:0});}G.lamps.forEach(l=>G.gem.delete(l.c));
   G.chest=null;G.chestAt=9+Math.random()*6;G.age=0;sizeTo(W*T-CX*2,H*T-CB);
 }
@@ -222,7 +223,7 @@ function update(dt){
     /* the lantern: everyone stops where they are and sleeps */
     if(!G.power){if(f.wait>0){f.wait-=dt;continue;}
     if(f.c===f.to)fogNext(f);f.t+=dt*G.S.fog*pace();if(f.t>=1){f.c=f.to;f.t=0;fogNext(f);}if(f.dir==='left')f.flip=true;if(f.dir==='right')f.flip=false;}
-    const[x,y]=pos(f);if(Math.hypot(x-hx,y-hy)<(G.power?16:13)&&(G.power||!G.hide)){if(G.power){G.chain++;pts(200*G.chain,near,'BYE-BYE! +'+200*G.chain);Pix.sfx.scare(G.chain);burst(near,['#fff','#ffe07a','#d9b8ff'],16);f.cured=9;f.at=clk;G.freeze=.12;}else if(h.inv<=0){ouch(near);return;}}}
+    const[x,y]=pos(f);if(Math.hypot(x-hx,y-hy)<(G.power?16:13)&&(G.power||!G.hide)){if(G.power){G.chain++;pts(200*G.chain,near,'BYE-BYE! +'+200*G.chain);Pix.sfx.scare(G.chain);burst(near,['#fff','#ffe07a','#d9b8ff'],16);f.cured=9;f.at=clk;G.freeze=.12;}else if(h.inv<=0){ouch(near,f.who>4);return;}}}
   if(G.fun){sanctuary(dt,near);lumiRun(dt,hx,hy);}
 }
 /* Just for fun: every corner is a safe place. Step in and the guardians walk back towards their homes; the longer you stay, the further they go.
@@ -266,7 +267,7 @@ function cheer(){const h=G.hero,[x,y]=pos(h),n=h.t>.5?h.to:h.c,s=x<W*T/2?1:-1,fr
 /* which picture of a jump for joy, and how high: one leap, then the pose, then again */
 const joy=a=>{if(a<0)return[0,0];const t=a%1.5;return calm?[3,0]:t<.14?[0,0]:t<.28?[1,3]:t<.52?[2,8-Math.abs(t-.4)*20]:t<.62?[1,2]:[3,0];},sad=a=>[4+(a<.45?0:a<.85?1:a<1.5?2:3),0];
 /* caught: back to the start circle, and nothing moves until the player does */
-function ouch(c){Pix.sfx.ouch();G.shake=clk;burst(c,['#c9aef2','#9a72d8','#fff'],14);if(hurt()){pop('OH NO!',0,1);return;}pop('OUCH!',0,1);const inv=G.hero.inv;G.mode='hit';later(1000,()=>{const q=G.qt;place();G.qt=q;G.hero.inv=inv;showStart();});}
+function ouch(c,pal){Pix.sfx.ouch();G.shake=clk;burst(c,['#c9aef2','#9a72d8','#fff'],14);if(hurt()){pop('OH NO!',0,1);return;}pop(pal?'TAG!':'OUCH!',0,1);const inv=G.hero.inv;G.mode='hit';later(1000,()=>{const q=G.qt;place();G.qt=q;G.hero.inv=inv;showStart();});}
 /* ── drawing ── */
 function circle(x,y,r){g.save();g.translate(x,y);g.scale(1,.62);g.lineWidth=2;for(const[k,c]of[[r,'rgba(255,255,255,.95)'],[r-3,'rgba(160,90,230,.95)']]){g.strokeStyle=c;g.beginPath();g.arc(0,0,k,0,7);g.stroke();}g.rotate(clk*.6);g.fillStyle='rgba(255,226,120,.9)';g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,k=i%2?r*.3:r*.72;g.lineTo(Math.cos(a)*k,Math.sin(a)*k);}g.fill();g.restore();}
 function gate(a){

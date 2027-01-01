@@ -24,7 +24,9 @@ const DN=document.currentScript&&document.currentScript.dataset.need,NEED=(DN==n
 let ok=false,left=1+NEED.length;const wait=[],go=()=>{if(--left)return;ok=true;wait.splice(0).forEach(f=>f());},
 lazy=(src,n)=>{let m=null;const f=()=>{if(!m){m=new Image();if(NEED.includes(n)){let k=0;m.onload=m.onerror=()=>{if(!k++)go();};}m.src=src;}return m;};if(NEED.includes(n))setTimeout(f,0);return f;},
 /* first = the first heroes, only if the player's own cannot be loaded */
-first=lazy('/sneak-peek/arcade-kit/sprites.webp?v=6'),foes=lazy('/sneak-peek/arcade-kit/foes.webp?v=1','foes'),lumi=lazy('/sneak-peek/arcade-kit/lumi.webp?v=4','lumi');
+first=lazy('/sneak-peek/arcade-kit/sprites.webp?v=6'),foes=lazy('/sneak-peek/arcade-kit/foes.webp?v=1','foes'),lumi=lazy('/sneak-peek/arcade-kit/lumi.webp?v=4','lumi'),pals=lazy('/sneak-peek/arcade-kit/pals.webp?v=1','pals');
+/* the forest friends, kinds 5-8: Ghost, Scarecrow, Mama Bat, Candy Cat. 0-15 awake (mood x 4), 16-23 asleep */
+const FR=[[0,0,192,215,99.6,229.0],[196,0,185,245,93.5,241.4],[385,0,244,208,127.9,240.2],[633,0,196,201,102.7,198.2],[833,0,205,220,113.2,237.2],[1042,0,185,248,86.0,256.9],[0,252,208,214,111.1,237.3],[212,252,195,202,104.3,198.7],[411,252,183,234,89.7,241.9],[598,252,181,250,108.8,246.4],[783,252,218,213,104.8,240.3],[1005,252,187,218,96.1,214.1],[0,506,212,218,96.4,223.6],[216,506,191,244,93.5,241.4],[411,506,230,217,116.9,214.7],[645,506,191,217,87.3,213.6],[840,506,193,214,109.6,213.0],[1037,506,163,232,66.0,228.6],[0,754,229,197,113.4,192.2],[233,754,209,149,101.6,144.4],[446,754,181,203,103.3,207.4],[631,754,165,242,75.3,239.1],[800,754,232,221,115.2,214.7],[1036,754,206,148,103.8,145.5]];
 /* 0-19 awake (mood x 5 + kind), 20-29 asleep */
 const FO=[[0,0,260,220,132.2,220],[264,0,290,244,146.2,243.4],[558,0,330,248,150.8,248],[892,0,240,238,106.8,238.8],[1136,0,256,222,126.2,222],[1396,0,264,204,129.6,204.6],[1664,0,302,236,153.2,236.4],[0,252,318,238,149.8,237.4],[322,252,248,232,114.4,232],[574,252,252,212,125.4,211.2],[830,252,260,214,133,214.8],[1094,252,284,232,141,231.2],[1382,252,294,230,146.4,230.2],[1680,252,248,214,110,213.4],[0,494,270,216,122.6,216.6],[274,494,244,208,113.4,208],[522,494,292,236,141.8,236.4],[818,494,300,236,145.4,235.6],[1122,494,232,226,112.6,227],[1358,494,266,218,117.2,218.4],[1628,494,202,172,100,172.8],[0,734,248,258,123.8,258.4],[252,734,290,186,144.2,186.4],[546,734,244,214,121,214.8],[794,734,240,146,119.6,146.8],[1038,734,202,176,100,175.4],[1244,734,250,264,124.4,263.8],[1498,734,290,188,144.2,187.6],[1792,734,246,220,122.4,220.4],[0,1002,240,150,119.6,149.6]];
 /* the player's own two heroes (hero.js). If they cannot be loaded, the first heroes from sprites.webp take their place */
@@ -47,14 +49,14 @@ function place(g,n,W,gy,top){const m=scene(n);if(!m)return !1;const F=n==='harbo
 /* Lumi: her running (0-11) and cheer / lose pictures (12-19) with a strong outline, and the back view of her walk (20-23) without the hat star; until this sheet is here the first ones are used */
 const LU=[[0,0,242,312,110.0,292.0],[246,0,243,295,116.0,286.0],[493,0,248,306,118.0,292.0],[745,0,246,294,115.0,286.0],[995,0,228,299,128.6,285.0],[1227,0,240,290,135.6,284.0],[1471,0,229,297,128.6,284.0],[1704,0,240,290,135.6,284.0],[0,316,271,300,137.1,285.0],[275,316,250,303,118.1,286.0],[529,316,268,298,133.1,284.0],[801,316,255,302,124.1,285.0],[1060,316,209,301,102.7,303.0],[1273,316,228,331,102.5,343.6],[1505,316,252,331,111.8,392.1],[1761,316,210,306,104.0,304.2],[0,651,220,311,98.9,310.2],[224,651,222,300,99.4,298.4],[450,651,240,246,119.3,245.6],[694,651,235,246,116.6,245.6],[933,651,191,291,97.0,290.1],[1128,651,191,291,93.5,289.1],[1323,651,191,290,96.9,289.1],[1518,651,193,293,94.8,291.1],[0,966,202,299,93.7,297.1],[206,966,198,302,98.2,300.1],[408,966,198,299,92.4,297.1],[610,966,200,299,99.7,297.1],[814,966,187,294,93.1,292.1],[1005,966,193,292,94.6,290.1],[1202,966,191,294,95.8,292.1],[1397,966,187,292,92.9,290.1]];
 /* draw sprite i of a character with its feet at x, y; flip = facing left */
-function put(g,who,i,x,y,o){if(!ok)return;const m=/^(girl|boy)([RV]?)$/.exec(who),h=m&&MY[m[1]];if(h)draw(g,h.img,h.S[KIND[m[2]]][i],x,y,o);else{const l=who.startsWith('lumi'),f=who==='foe'||who==='nap',p=l?lumi():f?foes():first();if(!p.complete||!p.naturalWidth)return;draw(g,p,l?LU[who==='lumi'?i:who==='lumiV'?12+i:i>3&&i<8?16+i:i<4?24+i:20+i]:f?FO[who==='foe'?i:20+i]:S[who][i],x,y,o);}}
+function put(g,who,i,x,y,o){if(!ok)return;const m=/^(girl|boy)([RV]?)$/.exec(who),h=m&&MY[m[1]];if(h)draw(g,h.img,h.S[KIND[m[2]]][i],x,y,o);else{const l=who.startsWith('lumi'),f=who==='foe'||who==='nap',pal=f&&i>99,p=l?lumi():pal?pals():f?foes():first();if(!p.complete||!p.naturalWidth)return;draw(g,p,l?LU[who==='lumi'?i:who==='lumiV'?12+i:i>3&&i<8?16+i:i<4?24+i:20+i]:pal?FR[i-100]:f?FO[who==='foe'?i:20+i]:S[who][i],x,y,o);}}
 function draw(g,sheet,s,x,y,o){const k=(o&&o.k||1)*(s[6]||1)/Z;g.save();g.translate(x,y);if(o&&o.flip)g.scale(-1,1);if(o&&o.sq)g.scale(1+o.sq,1-o.sq);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(sheet,s[0],s[1],s[2],s[3],-s[4]*k,-s[5]*k,s[2]*k,s[3]*k);g.restore();}
 const ROW={down:0,up:4,right:8,left:8};
 /* scenery: one sheet per world, 15 props each (0-4 big, 5-9 medium, 10-14 small) */
 const lands={};function land(id){let L=lands[id];if(!L){L=lands[id]={ok:false,img:new Image()};L.img.onload=()=>{L.ok=true;};L.img.src='/sneak-peek/arcade-kit/land-'+id+'.webp';}return L;}
 /* a prop scaled once to its final size (w, h in game pixels) and kept */
 function prop(id,i,w,h){const L=land(id);if(!L.ok)return null;const k=i+'_'+w+'_'+h;if(L[k])return L[k];const c=L[k]=document.createElement('canvas'),s=PROPS[id][i];c.width=w*Z;c.height=h*Z;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(L.img,s[0],s[1],s[2],s[3],0,0,c.width,c.height);return c;}
-return{/* load('foes'): fetch a sheet early, before it is drawn */load:n=>{({foes,lumi})[n]();},pen,put,land,prop,PROPS,ready:f=>ok?f():wait.push(f),
+return{/* load('foes'): fetch a sheet early, before it is drawn */load:n=>{({foes,lumi,pals})[n]();},pen,put,land,prop,PROPS,ready:f=>ok?f():wait.push(f),
  /* a person walking: f = frame 0-3 */
  person(g,who,dir,f,x,y,o){put(g,who,ROW[dir]+f,x,y,Object.assign({flip:dir==='left'},o));},
  /* standing and walking calmly (Lumi): f = 0 stand, 1 step, 2 stand, 3 step */
@@ -66,7 +68,7 @@ return{/* load('foes'): fetch a sheet early, before it is drawn */load:n=>{({foe
  /* in battle, always facing right: f = 0-1 ready, 2-3 weapon up, 4 drawn back, 5-6 strike, 7 after, 8 shield, 9 pushed back, 10-11 victory. fight() alone loads the sheet */
  fight,guard,npc,NPC,scene,place,
  /* a guardian fast asleep: f = 0 or 1, breathing */
- nap(g,kind,f,x,y,o){put(g,'nap',f*5+kind,x,y,o);},
- /* a guardian: kind 0 Mimic 1 Golem 2 Dragon 3 General Winter 4 Goblin; mood 0-1 foggy steps, 2 scared, 3 cured */
- foe(g,kind,mood,x,y,o){put(g,'foe',mood*5+kind,x,y,o);}};
+ nap(g,kind,f,x,y,o){put(g,'nap',kind>4?111+f*4+kind:f*5+kind,x,y,o);},
+ /* a guardian: kind 0 Mimic 1 Golem 2 Dragon 3 General Winter 4 Goblin, or a forest friend: 5 Ghost 6 Scarecrow 7 Mama Bat 8 Candy Cat; mood 0-1 foggy steps, 2 scared, 3 cured */
+ foe(g,kind,mood,x,y,o){put(g,'foe',kind>4?95+mood*4+kind:mood*5+kind,x,y,o);}};
 })();
