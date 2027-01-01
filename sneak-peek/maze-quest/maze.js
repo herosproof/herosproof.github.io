@@ -4,7 +4,7 @@
 const{$,ruby,shuffle,store,calm}=HP,Q=HPQ,ANY=Q.any,T=24,TOP=0,CX=9,CB=8,K='#40242a';
 const OPT={
  hero:[['girl','Girl','女(おんな)の子(こ)'],['boy','Boy','男(おとこ)の子(こ)']],
- lv:[['words','Words','ことば'],['listen','Listen!','みじかい文(ぶん)を 聞(き)こう'],['which','Which one?','どれ？'],['where','Where? Who?','どこ？ だれ？'],['talk','Good answers','正(ただ)しい へんじ'],['gap','Fill the gap','ぴったりの ことば'],['fun','Just for fun','もんだい なし！']],
+ lv:[['words','Words','ことば'],['listen','Listen!','みじかい文(ぶん)を 聞(き)こう'],['which','Which one?','どれ？'],['where','Where? Who?','どこ？ だれ？'],['talk','Good answers','正(ただ)しい へんじ'],['gap','Fill the gap','ぴったりの ことば'],['fun','Maze Tag','めいろ おにごっこ']],
  n:[['4','4 questions','4もん ・ みじかい'],['8','8 questions','8もん ・ たっぷり']],
  /* two choices: q = how hard the questions are, sp = the maze (size, guardians, hearts) */
  q:[['easy','Easy','かんたん'],['mid','Normal','ふつう'],['hard','Hard','むずかしい'],['oni','Extreme','鬼(おに)']],
@@ -24,10 +24,13 @@ const WORLDS=[
  {id:'castle',song:'skip',path:['#ead7bb','#f4e8d2','#dcc6a4','#b79c7a'],land:['#7fb45c','#93c76c','#679c4b','#44703a'],en:'CASTLE TOWN',jp:'お城(しろ)の町(まち)',floor:['#efdcc3','#faeedb','#dcc4a2','#bfa181'],wall:['#9a86b4','#b19fca','#d2c4e4','#6f5a8c','#533f70'],gem:['#ffd02a','#fff6c0','#c98a08']},
  {id:'forest',song:'lantern',path:['#dcc592','#e8d6a8','#ccb27c','#a98d58'],land:['#4f9150','#62a65c','#3f7a45','#28533a'],en:'DEEP FOREST',jp:'ふかい 森(もり)',floor:['#e9d8ac','#f6eac8','#d6c08c','#b09a66'],wall:['#5c9f55','#77b968','#a8dc88','#3f7a45','#2f5f3a'],gem:['#2fd45e','#c9ffd6','#0f8a38']},
  {id:'mountain',song:'chase',path:['#cfa585','#dcb698','#bd9070','#8f6549'],land:['#86594c','#966858','#70473f','#472a2c'],en:'DRAGON MOUNTAIN',jp:'ドラゴンの 山(やま)',floor:['#b58c74','#c69e86','#9e765f','#7d5845'],wall:['#74484a','#8d5856','#b27866','#502f36','#3a2028'],gem:['#ff3d3d','#ffc4bc','#b01226']},
- {id:'sky',song:'dash',path:['#c6dcf4','#d6e7f9','#b2cdec','#8dafd9'],land:['#f1f8ff','#ffffff','#dcebfb','#7f9fcf'],en:'SNOWY SKY',jp:'雪(ゆき)の 空(そら)',floor:['#e2effc','#ffffff','#c4daf2','#9cbbe0'],wall:['#90b8e8','#bddaf8','#ffffff','#6690cc','#4a72ac'],gem:['#2f8dff','#cfe8ff','#124fb4']}];
+ {id:'sky',song:'dash',path:['#c6dcf4','#d6e7f9','#b2cdec','#8dafd9'],land:['#f1f8ff','#ffffff','#dcebfb','#7f9fcf'],en:'SNOWY SKY',jp:'雪(ゆき)の 空(そら)',floor:['#e2effc','#ffffff','#c4daf2','#9cbbe0'],wall:['#90b8e8','#bddaf8','#ffffff','#6690cc','#4a72ac'],gem:['#2f8dff','#cfe8ff','#124fb4']},
+ /* Maze Tag: the forest of Larimarly's picture books, at night */
+ {id:'candy',song:'skip',path:['#b99c8c','#c8ad9b','#a58878','#6b5468'],land:['#2f5f5c','#397069','#26504f','#142f3c'],en:'CANDY FOREST',jp:'キャンディーの 森(もり)',floor:['#d2b8a6','#e6d0be','#b89a88','#8a6c78'],wall:['#3a6f6a','#4f8a80','#79b3a0','#26504f','#1b3a40'],gem:['#ff6fb4','#ffe0f0','#c42a78']}];
+const TAG=4,wi=k=>G&&G.fun?TAG:k%4;/* which of the worlds */
 const COL=['#d8467a','#2f6fd0','#2c8f52','#b8640f'],DR=['up','down','left','right'];
 /* ── pictures ── */
-const cv=$('cv'),g=cv.getContext('2d'),A=HPArt,pv=A.pen,GOBLIN=4;
+const cv=$('cv'),g=cv.getContext('2d'),A=HPArt,pv=A.pen,GOBLIN=4,FOG=9;
 /* one canvas pixel = 1/3 of a game pixel, so the characters stay sharp */
 let SS=3,now_=[0,0];/* SS: canvas pixels for one game pixel, as many as this screen can show */
 const sizeTo=(w,h)=>{now_=[w,h];cv.width=w*SS;cv.height=h*SS;};
@@ -82,7 +85,7 @@ function paintField(rows,wd){
     const o=(y*w+x)*4;D[o]=k[0];D[o+1]=k[1];D[o+2]=k[2];D[o+3]=255;}
   q.putImageData(I,0,0);
   /* tufts, pebbles and tiny flowers beside the path */
-  const dot=(x,y,a,b,k)=>{q.fillStyle=k;q.fillRect(x,y,a,b);},FL={castle:['#ff9cc0','#fff','#ffe07a'],forest:['#fff','#ffe07a','#d9b8ff'],mountain:['#ffb84a','#ff7a4a','#f4d8a8'],sky:['#fff','#8fd0ff','#fff']}[wd.id];
+  const dot=(x,y,a,b,k)=>{q.fillStyle=k;q.fillRect(x,y,a,b);},FL={castle:['#ff9cc0','#fff','#ffe07a'],forest:['#fff','#ffe07a','#d9b8ff'],mountain:['#ffb84a','#ff7a4a','#f4d8a8'],sky:['#fff','#8fd0ff','#fff'],candy:['#ff9ccc','#8fd8ff','#ffe07a']}[wd.id];
   for(let i=0;i<W*H*2.2;i++){const x=R(i,11)*w|0,y=R(i,29)*h|0;if(x<4||y<8||x>w-8||y>h-6)continue;const edge=p(x,y)&&(!p(x-7,y)||!p(x+8,y)||!p(x,y+7));
     if(edge){const k=wd.land[3],l=wd.land[1];dot(x,y-4,2,5,k);dot(x+3,y-6,2,7,k);dot(x+6,y-3,2,4,k);dot(x,y-4,1,2,l);dot(x+3,y-6,1,3,l);if(i%5===0){const f=FL[i%2?0:1];dot(x+2,y-10,4,2,f);dot(x+1,y-9,6,2,f);dot(x+2,y-7,4,1,f);dot(x+3,y-9,2,2,FL[2]);}}
     else if(p(x,y)&&i%3===0){dot(x,y,5,3,wd.path[3]);dot(x,y-1,4,3,wd.path[1]);}
@@ -130,16 +133,16 @@ function begin(){
   G.pal0=Math.random()*4|0;A.load('pals');Pix.sfx.stage();world(0);round();
 }
 function world(k){
-  const wd=G.wd=WORLDS[k%4],lv=Math.min(3,k);A.land(wd.id);A.land(WORLDS[(k+1)%4].id);Pix.tune(wd.song);G.wk=k;G.gem=new Set();let cs,tries=0;
+  const wd=G.wd=WORLDS[wi(k)],lv=Math.min(3,k);A.land(wd.id);A.land(WORLDS[wi(k+1)].id);Pix.tune(wd.song);G.wk=k;G.gem=new Set();let cs,tries=0;
   /* the start: the room nearest the middle, marked on the floor for the whole world. Every gate must be reachable without passing another one */
   const cw=SIZE[cfg.sp],ch=cw;$('card').hidden=true;$('board').hidden=G.fun;reserve();
   do{G.rows=make(cw,ch);cs=corners();let b=null;for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){if(G.rows[y][x]==='#')continue;const d=Math.abs(x-(W-1)/2)+Math.abs(y-(H-1)/2)*1.1+(G.rows[y+1][x]==='#'?1.6:0),c=y*W+x;if(!cs.includes(c)&&(!b||d<b[0]))b=[d,c];}G.start=b[1];}while(++tries<400&&cs.some(c=>!way(G.start,c,cs.filter(o=>o!==c))));
   G.field=paintField(G.rows,wd);G.props=dress(G.rows,wd);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=y*W+x;if(G.rows[y][x]==='.'&&!cs.includes(c)&&c!==G.start)G.gem.add(c);}
-  const n=G.fun?Math.min(cfg.sp==='oni'?5:3,G.S.n[lv]+(k>3?1:0)):G.S.n[lv];
+  const n=G.fun?1:G.S.n[lv];
   G.homes=[];/* far from the start, and far from each other */while(G.homes.length<n){const d=c=>Math.min(gap(c,G.start)*1.15,...G.homes.map(h=>gap(c,h)))+Math.random()*1.5-(cs.some(k=>gap(k,c)<2)?2:0);G.homes.push([...G.gem].filter(c=>!G.homes.includes(c)).map(c=>[d(c),c]).sort((a,b)=>b[0]-a[0])[0][1]);}
-  /* who is in the maze. There is only one of each in the story, so nobody is here twice. Small: one forest friend, a new one every time (they just play tag). Medium: the guardian of this place and a friend. Big and Huge: the guardian, the Goblin and a friend */
-  const pal=5+(G.pal0+k)%4,sp=cfg.sp,who=sp==='easy'?[pal]:sp==='mid'?[k%4,pal]:[k%4,GOBLIN,pal];G.homes.length=Math.min(G.homes.length,who.length);G.fogs=G.homes.map((c,i)=>({k:i%3,who:who[i],home:c}));
+  /* who is in the maze. There is only one of each in the story, so nobody with a name is here twice. Maze Tag: one forest friend, another one in every field. Questions: the guardian of this place, the Goblin from Big on, and small fog creatures */
+  G.fogs=G.homes.map((c,i)=>({k:i%3,who:G.fun?5+(G.pal0+k)%4:!i?k%4:i===1&&/hard|oni/.test(cfg.sp)?GOBLIN:FOG,home:c}));
   G.lamps=[];if(n)for(let i=G.fun?(W*H>300?4:W*H>120?3:2):W*H>300?3:W*H>150?2:1;i>0;i--){const L=shuffle([...G.gem]).filter(c=>!G.homes.includes(c)&&gap(c,G.start)>1&&G.rows[(c/W|0)+1][c%W]!=='#').sort((a,b)=>Math.min(6,...G.lamps.map(l=>gap(b,l.c)))-Math.min(6,...G.lamps.map(l=>gap(a,l.c))));if(L.length)G.lamps.push({c:L[0],t:0});}G.lamps.forEach(l=>G.gem.delete(l.c));
   G.chest=null;G.chestAt=9+Math.random()*6;G.age=0;sizeTo(W*T-CX*2,H*T-CB);
 }
@@ -199,7 +202,7 @@ function fogNext(f){
   if(G.hide){const p=f.c===f.home?null:way(f.c,f.home,G.gates.map(a=>a.c));f.prev=-1;if(!p||!p.length){f.to=f.c;f.dir='down';return;}f.to=p[0];f.dir=nbs(f.c).find(a=>a[1]===p[0])[0];return;}
   const gates=G.gates.map(a=>a.c),o=nbs(f.c).filter(a=>!gates.includes(a[1])),fw=o.filter(a=>a[1]!==f.prev),h=G.hero;let pick=null;
   if(!pick&&G.lumi&&!G.power){const p=way(f.c,G.lumi.to,gates.filter(c=>c!==G.lumi.to));if(p&&p.length)pick=o.find(a=>a[1]===p[0]);}
-  if(!pick&&G.age%17<10&&!G.power&&h.inv<=0&&!gates.includes(h.c)&&f.k!==2&&Math.random()<G.S.smart){let t=h.to;if(f.k===1)for(let i=0;i<2;i++){const n=step(t,h.dir);if(n>=0&&!gates.includes(n))t=n;}if(gates.includes(t))t=h.c;const p=way(f.c,t,gates);if(p&&p.length)pick=o.find(a=>a[1]===p[0]);}
+  if(!pick&&(G.fun?G.age%17<14:G.age%17<10)&&!G.power&&h.inv<=0&&!gates.includes(h.c)&&f.k!==2&&Math.random()<G.S.smart){let t=h.to;if(f.k===1)for(let i=0;i<2;i++){const n=step(t,h.dir);if(n>=0&&!gates.includes(n))t=n;}if(gates.includes(t))t=h.c;const p=way(f.c,t,gates);if(p&&p.length)pick=o.find(a=>a[1]===p[0]);}
   pick=pick||ANY(fw.length?fw:o.length?o:[[f.dir,f.c]]);f.prev=f.c;f.to=pick[1];f.dir=pick[0];
 }
 const pos=o=>[(o.c%W+(o.to%W-o.c%W)*o.t)*T,((o.c/W|0)+((o.to/W|0)-(o.c/W|0))*o.t)*T+TOP];
@@ -222,11 +225,11 @@ function update(dt){
     if(f.cured>0){f.cured-=dt;if(f.cured<=0){f.c=f.to=f.home;f.t=0;f.prev=-1;f.wait=1.6;burst(f.home,['#c9aef2','#fff'],10);}continue;}
     /* the lantern: everyone stops where they are and sleeps */
     if(!G.power){if(f.wait>0){f.wait-=dt;continue;}
-    if(f.c===f.to)fogNext(f);f.t+=dt*G.S.fog*pace();if(f.t>=1){f.c=f.to;f.t=0;fogNext(f);}if(f.dir==='left')f.flip=true;if(f.dir==='right')f.flip=false;}
+    if(f.c===f.to)fogNext(f);f.t+=dt*G.S.fog*pace()*(G.fun?{easy:1.35,mid:1.35,hard:1.25,oni:1.18}[cfg.sp]:1);if(f.t>=1){f.c=f.to;f.t=0;fogNext(f);}if(f.dir==='left')f.flip=true;if(f.dir==='right')f.flip=false;}
     const[x,y]=pos(f);if(Math.hypot(x-hx,y-hy)<(G.power?16:13)&&(G.power||!G.hide)){if(G.power){G.chain++;pts(200*G.chain,near,'BYE-BYE! +'+200*G.chain);Pix.sfx.scare(G.chain);burst(near,['#fff','#ffe07a','#d9b8ff'],16);f.cured=9;f.at=clk;G.freeze=.12;}else if(h.inv<=0){ouch(near,f.who>4);return;}}}
   if(G.fun){sanctuary(dt,near);lumiRun(dt,hx,hy);}
 }
-/* Just for fun: every corner is a safe place. Step in and the guardians walk back towards their homes; the longer you stay, the further they go.
+/* Maze Tag: every corner is a safe place. Step in and the guardians walk back towards their homes; the longer you stay, the further they go.
    The side you came in by then locks for one full gauge (5 seconds). The gauge fills up again while you are out, as fast as it ran down */
 const SAFE=5,REOPEN=2;
 function sanctuary(dt,near){
@@ -239,7 +242,7 @@ function sanctuary(dt,near){
     if(h.c===b.c&&h.to===b.c){const d=n=>Math.min(9,...G.fogs.filter(f=>f.cured<=0).map(f=>gap(n,f.to))),e=nbs(b.c).sort((x,y)=>d(y[1])-d(x[1]))[0];h.dir=e[0];h.to=e[1];h.t=0;}else if(h.to===b.c){[h.c,h.to]=[h.to,h.c];h.t=1-h.t;h.dir=opp[h.dir];}}}
   for(const b of G.gates){if(G.hide!==b)b.left=Math.min(SAFE,b.left+dt);for(const k in b.lock)if(b.lock[k]>0)b.lock[k]-=dt;}
 }
-/* Just for fun: Lumi runs out as a decoy and the guardians chase her. Bump into her for a heart (up to 5), or points */
+/* Maze Tag: Lumi runs out as a decoy and the guardians chase her. Bump into her for a heart (up to 5), or points */
 function lumiRun(dt,hx,hy){
   let L=G.lumi;if(!L){if(G.age<G.lumiAt)return;const c=corners().sort((a,b)=>gap(b,G.hero.to)-gap(a,G.hero.to))[Math.random()<.7?0:1];L=G.lumi={c,to:c,t:0,dir:'down',prev:-1,age:0,walk:0};pop('LUMI!',c);Pix.sfx.treasure();burst(c,['#d9b8ff','#ffe07a','#fff'],14);}
   L.age+=dt;L.walk+=dt*9;const home=L.age>8;
@@ -302,7 +305,7 @@ const word=(s,x,y,c)=>{g.font="700 11px Fredoka,sans-serif";g.textAlign='center'
 const zed=(x,y,n)=>{const c=[['#40242a',1],['#fff',0]];for(const[k,o]of c){px(x-o,y-o,n+o*2,1+o*2,k);px(x-o,y+n-1-o,n+o*2,1+o*2,k);for(let i=1;i<n-1;i++)px(x+n-1-i-o,y+i-o,1+o*2,1+o*2,k);}};
 const shade=(x,y,r)=>{g.fillStyle='rgba(50,26,50,.28)';g.beginPath();g.ellipse(x,y,r,r*.32,0,0,7);g.fill();},glow=(x,y,r)=>{const k=g.createRadialGradient(x,y,2,x,y,r);k.addColorStop(0,'rgba(255,232,140,.75)');k.addColorStop(1,'rgba(255,226,120,0)');g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill();};
 function draw(){
-  if(!G)return demo();const w=W*T,h0=H*T+TOP;g.save();g.scale(SS,SS);g.translate(-CX,0);g.imageSmoothingEnabled=false;px(0,0,w,h0,WORLDS[G.wk%4].wall[0]);const sh=!calm&&clk-(G.shake||-9)<.3?Math.round(Math.sin(clk*70)*3):0;g.translate(sh,0);
+  if(!G)return demo();const w=W*T,h0=H*T+TOP;g.save();g.scale(SS,SS);g.translate(-CX,0);g.imageSmoothingEnabled=false;px(0,0,w,h0,G.wd.wall[0]);const sh=!calm&&clk-(G.shake||-9)<.3?Math.round(Math.sin(clk*70)*3):0;g.translate(sh,0);
   g.drawImage(G.field,0,TOP,W*T,H*T);const tw=clk*3|0,h=G.hero,X0=G.start%W*T+12,Y0=(G.start/W|0)*T+16+TOP;circle(X0,Y0,11);
   G.gates.forEach(gate);
   for(const l of G.lamps)if(l.t<=0){const x=l.c%W*T,y=(l.c/W|0)*T+TOP;g.globalAlpha=.28+.14*Math.sin(clk*6);g.fillStyle='#ffe07a';g.beginPath();g.arc(x+12,y+12,15,0,7);g.fill();g.globalAlpha=1;g.drawImage(LAMP,x+5,y+3+Math.round(Math.sin(clk*4)));}
@@ -312,11 +315,11 @@ function draw(){
     if(G.power)glow(X,Y-16,26+Math.sin(clk*10));(h.walk?A.run:A.person)(g,cfg.hero,h.face,fr,X,Y);if(G.power)g.drawImage(LAMP,Math.round(X+(h.face==='left'?-20:7)),Math.round(Y-27),14,17);};
   /* shards are drawn after any scenery that reaches over them, so none can hide. The last few glow and get an arrow */
   if(G.front!==G.props){G.front=G.props;G.fy={};for(let c=0;c<W*H;c++){const x=c%W*T+12,y=(c/W|0)*T+12;let f=y-12;for(const p of G.props)if(Math.abs(p.x-x)<p.w/2+6&&p.y>y-7&&p.y-p.h<y+8)f=Math.max(f,p.y-21.9);G.fy[c]=f;}}
-  const few=G.fun&&G.gem.size<=6&&G.mode==='run';for(const c of G.gem){const x=c%W,y=c/W|0;Q2.push({y:G.fy[c]-.02,d(){const X=x*T+12,Y=y*T+12+TOP;g.imageSmoothingEnabled=false;if(few){const u=calm?.5:(clk*1.2+x*.1)%1;g.strokeStyle=G.wd.gem[0];g.lineWidth=2;g.globalAlpha=1-u*.8;g.beginPath();g.arc(X,Y,8+u*8,0,7);g.stroke();g.globalAlpha=1;const b=calm?0:Math.round(Math.abs(Math.sin(clk*5))*3);for(const[o,k]of[[1,K],[0,'#fff']])for(let i=0;i<4;i++)px(X-4+i-o,Y-17+i-b-o,8-i*2+o*2,1+o*2,k);}g.drawImage(GEM[G.wk%4][(tw+x+y)%7===0?1:0],X-6,Y-7);}});}
+  const few=G.fun&&G.gem.size<=6&&G.mode==='run';for(const c of G.gem){const x=c%W,y=c/W|0;Q2.push({y:G.fy[c]-.02,d(){const X=x*T+12,Y=y*T+12+TOP;g.imageSmoothingEnabled=false;if(few){const u=calm?.5:(clk*1.2+x*.1)%1;g.strokeStyle=G.wd.gem[0];g.lineWidth=2;g.globalAlpha=1-u*.8;g.beginPath();g.arc(X,Y,8+u*8,0,7);g.stroke();g.globalAlpha=1;const b=calm?0:Math.round(Math.abs(Math.sin(clk*5))*3);for(const[o,k]of[[1,K],[0,'#fff']])for(let i=0;i<4;i++)px(X-4+i-o,Y-17+i-b-o,8-i*2+o*2,1+o*2,k);}g.drawImage(GEM[wi(G.wk)][(tw+x+y)%7===0?1:0],X-6,Y-7);}});}
   Q2.push({y:G.spot?G.spot.y+40:hy,d:man});for(const p of G.props)Q2.push({y:p.y-22,d(){const c=A.prop(G.wd.id,p.i,p.w,p.h);if(c)g.drawImage(c,Math.round(p.x-p.w/2),p.y-p.h,p.w,p.h);}});
-  G.fogs.forEach((f,i)=>Q2.push({y:pos(f)[1]-.1,d(){const[x,y]=pos(f),X=x+12,Y=y+22,st=(clk*4+i|0)%2;if((G.mode==='end'||G.mode==='open')&&Math.hypot(x-hx,y-hy)<44)return;if(f.cured>0){const a=clk-f.at;if(a>1)return;g.globalAlpha=Math.min(1,(1-a)*2);A.foe(g,f.who,3,X,Y-(calm?0:a*16),{flip:f.flip});g.globalAlpha=1;return;}shade(X,Y,11);
-    if(G.power){const end=G.power<2&&!calm?Math.sin(clk*38)*.9:0;A.nap(g,f.who,calm?0:(clk*1.3+i|0)%2,X+end,Y,{flip:f.flip});if(G.power>=2)for(let z=0;z<2;z++){const u=calm?.4+z*.3:(clk*.55+z*.5+i*.3)%1;g.globalAlpha=Math.min(1,(1-u)*2.5);zed(Math.round(X+8+u*9),Math.round(Y-24-u*18),4+Math.round(u*3));g.globalAlpha=1;}return;}
-    if(f.wait>0&&G.mode==='run')g.globalAlpha=.65;if(G.mode==='end'||G.mode==='open')g.globalAlpha=.3;A.foe(g,f.who,st,X,Y-(calm?0:st),{flip:f.flip});g.globalAlpha=1;}}));
+  G.fogs.forEach((f,i)=>Q2.push({y:pos(f)[1]-.1,d(){const[x,y]=pos(f),X=x+12,Y=y+22,st=(clk*4+i|0)%2;if((G.mode==='end'||G.mode==='open')&&Math.hypot(x-hx,y-hy)<44)return;if(f.cured>0){const a=clk-f.at;if(a>1)return;g.globalAlpha=Math.min(1,(1-a)*2);A.foe(g,f.who,3,X,Y-(calm?0:a*16),{flip:f.flip,k:f.who===FOG?.84:1});g.globalAlpha=1;return;}shade(X,Y,11);
+    if(G.power){const end=G.power<2&&!calm?Math.sin(clk*38)*.9:0;A.nap(g,f.who,calm?0:(clk*1.3+i|0)%2,X+end,Y,{flip:f.flip,k:f.who===FOG?.84:1});if(G.power>=2)for(let z=0;z<2;z++){const u=calm?.4+z*.3:(clk*.55+z*.5+i*.3)%1;g.globalAlpha=Math.min(1,(1-u)*2.5);zed(Math.round(X+8+u*9),Math.round(Y-24-u*18),4+Math.round(u*3));g.globalAlpha=1;}return;}
+    if(f.wait>0&&G.mode==='run')g.globalAlpha=.65;if(G.mode==='end'||G.mode==='open')g.globalAlpha=.3;A.foe(g,f.who,st,X,Y-(calm?0:st),{flip:f.flip,k:f.who===FOG?.84:1});g.globalAlpha=1;}}));
   if(G.lumi)Q2.push({y:pos(G.lumi)[1]+.1,d(){const[x,y]=pos(G.lumi),X=x+12,Y=y+23;shade(X,Y,9);A.person(g,'lumi',G.lumi.dir,(G.lumi.walk|0)%4,X,Y-(calm?0:Math.abs(Math.sin(G.lumi.walk*1.6))*2));if(clk*6%2<1){px(X-16+(clk*37%30),Y-30+(clk*53%20),2,2,'#ffe07a');}}});
   if(G.pal&&(G.mode==='open'||G.mode==='end')){const a=clk-G.pal.at;if(a>0)Q2.push({y:G.pal.y+30,d(){const X=G.pal.x+12,Y=G.pal.y+22,p=G.mode==='open'?joy(a-.45):sad(a);shade(X,Y,9);g.globalAlpha=Math.min(1,a*6);if(a<.45&&G.mode==='open')A.walk(g,'lumi','down',0,X,Y);else A.pose(g,'lumi',p[0],X,Y-p[1]);g.globalAlpha=1;}});}
   if(G.bye){const a=clk-G.bye.at;if(a>1.1)G.bye=null;else Q2.push({y:G.bye.y,d(){const p=joy(a);g.globalAlpha=Math.min(1,(1.1-a)*4);A.pose(g,'lumi',p[0],G.bye.x+12,G.bye.y+22-p[1]);g.globalAlpha=1;}});}
@@ -394,7 +397,7 @@ $('title').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   else if(k){Pix.sfx.tap();cfg[k]=v;if(k==='lv'){store.set('hp-maze-q',v);page('level');}else{opts();const n=document.querySelector(`#p-level [data-k="${k}"][data-v="${v}"]`);if(n)n.focus({preventScroll:true});}}});
 if(!HPW.ON){const p=$('funb').querySelector('.lk-pill');p.className='lk-pill free';p.textContent='FREE';}
 $('funb').onclick=()=>{Pix.sfx.tap();cfg.lv='fun';page('level');};
-/* Just for fun costs a coin when coins are on. No coin: show how to get one */
+/* Maze Tag costs a coin when coins are on. No coin: show how to get one */
 function play(){if(cfg.lv==='fun'&&!HPW.spend(1)){Pix.sfx.tap();if($('title').hidden)menu();page('coins');return;}begin();}
 $('go').onclick=play;$('quit').onclick=()=>setPause(true);
 /* stop now and keep the score. Nothing won yet: straight to the menu */
@@ -427,7 +430,7 @@ menu();if(HPW.ON&&location.hash==='#coins')page('coins');requestAnimationFrame(f
 /* music needs a first touch */addEventListener('pointerup',()=>{if(!G&&!$('title').hidden)Pix.tune('dash');},{once:true});
 /* what everything does */
 function how(on){const E=$('how');E.hidden=!on;if(!on)return;const row=(id,en,tag,txt,jp)=>`<li><i>${id==='lumi'?`<img src="${HP.lumi('laugh')}" alt="">`:id==='heart'?'<img src="/sneak-peek/icons/ui/heart_red.webp" alt="">':`<canvas data-p="${id}" width="132" height="132"></canvas>`}</i><div><b>${en}</b>${tag?`<em>${tag}</em>`:''}<p>${txt}</p><span class="jp">${ruby(jp)}</span></div></li>`;
-  E.innerHTML=`<div class="cn">How to play<span class="jp">あそびかた</span></div><p class="h1st">Listen to the question. Run to the right answer!<span class="jp">${ruby('しつもんを 聞(き)いて、正(ただ)しい 答(こた)えまで 走(はし)ろう！')}</span></p><ul>${row('pad','Move','','Hold an arrow to run. You can also slide a finger on the maze, or tap a place.','やじるしを おしつづけると 走(はし)るよ。めいろを 指(ゆび)で なぞっても、行(い)きたい ところを タップしても OK！')}${row('heart','Hearts','','A wrong answer or getting caught costs one heart.','まちがえたり、つかまったり すると ハートが 1つ へるよ。')}${row('gem','Crystal shards','','10 points each. Take them all for 300 more!','1つ 10点(てん)。ぜんぶ とると ＋300点(てん)！')}${row('lamp','Magic lantern','','Everyone falls asleep! Touch a sleeper: 200 points, and it disappears for a while.','みんな ねむるよ！ ねている あいてに さわると ＋200点(てん)。しばらく きえるよ。')}${row('chest','Treasure chest','','Just for fun: 500 points. With questions: one heart back, or 300 points if your hearts are full.','「もんだい なし！」では 500点(てん)。もんだいが ある ときは ハートが 1つ もどるよ。ハートが いっぱいなら 300点(てん)！')}${row('safe','Safe corners','Just for fun','Nobody can catch you here, and everyone turns back. The side you came in by then locks for 5 seconds.','ここは あんぜん！ みんな もどって いくよ。入(はい)ってきた ほうの 入(い)り口(ぐち)は、5秒間(びょうかん) しまるよ。')}${row('lumi','Lumi','Just for fun','They chase her, not you! Bump into her for a heart (up to 5), then 500 points.','みんなが、きみじゃなくて ルミを おいかけるよ。ルミに タッチすると ハート ＋1（5つまで）！ ハートが いっぱいなら 500点(てん)！')}</ul><button class="go" id="hok">OK!</button>`;
+  E.innerHTML=`<div class="cn">How to play<span class="jp">あそびかた</span></div><p class="h1st">Listen to the question. Run to the right answer!<span class="jp">${ruby('しつもんを 聞(き)いて、正(ただ)しい 答(こた)えまで 走(はし)ろう！')}</span></p><ul>${row('pad','Move','','Hold an arrow to run. You can also slide a finger on the maze, or tap a place.','やじるしを おしつづけると 走(はし)るよ。めいろを 指(ゆび)で なぞっても、行(い)きたい ところを タップしても OK！')}${row('heart','Hearts','','A wrong answer or getting caught costs one heart.','まちがえたり、つかまったり すると ハートが 1つ へるよ。')}${row('gem','Crystal shards','','10 points each. Take them all for 300 more!','1つ 10点(てん)。ぜんぶ とると ＋300点(てん)！')}${row('lamp','Magic lantern','','Everyone falls asleep! Touch a sleeper: 200 points, and it disappears for a while.','みんな ねむるよ！ ねている あいてに さわると ＋200点(てん)。しばらく きえるよ。')}${row('chest','Treasure chest','','Maze Tag: 500 points. Quest: one heart back, or 300 points if your hearts are full.','「めいろ おにごっこ」では 500点(てん)。「えいごに ちょうせん」では ハートが 1つ もどるよ。ハートが まんたんなら 300点(てん)！')}${row('safe','Safe corners','Maze Tag','Nobody can catch you here, and everyone turns back. The side you came in by then locks for 5 seconds.','ここは あんぜん！ みんな もどって いくよ。入(はい)ってきた ほうの 入(い)り口(ぐち)は、5秒間(びょうかん) しまるよ。')}${row('lumi','Lumi','Maze Tag','They chase her, not you! Bump into her for a heart (up to 5), then 500 points.','みんなが、きみじゃなくて ルミを おいかけるよ。ルミに タッチすると ハート ＋1（5つまで）！ ハートが いっぱいなら 500点(てん)！')}</ul><button class="go" id="hok">OK!</button>`;
   E.querySelectorAll('canvas').forEach(c=>{const x=c.getContext('2d'),p=c.dataset.p;x.imageSmoothingEnabled=false;const im={gem:GEM[1][1],lamp:LAMP,chest:CHEST}[p],k=p==='gem'?10:6;if(p==='pad'){for(const[a,b,q]of[[48,4,0],[88,46,1],[48,88,2],[8,46,3]]){x.fillStyle='#5a3f98';x.beginPath();x.roundRect(a,b,38,38,9);x.fill();x.save();x.translate(a+19,b+19);x.rotate(q*Math.PI/2);x.fillStyle='#ffd34a';x.beginPath();x.moveTo(0,-10);x.lineTo(11,8);x.lineTo(-11,8);x.fill();x.restore();}}else if(p==='safe'){x.fillStyle='#40242a';x.fillRect(0,44,132,46);x.fillStyle='#2fa35a';x.fillRect(4,48,124,38);x.font="700 36px Fredoka,sans-serif";x.textAlign='center';x.fillStyle='#fff';x.fillText('SAFE',68,82);}else if(p==='lamp')A.ready(()=>{x.imageSmoothingEnabled=true;A.nap(x,4,0,58,124,{k:2.3});x.imageSmoothingEnabled=false;x.drawImage(im,84,2,48,58);});else x.drawImage(im,66-im.width*k/2,66-im.height*k/2,im.width*k,im.height*k);});
   E.scrollTop=0;$('hok').onclick=()=>{Pix.sfx.tap();how(false);};}
 $('howb').onclick=()=>{Pix.sfx.tap();how(true);};$('howp').onclick=()=>{Pix.sfx.tap();how(true);};
