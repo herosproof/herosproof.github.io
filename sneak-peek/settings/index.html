@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv.js?v=1"></script><script src="/sneak-peek/quest-kit/stars.js?v=1" defer></script><script src="/sneak-peek/quest-kit/haze.js?v=1" defer></script>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Settings · せってい — Hero's Proof</title><meta name="theme-color" content="#3a2558"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=6">
+<style>
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+body{background:radial-gradient(120% 620px at 50% 0,#4d3278,transparent) no-repeat #3a2558;color:#fff;font-family:var(--fd);min-height:100dvh;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:auto;padding:12px clamp(12px,3vw,26px) calc(var(--tb,0px) + 26px);display:grid;gap:14px}
+rt{font-size:.58em;font-weight:700}.jp{display:block;font-family:var(--mg);font-weight:700}button{font-family:inherit}
+.hd{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px}.hd .lk-ib{width:48px;height:48px}.hd .lk-ib img{width:32px;height:32px;display:block}
+h1{margin:0;text-align:center;font:700 2rem/1.1 var(--fd);text-shadow:0 0 18px #a78bfa,0 3px 0 #2a1845}h1 .jp{font-size:.95rem;line-height:1.7;color:#e6d8f7;text-shadow:0 1px 4px #1e1235}
+.bx{padding:14px 15px 16px;display:grid;gap:12px}
+h2{margin:0;display:flex;align-items:center;gap:11px;font:700 1.24rem/1.15 var(--fd)}h2 img{width:42px;height:42px;object-fit:contain;flex:none}h2 .jp{font-size:.82rem;line-height:1.7;color:var(--brownp)}
+.nt{margin:0;font:500 .98rem/1.35 var(--fd);color:#4b3566}.nt .jp{font-size:.84rem;line-height:1.85;color:var(--brownp)}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.sg button,.b{min-height:58px;border:3px solid #cdb6ea;border-radius:16px;background:#f3ebfc;color:#3c2563;font-weight:700;font-size:1.06rem;line-height:1.15;padding:7px 6px;cursor:pointer;text-align:center}.sg .jp,.b .jp{font-size:.78rem;line-height:1.55;color:#5b4480}
+.sg button[aria-pressed=true]{background:var(--sheet-on);border-color:#c09010;box-shadow:0 0 0 3px #f0c82866;color:var(--inkp)}.sg button[aria-pressed=true] .jp{color:#5c2810}
+.sg .v{display:flex;align-items:center;justify-content:center;gap:9px}.sg .v img{width:30px;height:30px}
+.lb{font:700 1rem/1.2 var(--fd);display:flex;align-items:baseline;gap:9px;margin-bottom:-5px}.lb .jp{font-size:.78rem;color:var(--brownp)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:5px 2px;border:0;border-top:2px solid #e2cfa4;background:none;color:var(--inkp);font-weight:700;font-size:1.08rem;line-height:1.2;text-align:left;cursor:pointer}.tg:first-of-type{border-top:0}.tg .jp{font-size:.8rem;line-height:1.7;color:var(--brownp)}
+.tg i{flex:none;width:78px;height:40px;border-radius:22px;background:#8d83a0;position:relative;font:700 .86rem/40px var(--fd);color:#fff;text-align:right;padding-right:11px;transition:background .15s}.tg i::before{content:'OFF'}.tg i::after{content:'';position:absolute;left:4px;top:4px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0004;transition:left .15s}
+.tg[aria-checked=true] i{background:#23804d;text-align:left;padding:0 0 0 13px}.tg[aria-checked=true] i::before{content:'ON'}.tg[aria-checked=true] i::after{left:42px}
+.b{width:100%}.b.go{background:var(--sheet-go);border-color:#5c2810;box-shadow:0 4px 0 #b57d12;color:var(--inkp)}.b.go .jp{color:#5c2810}.b.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b57d12}
+.b.red{background:#fbe6e2;border-color:#c4564a;color:#8c2318}.b.red .jp{color:#8c2318}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#hold{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#hold::before{content:'';position:absolute;inset:0;background:#f0a79d;transform:scaleX(0);transform-origin:left}#hold.on::before{transform:scaleX(1);transition:transform 1.6s linear}#hold span{position:relative}#hold span.jp{display:block}
+.pr{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:18px;background:#1a0f30aa;border:2px solid var(--edge);color:#efe4fa;text-decoration:none;font:700 1rem/1.5 var(--mg)}.pr img{width:38px;height:38px}.pr small{display:block;font:500 .86rem/1.3 var(--fd);color:#d5c2ea}
+dialog{width:min(440px,calc(100vw - 26px));border:3px solid #fff6e0;border-radius:22px;background:var(--sheet);color:var(--inkp);padding:18px 16px;font-family:var(--fd)}dialog::backdrop{background:#170a2ecc}dialog>div{display:grid;gap:12px}dialog h2{display:block;text-align:center;font-size:1.35rem}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cmp div{background:#f3ebfc;border:2px solid #cdb6ea;border-radius:14px;padding:9px;font:600 .96rem/1.4 var(--fd);overflow-wrap:anywhere}.cmp b{display:block;font-size:.86rem;color:#6a3fb0;margin-bottom:3px}.cmp b .jp{font-size:.74rem}
+#say{position:fixed;left:50%;bottom:calc(var(--tb,0px) + 14px);transform:translateX(-50%);z-index:50;background:#1b6e42;border:2px solid #fff;border-radius:16px;padding:9px 18px;font:700 1rem/1.25 var(--fd);text-align:center;width:max-content;max-width:calc(100vw - 30px)}#say .jp{font-size:.8rem;line-height:1.6}#say.no{background:#8c2318}
+:is(.b,.sg button,.tg,.pr):focus-visible{outline:3px solid #6a3fb0;outline-offset:2px}.pr:focus-visible{outline-color:#fff}
+@media(prefers-reduced-motion:reduce){.tg i,.tg i::after{transition:none}}
+</style>
+<link rel="stylesheet" href="/sneak-peek/tabs.css?v=1"></head>
+<body>
+<main>
+<header class="hd"><a class="lk-ib" href="/sneak-peek/" aria-label="Home ホーム"><img src="/sneak-peek/icons/ui/home.webp" alt=""></a><h1>Settings<span class="jp" lang="ja"><ruby>設定<rt>せってい</rt></ruby></span></h1><span></span></header>
+<section class="lk-c bx" id="voice"></section>
+<section class="lk-c bx" id="sound"></section>
+<section class="lk-c bx" id="story"></section>
+<section class="lk-c bx" id="games"></section>
+<section class="lk-c bx" id="prog"></section>
+<section class="lk-c bx" id="over"></section>
+<a class="pr" href="/sneak-peek/parents/" lang="ja"><img src="/sneak-peek/icons/ui/gradcap.webp" alt=""><span>おうちの<ruby>方<rt>かた</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>へ<small lang="en">For parents and teachers</small></span></a>
+</main>
+<input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
+<dialog id="dlg"><div></div></dialog>
+<div id="say" role="status" hidden></div>
+<script>
+(()=>{'use strict';
+const $=i=>document.getElementById(i),LS=localStorage;
+const get=(k,d)=>{try{const v=JSON.parse(LS.getItem(k));return v==null?d:v;}catch(e){return d;}},put=(k,v)=>{try{LS.setItem(k,JSON.stringify(v));}catch(e){}},raw=(k,v)=>{try{LS.setItem(k,v);}catch(e){}};
+const ruby=s=>s.replace(/([\u4e00-\u9fff々]+)\(([\u3040-\u30ff]+)\)/g,'<ruby>$1<rt>$2</rt></ruby>'),bi=(e,j)=>`${e}<span class="jp" lang="ja">${ruby(j)}</span>`;
+const head=(i,e,j)=>`<h2><img src="/sneak-peek/icons/ui/${i}.webp" alt=""><span>${bi(e,j)}</span></h2>`,note=(e,j)=>`<p class="nt">${bi(e,j)}</p>`;
+const tog=(k,on,e,j)=>`<button class="tg" role="switch" aria-checked="${!!on}" data-k="${k}"><span>${bi(e,j)}</span><i aria-hidden="true"></i></button>`;
+const seg=(n,now,L)=>`<div class="sg" role="group">${L.map(([v,e,j])=>`<button data-${n}="${v}" aria-pressed="${now===v}">${bi(e,j)}</button>`).join('')}</div>`;
+let tm;const say=(e,j,bad)=>{const s=$('say');s.innerHTML=bi(e,j);s.className=bad?'no':'';s.hidden=false;clearTimeout(tm);tm=setTimeout(()=>s.hidden=true,bad?6000:2600);};
+
+/* ── Lumi's voice: the same two places the first page writes ── */
+const au=new Audio();
+function voice(){const v=(()=>{try{return LS.getItem('hp-voice')==='american'?'american':'original';}catch(e){return'original';}})();
+  $('voice').innerHTML=head('bubble','Lumi’s voice','ルミの 声(こえ)')+`<div class="sg" role="group">${[['original','1'],['american','2']].map(([k,n])=>`<button class="v" data-v="${k}" aria-pressed="${v===k}"><img src="/sneak-peek/icons/ui/sound.webp" alt=""><span>${bi('Voice '+n,'声(こえ) '+n)}</span></button>`).join('')}</div>`
+  +note('You hear it in the story and in the Word Book.','ストーリーと 単語帳(たんごちょう)で 聞(き)こえる 声(こえ)だよ。');}
+$('voice').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;raw('hp-voice',b.dataset.v);raw('wb-voice',b.dataset.v==='american'?'1':'0');voice();$('voice').querySelector(`[data-v=${b.dataset.v}]`).focus();au.src=`/sneak-peek/start/kit/${b.dataset.v}.mp3`;au.play().catch(()=>{});};
+
+/* ── sound: the games keep on/off in hp-kit-sound, Story Mode keeps volumes in hpvn-opt2 ── */
+const kit=()=>Object.assign({music:true,sfx:true,voice:true},get('hp-kit-sound',{})),opt=()=>Object.assign({f:1,r:0,j:1,vs:60,vm:0,vv:100,spd:1,calm:0},get('hpvn-opt2',{}));
+function sound(){const s=kit();$('sound').innerHTML=head('music','Sound','音(おと)')+`<div>${tog('music',s.music,'Music','音楽(おんがく)')}${tog('sfx',s.sfx,'Sound effects','効果音(こうかおん)')}${tog('voice',s.voice,'Voices','声(こえ)')}</div>`;}
+$('sound').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,s=kit(),o=opt();s[k]=!s[k];put('hp-kit-sound',s);const m={music:['vm',40],sfx:['vs',60],voice:['vv',100]}[k];o[m[0]]=s[k]?(o[m[0]]||m[1]):0;put('hpvn-opt2',o);sound();$('sound').querySelector(`[data-k=${k}]`).focus();};
+
+/* ── Story Mode ── */
+function story(){const o=opt();$('story').innerHTML=head('book','Story Mode','ストーリーモード')+`<div>${tog('j',o.j,'Japanese text','日本語(にほんご)の 文(ぶん)を 出(だ)す')}${tog('f',o.f,'Furigana','ふりがな')}${tog('calm',o.calm,'Calm pictures (less movement)','絵(え)の 動(うご)きを 少(すく)なくする')}</div>`;}
+$('story').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,o=opt();o[k]=o[k]?0:1;put('hpvn-opt2',o);story();$('story').querySelector(`[data-k=${k}]`).focus();};
+
+/* ── how the games start: [save, field, easy, normal, hard, what the game uses before anything is saved] ── */
+const LV=[['hp-wq2','lv','easy','normal','hard'],['hp-wr2','lv','easy','normal','hard'],['hp-sb2','lv','easy','mid','hard'],['hp-maze-cfg','q','easy','mid','hard'],['hp-star2','sp','slow','mid','fast']],
+LN=[['hp-wq2','len','5','10'],['hp-wr2','len','5','10'],['hp-sb2','len','5','10'],['hp-star2','len','5','10'],['hp-tq2','len','5','10'],['hp-sq2','len','5','10'],['hp-maze-cfg','n','4','8']];
+/* the choice that all games share now, or '' when they differ. Nothing saved yet = Normal and short */
+const same=(T,d)=>{let r=null;for(const[k,f,...o]of T){const c=get('hp-def',{})[k]?get(k,{}):{},i=c[f]==null?d:o.indexOf(c[f]);if(r===null)r=i;else if(r!==i)return'';}return r<0?'':String(r);};
+/* hp-def says a game's starting settings are done, so the game keeps what is chosen here; the other field gets its starting value too */
+const setAll=(T,i)=>{const d=get('hp-def',{});for(const[k,f,...o]of T){const c=get(k,{});if(!d[k]){for(const[k2,f2,...o2]of LV)if(k2===k)c[f2]=o2[1];for(const[k2,f2,...o2]of LN)if(k2===k)c[f2]=o2[0];if(k==='hp-maze-cfg')c.sp='mid';d[k]=1;}c[f]=o[i];put(k,c);}put('hp-def',d);};
+function games(){$('games').innerHTML=head('sprout','Games start at','ゲームの はじめの 設定(せってい)')
+  +`<div class="lb">Level<span class="jp" lang="ja">レベル</span></div>`+seg('lv',same(LV,1),[['0','Easy','かんたん'],['1','Normal','ふつう'],['2','Hard','むずかしい']])
+  +`<div class="lb">Length<span class="jp" lang="ja">${ruby('長(なが)さ')}</span></div>`+seg('ln',same(LN,0),[['0','Short','みじかい'],['1','Normal','ふつう']])
+  +note('You can still change it in each game.','ゲームごとに 変(か)えることも できるよ。');}
+$('games').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.lv!=null;setAll(l?LV:LN,+(l?b.dataset.lv:b.dataset.ln));games();$('games').querySelector(l?`[data-lv="${b.dataset.lv}"]`:`[data-ln="${b.dataset.ln}"]`).focus();};
+
+/* ── my progress: everything this site saved, in one small file ── */
+const OURS=/^(hp[-_]|hpvn-|wb-)[\w-]{1,60}$/,pad=n=>String(n).padStart(2,'0');
+const mine=()=>{const d={};for(let i=0;i<LS.length;i++){const k=LS.key(i);if(OURS.test(k))d[k]=LS.getItem(k);}return d;};
+const file=()=>{const t=new Date(),n=`heros-proof-${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}.txt`;return new File([JSON.stringify({app:'heros-proof',v:1,date:t.toISOString(),data:mine()})],n,{type:'text/plain'});};
+const CAN=(()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['a'],'a.txt',{type:'text/plain'})]});}catch(e){return false;}})();
+function prog(){$('prog').innerHTML=head('backpack','Take my progress with me','ほかの スマホや パソコンでも つづきから')
+  +note('Your progress is only on this device. Save it as a file. Then come to this page on your other phone, tablet, or computer, and tap “Open a file”.','きみの 記録(きろく)は、この 端末(たんまつ)の 中(なか)だけに あるよ。ファイルに 保存(ほぞん)して、ほかの スマホや タブレット、パソコンの この ページで 「ファイルを 開(ひら)く」を おしてね。')
+  +`<div class="two"><button class="b go" id="sv">${bi('Save a file','ファイルに 保存(ほぞん)')}</button><button class="b" id="op">${bi('Open a file','ファイルを 開(ひら)く')}</button></div>`+(CAN?`<button class="b" id="sh">${bi('Send the file','ファイルを 送(おく)る')}</button>`:'');
+  $('sv').onclick=()=>{const f=file(),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('Look in your Downloads!','「ダウンロード」を 見(み)てね！');};
+  $('op').onclick=()=>{$('file').value='';$('file').click();};
+  if(CAN)$('sh').onclick=()=>navigator.share({files:[file()]}).catch(()=>{});}
+/* a file is somebody else's text: only our own keys, only plain saved values, nothing that could be HTML */
+function read(t){const o=JSON.parse(t);if(!o||o.app!=='heros-proof'||!o.data||typeof o.data!=='object')throw 0;const d={};let n=0;
+  for(const k of Object.keys(o.data)){let v=o.data[k];if(!OURS.test(k)||typeof v!=='string'||v.length>3e5)continue;v=v.replace(/[<>]/g,'');if(/^\s*[{[]/.test(v))JSON.parse(v);d[k]=v;if(++n>600)throw 0;}if(!n)throw 0;return d;}
+const sum=d=>{const g=(k,x)=>{try{const v=JSON.parse(d[k]);return v==null?x:v;}catch(e){return x;}},h=g('hp-my-hero',{}),w=g('hp-words',{});let s=0;for(let i=0;i<20;i++)if((g('hp-sm-stage'+i,{})||{}).boss)s++;
+  const names=['girl','boy'].map(k=>String((h[k]||{}).name||(k==='girl'?'Michi':'Teru')).slice(0,20));return[names.join(' & '),s,(g('hp-wallet',{})||{}).t|0,(Array.isArray(w)?w:Object.keys(w||{})).length];};
+const box=(t,j,s)=>{const d=document.createElement('div');d.innerHTML=`<b>${bi(t,j)}</b>`;const n=document.createElement('strong');n.textContent=s[0];d.append(n);d.insertAdjacentHTML('beforeend',`<br>${[["Stages cleared","クリアした ステージ"],["Tickets","チケット"],["Words","ことば"]].map(([e,j],i)=>`${e}: ${s[i+1]}<span class="jp" lang="ja" style="font-size:.74rem">${j}</span>`).join("")}`);return d;};
+const D=$('dlg'),body=D.firstElementChild;
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;let d;try{if(f.size>3e6)throw 0;d=read(await f.text());}catch(e){return say('This is not a Hero’s Proof file.','これは Hero’s Proof の ファイルじゃ ないみたい。',1);}
+  const old=mine();body.innerHTML=`<h2>${bi('Use this file?','この ファイルを 使(つか)う？')}</h2>`+note('The progress on this device will be deleted, and the progress in the file will be used.','この 端末(たんまつ)の 今(いま)の 記録(きろく)は 消(き)えて、ファイルの 記録(きろく)に なるよ。');
+  const c=document.createElement('div');c.className='cmp';c.append(box('Now','今(いま)の 記録(きろく)',sum(old)),box('In the file','ファイルの 記録(きろく)',sum(d)));body.append(c);
+  body.insertAdjacentHTML('beforeend',`<button class="b go" id="yes">${bi('Yes, use the file','はい、使(つか)う')}</button><button class="b" id="no">${bi('No, go back','いいえ、もどる')}</button>`);
+  $('no').onclick=()=>D.close();$('yes').onclick=()=>{const wipe=()=>Object.keys(mine()).forEach(k=>LS.removeItem(k));
+    try{wipe();for(const k in d)LS.setItem(k,d[k]);}catch(e){try{wipe();for(const k in old)LS.setItem(k,old[k]);}catch(x){}D.close();return say('It did not work. Nothing changed.','うまく いかなかったよ。記録(きろく)は そのままだよ。',1);}
+    location.href='/sneak-peek/';};
+  D.showModal();$('no').focus();};
+
+/* ── start over: a question first, then a button to hold ── */
+function over(){$('over').innerHTML=head('trash','Start over','はじめから やりなおす')+note('This deletes everything on this device: heroes, tickets, room, stars, and words.','この 端末(たんまつ)の 記録(きろく)が ぜんぶ 消(き)えるよ。ヒーローも、チケットも、へやも、星(ほし)も、ことばも なくなるよ。')+`<button class="b red" id="re">${bi('Start over…','ぜんぶ 消(け)して、はじめから…')}</button>`;
+  $('re').onclick=()=>{body.innerHTML=`<h2>${bi('Are you sure?','ほんとうに ぜんぶ 消(け)しても いい？')}</h2>`+note('You can’t get it back. If you want to keep it, save a file first.','消(け)すと、もう 元(もと)に もどせないよ。とっておきたい ときは、先(さき)に ファイルに 保存(ほぞん)してね。')
+    +`<button class="b go" id="no">${bi('No, keep everything','いいえ、消(け)さない')}</button><button class="b red" id="hold"><span>Hold to delete everything</span><span class="jp" lang="ja">${ruby('おしつづけると、ぜんぶ 消(き)えるよ')}</span></button>`;
+    $('no').onclick=()=>D.close();const h=$('hold');let t=0;
+    const on=()=>{if(t)return;h.classList.add('on');t=setTimeout(()=>{Object.keys(mine()).forEach(k=>LS.removeItem(k));try{sessionStorage.clear();}catch(e){}location.replace('/sneak-peek/start/');},1600);},off=()=>{clearTimeout(t);t=0;h.classList.remove('on');};
+    h.onpointerdown=e=>{if(e.button===0)on();};h.onpointerup=h.onpointerleave=h.onpointercancel=h.onblur=off;h.oncontextmenu=e=>e.preventDefault();h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();on();}};h.onkeyup=off;D.onclose=off;
+    D.showModal();$('no').focus();};}
+const all=()=>{voice();sound();story();games();prog();over();};all();addEventListener('pageshow',e=>{if(e.persisted)all();});
+})();
+</script>
+<script>document.documentElement.dataset.tab="home"</script><script src="/sneak-peek/tabs.js?v=1"></script></body>
+</html>
