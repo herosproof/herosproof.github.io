@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hero's Proof 勇者の証</title><meta name="theme-color" content="#2a1845"><link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=6"><link rel="stylesheet" href="/sneak-peek/tabs.css?v=1">
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=6"><link rel="stylesheet" href="/sneak-peek/tabs.css?v=2">
 <style>
 *{box-sizing:border-box}html,body{margin:0}body{background:radial-gradient(120% 620px at 50% 0,#4d3278,transparent) no-repeat #3a2558;color:#fff;font-family:var(--fd);-webkit-tap-highlight-color:transparent;min-height:100dvh;overflow-x:clip}
 [hidden]{display:none!important}a{color:inherit}rt{font-size:.6em}.jp{display:block;font-family:var(--mg);font-weight:700}
@@ -59,7 +59,7 @@ h2.h{margin:6px 0 -4px;font:700 1.2rem/1.3 var(--fd);color:var(--goldp)}h2.h .jp
 <div class="gs" id="ls"></div>
 <h2 class="h">Watch<span class="jp" lang="ja">みる・きく</span></h2><div class="gs"><a class="pic" href="/sneak-peek/opening/?watch=story" style="background-image:url(/sneak-peek/opening/cover.webp)"><span>▶ Story Intro<span class="jp" lang="ja">ストーリーの はじまり</span></span></a><a class="pic" href="/sneak-peek/opening/?watch=song" style="background-image:url(/assets/mv_poster.webp)"><span>▶ Theme Song<span class="jp" lang="ja">テーマソング</span></span></a></div></section>
 </main>
-<script src="/sneak-peek/tabs.js?v=1"></script><script src="/sneak-peek/quest-kit/wallet.js?v=3"></script><script src="/sneak-peek/arcade-kit/hero.js?v=7"></script><script src="/sneak-peek/arcade-kit/art.js?v=21" data-need=""></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
+<script src="/sneak-peek/tabs.js?v=2"></script><script src="/sneak-peek/quest-kit/wallet.js?v=3"></script><script src="/sneak-peek/arcade-kit/hero.js?v=7"></script><script src="/sneak-peek/arcade-kit/art.js?v=21" data-need=""></script><script src="/sneak-peek/quest-kit/award.js?v=1"></script>
 <script>
 (()=>{'use strict';const $=i=>document.getElementById(i),Q=(q,e=document)=>[...e.querySelectorAll(q)],get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},jp=(t,c)=>`<span class="jp${c||''}" lang="ja">${t}</span>`,U='/sneak-peek/icons/ui/';
 /* the ten games: id, name, picture, what it trains, address */
@@ -89,6 +89,7 @@ addEventListener('hashchange',show);
 document.getElementById('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.dataset.tab==='room')return;e.preventDefault();const k=a.dataset.tab;if(k===now)return scrollTo({top:0,behavior:'smooth'});if(k==='home'){history.pushState(null,'',location.pathname);show();}else location.hash=k;});addEventListener('popstate',show);
 addEventListener('pageshow',e=>{if(e.persisted)paint();});
 /* TEST: only in the sneak peek */
+$('test').addEventListener('click',()=>setTimeout(()=>window.HPTabs&&HPTabs.room&&HPTabs.room(),30));
 $('test').onclick=e=>{const k=e.target.dataset.t;if(!k)return;if(k==='tix'){const w=get('hp-wallet',{});HPW.tickets();const x=get('hp-wallet',w);x.t=(x.t||0)+100;put('hp-wallet',x);return paint();}
  if(k==='new'){localStorage.clear();location.href='/sneak-peek/start/';return;}
  const N=k==='all'?12:6,GG=HPA.GAMES,m={},t={},W={};for(let i=0;i<12;i++)i<N?put('hp-sm-stage'+i,{story:true,spells:true,vocab:true,quests:true,boss:true}):localStorage.removeItem('hp-sm-stage'+i);if(k==='half')put('hp-sm-stage6',{story:true,spells:true});put('hp-sm-last',k==='all'?11:6);

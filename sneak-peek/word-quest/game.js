@@ -21,7 +21,7 @@ async function play(){const c=HP.ctx();if(!c||node||!bgOn||!HP.snd.music||docume
 /* Lumi's shout, played by the sound chip itself, so it starts exactly on time */
 const BREATH=650,SH={};const fetchShout=u=>SH[u]||(SH[u]={raw:fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>null)});
 function readyShout(u){const h=fetchShout(u),c=HP.ctx();if(!h.dec&&c)h.dec=h.raw.then(b=>b&&c.decodeAudioData(b)).then(b=>{h.buf=b;}).catch(()=>{});}
-function shout(u){const c=HP.ctx(),h=SH[u];if(c&&h&&h.buf){const n=c.createBufferSource(),k=c.createGain();k.gain.value=.4;n.buffer=h.buf;n.connect(k);k.connect(c.destination);n.start();}else{const a=new Audio(u);a.volume=.4;a.play().catch(()=>{});}}
+function shout(u){const c=HP.ctx(),h=SH[u];if(c&&h&&h.buf){const n=c.createBufferSource(),k=c.createGain();k.gain.value=.27*(window.HPVol?HPVol.voice():1);/* as loud as her words; the clip itself is recorded 11 dB louder */n.buffer=h.buf;n.connect(k);k.connect(c.destination);n.start();}else{const a=new Audio(u);a.volume=.27*(window.HPVol?HPVol.voice():1);a.play().catch(()=>{});}}
 fetchShout(PV.ready().url);
 function hush(){try{node&&node.stop();}catch(e){}node=null;}
 const music=on=>{bgOn=on;if(on)play();else hush();};document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else play();});
@@ -120,7 +120,9 @@ function make(w){const hard=G.lv==='hard'||G.lv==='extreme',B=hard&&w.h?w.h[Math
   const bad=shuffle(o.filter(x=>x!==real.toLowerCase())).slice(0,3);return{w,i,n,ph,a:real,o:shuffle([real,...bad.map(cs)])};}
 function begin(){
   HP.ctx();G={lv:cfg.lv,len:cfg.len,n:cfg.len==='battle'?0:+cfg.len,used:[],i:0,hero:cfg.hero,score:0,show:0,gauge:0,time:DIFF[cfg.lv].time,combo:0,best:0,right:0,done:0,perf:0,miss:[],o:null,mode:'walk',at:clk};
-  for(const m of['title','res'])$(m).hidden=true;$('game').hidden=false;$('score').textContent=0;$('clk').hidden=!!G.n;$('gauge').hidden=!!G.n;gauge(0);hud();G.q=null;$('pic').hidden=false;$('w').innerHTML='&nbsp;';$('jp').innerHTML='&nbsp;';$('opts').className='';$('opts').innerHTML='<button></button>'.repeat(4);vis('hidden');size();prep();readyShout(PV.ready().url);
+  for(const m of['title','res'])$(m).hidden=true;$('game').hidden=false;$('score').textContent=0;$('clk').hidden=!!G.n;$('gauge').hidden=!!G.n;gauge(0);hud();G.q=null;$('pic').hidden=false;$('w').innerHTML='&nbsp;';$('jp').innerHTML='&nbsp;';$('opts').className='';$('opts').innerHTML='<button></button>'.repeat(4);vis('hidden');size();prep();if(!G.n)readyShout(PV.ready().url);
+  /* Ready? Go! only against the clock. With 5 or 10 words nothing is running yet, so the first word simply comes */
+  if(G.n)return wait(950,()=>{G.mode='play';vis('');music(true);ask();});
   wait(950,()=>{G.mode='play';/* one clip: "Ready... GO!" It has its own channel, so the first word never cuts off its echo. Then a short breath before the song and the game */
     const v=HP.snd.voice,T=v?PV.ready():{go:900,end:1600};msg('READY?','いくよ！');if(v)shout(T.url);wait(T.go,()=>{msg('GO!','スタート！');wait(T.end-T.go+BREATH,()=>{msg();vis('');music(true);ask();});});});
 }

@@ -75,7 +75,7 @@ main.up{padding-bottom:260px}
 @media(max-height:700px){.bc{padding:6px 10px}.bc img{width:min(46vw,18dvh)}.bc b{font-size:26px}.tn{margin:9px 0}.sd{margin-top:9px}}
 .no3{font-size:clamp(70px,24vw,110px)!important;line-height:min(52vw,24dvh,200px)!important;color:#6b4fb0}
 @media(min-aspect-ratio:5/4) and (max-height:520px){.bt{max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;align-items:center}.bt .pips{grid-column:1/-1}.bc{grid-row:2/5}.bc{padding:4px 10px}.bc img{width:min(20vw,25dvh)}.bc .jp{line-height:1.5}.tn>div{padding:5px 6px 8px}.sd{margin-top:7px}.sd button{min-height:44px}.bb .go{min-height:48px;padding:4px 20px}.no3{line-height:34dvh!important}}
-</style><link rel="stylesheet" href="/sneak-peek/tabs.css?v=1"><style>body{padding-bottom:var(--tb)!important}#w{bottom:var(--tb)!important}@media print{#tabs{display:none}}</style></head><body>
+</style><link rel="stylesheet" href="/sneak-peek/tabs.css?v=2"><style>body{padding-bottom:var(--tb)!important}#w{bottom:var(--tb)!important}@media print{#tabs{display:none}}</style></head><body>
 <div id="bar"><div class="in"><button class="ic" id="back" aria-label="Back / もどる" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5 8 12l6.5 7"/></svg></button><input id="q" type="search" placeholder="Search / さがす" aria-label="Search a word / ことばを さがす"><button id="v" aria-label="Change the voice / 声を かえる">Voice 1</button></div></div>
 <div id="w" hidden></div><div id="pr" aria-hidden="true"></div><main class="in" id="m"><p>Loading… <span class="jp" lang="ja">よみこんでいるよ…</span></p></main>
 <script>
@@ -176,4 +176,4 @@ const vt=()=>$('v').innerHTML=bi('Voice '+(who+1),'声(こえ) '+(who+1));$('v')
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>search($('q').value),220)};addEventListener('hashchange',route);vt();
 Promise.all([get('words.json','json'),get('covers.json','json')]).then(([a,b])=>{C=a;COV=b;C.forEach(c=>c[3].forEach(s=>{S[s[0]]={en:s[1],jp:s[2],ch:c[0],w:s[4].map(r=>WD[r[0]]={k:r[0],en:r[1],jp:r[2],set:s[0],r})}}));route()}).catch(()=>{M.innerHTML=two2('The word book did not load. Please reopen the page.','読(よ)みこめなかったよ。ページを もう一度(いちど) 開(ひら)いてね。')});
 }
-</script><script>document.documentElement.dataset.tab="learn"</script><script src="/sneak-peek/tabs.js?v=1"></script></body></html>
+</script><script>document.documentElement.dataset.tab="learn"</script><script src="/sneak-peek/tabs.js?v=2"></script></body></html>
