@@ -97,7 +97,7 @@ footer{margin-top:62px;text-align:center;padding:26px 0;border-top:1px solid rgb
 </style>
 <link rel="stylesheet" href="/sneak-peek/quest-kit/shell.css?v=1">
 <link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=5">
-</head>
+<style>.npc-portrait{width:132px;height:160px;max-width:100%}.char-portrait{width:150px;height:180px}</style></head>
 <body data-page="characters">
 
 <div class="starfield" id="starfield"></div>
@@ -252,7 +252,7 @@ const NPCS=[
 {area:'forest',art:'scarecrow',emoji:'🎃',en:'Scarecrow',jp:'かかし',line:'I danced with Lumi once!',linejp:'むかし、ルミとおどったんだ！'},
 {area:'forest',art:'mama-bat',emoji:'🦇',en:'Mama Bat',jp:'こうもりママ',line:'Kind Lumi helped my baby!',linejp:'やさしいルミが、うちの子(こ)を助(たす)けてくれたの！'},
 {area:'forest',art:'ghost',emoji:'👻',en:'Ghost',jp:'おばけ',line:'I love the circle dance!',linejp:'わのダンスが大好(だいす)き！'},
-{area:'forest',art:'candy-cat',emoji:'🍬',en:'Candy Cat',jp:'キャンディーキャット',line:'Candy! Candy! CANDY!',linejp:'あめ！あめ！あめーっ！'},
+{area:'forest',art:'candy-cat',emoji:'🍬',en:'Candy Cat',jp:'キャンディーキャット',line:'Candy! Candy! CANDY!',linejp:'キャンディー！キャンディー！キャンディーッ！'},
 {area:'forest',art:'fairy',emoji:'🧚',en:'Fairy',jp:'ようせい',line:'Follow the little lights!',linejp:'小(ちい)さな光(ひかり)についてきて！',
  story:'Checks the whole forest daily — and watched over Golem every single night.',storyjp:'毎日(まいにち)、森(もり)じゅうを見回(みまわ)り。ゴーレムのことも、毎晩(まいばん)見守(みまも)っていた。'},
 {area:'forest',art:'elf',emoji:'🧝',en:'Elf',jp:'エルフ',line:'The forest remembers everything.',linejp:'森(もり)はぜんぶおぼえているよ。',
@@ -267,7 +267,7 @@ const NPCS=[
 {area:'mountain',art:'goat-herder',emoji:'🐐',en:'Goat Herder',jp:'やぎかい',line:'My goats climb anywhere!',linejp:'うちのヤギはどこでも登(のぼ)るよ！'},
 {area:'mountain',art:'mountain-innkeeper',emoji:'🏔️',en:'Mountain Innkeeper',jp:'やまやどのしゅじん',line:'Warm soup for cold climbers!',linejp:'寒(さむ)い登山者(とざんしゃ)に、あったかいスープ！',
  story:'Serves very hot mountain soup — and was the first to worry about Dragon.',storyjp:'あつあつの山(やま)スープの店主(てんしゅ)。ドラゴンを最初(さいしょ)に心配(しんぱい)した。'},
-{area:'mountain',art:'dracoknight',emoji:'🐲',en:'Dracoknight',jp:'ドラゴナイト',line:'My partner is always hungry.',linejp:'相棒(あいぼう)はいつも腹(はら)ペコだ。',
+{area:'mountain',art:'dracoknight',emoji:'🐲',en:'Dracoknight',jp:'ドラコナイト',line:'My partner is always hungry.',linejp:'相棒(あいぼう)はいつも腹(はら)ペコだ。',
  story:'Trained the heroes to speak with courage: \u201cLouder. The mountain is listening.\u201d',storyjp:'ヒーローに勇気(ゆうき)の声(こえ)を特訓(とっくん)。「もっと大(おお)きく。山(やま)が聞(き)いている。」'},
 {area:'mountain',art:'berserker',emoji:'💢',en:'Berserker',jp:'バーサーカー',line:'RAAAGH! …Sorry. I mean, hello.',linejp:'うおおお！…失礼(しつれい)。こんにちは。',
  story:'Not angry — just loud. (Nobody ever asks him.)',storyjp:'怒(おこ)ってない——声(こえ)が大(おお)きいだけ。（だれも聞(き)いてくれない。）'},
@@ -316,8 +316,8 @@ const NPCS=[
       grid.appendChild(c);
       const port=c.querySelector('.npc-portrait');
       const img=new Image();
-      img.onload=()=>{port.textContent='';port.style.background='none';const el=document.createElement('img');el.src=img.src;el.alt=n.en;el.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:10px;';port.appendChild(el);};
-      img.src=ASSET+'char/npc/'+n.art+'.png';
+      img.onload=()=>{port.textContent='';port.style.background='none';const el=document.createElement('img');el.src=img.src;el.alt=n.en;el.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:10px;background:radial-gradient(circle at 50% 35%,#efe4fb,#b79fdc)';port.appendChild(el);};
+      img.src='/sneak-peek/characters/p/'+n.art+'.webp?v=1';
     });
     wrap.append(h,sub,grid);
   });
