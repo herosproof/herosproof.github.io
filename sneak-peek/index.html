@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" translate="no"><head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv.js?v=1"></script><script src="/sneak-peek/quest-kit/stars.js?v=1" defer></script><script src="/sneak-peek/quest-kit/haze.js?v=1" defer></script><meta charset="utf-8"><meta name="google" content="notranslate">
+<html lang="en" translate="no"><head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv.js?v=2"></script><script src="/sneak-peek/quest-kit/stars.js?v=1" defer></script><script src="/sneak-peek/quest-kit/haze.js?v=1" defer></script><meta charset="utf-8"><meta name="google" content="notranslate">
 <script>try{if(localStorage.getItem('hp-welcome')!=='done')location.replace('/sneak-peek/start/');}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hero's Proof 勇者の証</title><meta name="theme-color" content="#2a1845"><link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 main{max-width:980px;margin:auto;padding:8px clamp(12px,3vw,26px) calc(var(--tb) + 22px)}
 .pg{display:grid;gap:14px}
 .logo{display:block;height:clamp(112px,17svh,176px);max-width:94vw;object-fit:contain;margin:0 auto;filter:drop-shadow(0 4px 18px rgba(201,160,48,.45))}
-#home{position:relative}.gear{position:absolute;right:0;top:0;z-index:5;width:50px;height:50px}.gear img{width:36px;height:36px;display:block}
+#home{position:relative}.tr{display:flex;gap:9px;align-items:center}.gear{width:50px;height:50px;flex:none}#home>.gear{position:absolute;right:0;top:0;z-index:5}.gear img{width:36px;height:36px;display:block}
 /* me and my tickets */
 .meb{display:flex;justify-content:space-between;gap:10px;margin-top:-4px}.chip{display:flex;align-items:center;gap:9px;background:var(--deep);border:2px solid var(--edge);border-radius:30px;min-height:50px;padding:3px 16px 3px 4px;color:var(--goldp);font:600 1.08rem/1.1 var(--fd);text-decoration:none;min-width:0}.chip .jp{font-size:.7rem;line-height:1.35;color:#ddcdf4}.chip b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip canvas{width:42px;height:42px;border-radius:50%;background:#6a58a8;flex:none}.chip img{width:34px;height:34px;object-fit:contain;margin-left:5px}.chip:active{transform:translateY(2px)}
@@ -52,9 +52,9 @@ h2.h{margin:6px 0 -4px;font:700 1.2rem/1.3 var(--fd);color:var(--goldp)}h2.h .jp
 <a class="gr" href="/sneak-peek/message/"><img src="/sneak-peek/icons/ui/letter.webp" alt=""><span lang="ja">コメントコーナー<small>Comment Corner · メッセージを おくろう！</small></span><u>›</u></a>
 <a class="gr" href="/sneak-peek/parents/" lang="ja"><img src="/sneak-peek/icons/ui/gradcap.webp" alt=""><span>おうちの<ruby>方<rt>かた</rt></ruby>・<ruby>先生<rt>せんせい</rt></ruby>へ<small lang="en">For parents and teachers</small></span><u>›</u></a>
 <div id="test">TEST BUTTONS · only in this sneak peek<div><button data-t="new">New player</button><button data-t="half">Halfway</button><button data-t="all">Everything</button><button data-t="tix">+100 tickets</button></div></div></section>
-<section class="pg" id="play" hidden><div class="top"><h1>Play<span class="jp" lang="ja">あそぶ</span></h1><a class="chip" data-tix href="/sneak-peek/hero-room/#shop"></a></div><div class="gs" id="gs"></div>
+<section class="pg" id="play" hidden><div class="top"><h1>Play<span class="jp" lang="ja">あそぶ</span></h1><span class="tr"><a class="chip" data-tix href="/sneak-peek/hero-room/#shop"></a><a class="lk-ib gear" href="/sneak-peek/settings/" aria-label="Settings せってい"><img src="/sneak-peek/icons/ui/gear.webp" alt=""></a></span></div><div class="gs" id="gs"></div>
 <p class="tip">Finish a game: 10 tickets for your room!<span class="jp" lang="ja">ゲームを さいごまで やると、チケットが 10まい もらえるよ。</span></p></section>
-<section class="pg" id="learn" hidden><div class="top"><h1>Learn<span class="jp" lang="ja">まなぶ</span></h1></div>
+<section class="pg" id="learn" hidden><div class="top"><h1>Learn<span class="jp" lang="ja">まなぶ</span></h1><a class="lk-ib gear" href="/sneak-peek/settings/" aria-label="Settings せってい"><img src="/sneak-peek/icons/ui/gear.webp" alt=""></a></div>
 <a class="lk-c wb" href="/sneak-peek/word-book/"><img src="/sneak-peek/icons/words/dictionary.webp" alt=""><span><b>Word Book<span class="jp" lang="ja">たんごちょう</span></b><em>Look, listen and collect words.<span class="jp" lang="ja">みて、きいて、たんごを あつめよう。</span></em></span></a>
 <div class="gs" id="ls"></div>
 <h2 class="h">Watch<span class="jp" lang="ja">みる・きく</span></h2><div class="gs"><a class="pic" href="/sneak-peek/opening/?watch=story" style="background-image:url(/sneak-peek/opening/cover.webp)"><span>▶ Story Intro<span class="jp" lang="ja">ストーリーの はじまり</span></span></a><a class="pic" href="/sneak-peek/opening/?watch=song" style="background-image:url(/assets/mv_poster.webp)"><span>▶ Theme Song<span class="jp" lang="ja">テーマソング</span></span></a></div></section>

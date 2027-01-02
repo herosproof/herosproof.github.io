@@ -8,7 +8,7 @@ if(!LEN.some(l=>l[0]===cfg.len))cfg.len='5';let G=null,clk=0,lock=false;
 const WD=[{id:'castle',song:'skip',land:['#7fb45c','#93c76c','#679c4b','#44703a'],path:['#ead7bb','#f4e8d2','#dcc6a4','#b79c7a']},{id:'forest',song:'lantern',land:['#4f9150','#62a65c','#3f7a45','#28533a'],path:['#dcc592','#e8d6a8','#ccb27c','#a98d58']},{id:'mountain',song:'chase',land:['#86594c','#966858','#70473f','#472a2c'],path:['#cfa585','#dcb698','#bd9070','#8f6549']},{id:'sky',song:'dash',land:['#dcebfb','#f1f8ff','#c4daf2','#7f9fcf'],path:['#b2cdec','#c6dcf4','#9cbbe0','#7f9fcf']}];
 /* Typing Quest's own music, just as loud as it always was */
 /* the pictures go first, the music follows */
-const BG=new Audio();BG.preload='none';BG.src='exploria.mp3';A.ready(()=>{if(BG.paused)BG.preload='auto';});BG.loop=true;BG.volume=.25;let bgOn=false;const music=on=>{bgOn=on;if(on&&HP.snd.music&&!document.hidden)BG.play().catch(()=>{});else BG.pause();};document.addEventListener('visibilitychange',()=>music(bgOn));
+const BG=new Audio();BG.preload='none';BG.src='exploria.mp3';A.ready(()=>{if(BG.paused)BG.preload='auto';});BG.loop=true;BG.volume=(window.HPVol?HPVol.music(.25):.25);let bgOn=false;const music=on=>{bgOn=on;if(on&&HP.snd.music&&!document.hidden)BG.play().catch(()=>{});else BG.pause();};document.addEventListener('visibilitychange',()=>music(bgOn));
 const PL={castle:'market',forest:'village',mountain:'cave',sky:'harbour'};
 const WHO=[['Mimic','ミミック'],['Golem','ゴーレム'],['Dragon','ドラゴン'],['General Winter','冬将軍(ふゆしょうぐん)']];
 A.ready(()=>{WD.forEach(w=>A.land(w.id));A.load('foes');});

@@ -8,7 +8,7 @@ const levelOf=a=>{const n=a.length;return n<4?'easy':n<6?'normal':n<8?'hard':'ex
 const cfg=HP.cfg('hp-wr2',{lv:'normal',len:'5'},{lv:'normal',len:'5'});if(!TIME[cfg.lv])cfg.lv='normal';if(!LEN.some(l=>l[0]===cfg.len))cfg.len='5';let G=null,lock=true,TH='';
 const ic=n=>`<img src="${PV.ui(n)}" alt="">`,NS='http://www.w3.org/2000/svg';
 /* the song Writing Quest always had, just as loud */
-const BG=new Audio(PV.song);BG.loop=true;BG.volume=.25;let bgOn=false;const music=on=>{bgOn=on;if(on&&HP.snd.music&&!document.hidden)BG.play().catch(()=>{});else BG.pause();};document.addEventListener('visibilitychange',()=>music(bgOn));
+const BG=new Audio(PV.song);BG.loop=true;BG.volume=(window.HPVol?HPVol.music(.25):.25);let bgOn=false;const music=on=>{bgOn=on;if(on&&HP.snd.music&&!document.hidden)BG.play().catch(()=>{});else BG.pause();};document.addEventListener('visibilitychange',()=>music(bgOn));
 /* ---- ink ---- */
 const pts2=s=>s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1));
 /* a smooth line through the points, or a dot */

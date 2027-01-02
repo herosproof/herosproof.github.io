@@ -17,7 +17,7 @@ let buf=null,node=null,gain=null,bgOn=false;
 let song0=null,sgot=null;const getSong=()=>sgot||(sgot=fetch(PV.song).then(r=>r.arrayBuffer()).then(b=>{song0=b;}).catch(()=>{sgot=null;}));HPArt.ready(getSong);/* the pictures go first, the music follows */
 /* gets the song ready while Lumi speaks, so it can start on time */
 let dec=null;const prep=()=>{const c=HP.ctx();if(!buf&&!dec&&song0&&c)dec=c.decodeAudioData(song0).then(b=>{buf=b;song0=null;}).catch(()=>{});return dec;};
-async function play(){const c=HP.ctx();if(!c||node||!bgOn||!HP.snd.music||document.hidden)return;try{if(!buf){await getSong();await prep();if(!buf||node||!bgOn)return;}gain=c.createGain();gain.gain.value=.2;gain.connect(c.destination);node=c.createBufferSource();node.buffer=buf;node.loop=true;node.loopStart=0;node.loopEnd=68;node.connect(gain);node.start();}catch(e){}}
+async function play(){const c=HP.ctx();if(!c||node||!bgOn||!HP.snd.music||document.hidden)return;try{if(!buf){await getSong();await prep();if(!buf||node||!bgOn)return;}gain=c.createGain();gain.gain.value=(window.HPVol?HPVol.music(.2):.2);gain.connect(c.destination);node=c.createBufferSource();node.buffer=buf;node.loop=true;node.loopStart=0;node.loopEnd=68;node.connect(gain);node.start();}catch(e){}}
 /* Lumi's shout, played by the sound chip itself, so it starts exactly on time */
 const BREATH=650,SH={};const fetchShout=u=>SH[u]||(SH[u]={raw:fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>null)});
 function readyShout(u){const h=fetchShout(u),c=HP.ctx();if(!h.dec&&c)h.dec=h.raw.then(b=>b&&c.decodeAudioData(b)).then(b=>{h.buf=b;}).catch(()=>{});}

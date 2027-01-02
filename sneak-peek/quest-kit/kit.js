@@ -36,7 +36,7 @@ window.HP=(function(){
     const p=a.play();if(p)p.catch(e=>{if(e.name!=='AbortError'&&a===cur)back();});}
   /* quiet looping music */
   let bgm=null,want=false;
-  function music(src,vol){want=true;if(!bgm){bgm=new Audio(src);bgm.loop=true;bgm.volume=vol||.16;}if(snd.music)bgm.play().catch(()=>{});}
+  function music(src,vol){want=true;if(!bgm){bgm=new Audio(src);bgm.loop=true;{const b=vol||.16;bgm.volume=window.HPVol?HPVol.music(b):b;}}if(snd.music)bgm.play().catch(()=>{});}
   function stopMusic(){want=false;if(bgm)bgm.pause();}
   document.addEventListener('visibilitychange',()=>{if(!bgm)return;if(document.hidden)bgm.pause();else if(want&&snd.music)bgm.play().catch(()=>{});});
   function soundButtons(el){

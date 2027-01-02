@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" translate="no">
-<head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv.js?v=1"></script><script src="/sneak-peek/quest-kit/stars.js?v=1" defer></script><script src="/sneak-peek/quest-kit/haze.js?v=1" defer></script>
+<head><meta name="robots" content="noindex,nofollow"><script src="/sneak-peek/pv.js?v=2"></script><script src="/sneak-peek/quest-kit/stars.js?v=1" defer></script><script src="/sneak-peek/quest-kit/haze.js?v=1" defer></script>
 <meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Settings · せってい — Hero's Proof</title><meta name="theme-color" content="#3a2558"><link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=6">
+<link rel="stylesheet" href="/sneak-peek/quest-kit/look.css?v=6"><script src="/sneak-peek/quest-kit/vol.js?v=1"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
 body{background:radial-gradient(120% 620px at 50% 0,#4d3278,transparent) no-repeat #3a2558;color:#fff;font-family:var(--fd);min-height:100dvh;-webkit-tap-highlight-color:transparent}
@@ -25,6 +25,10 @@ h2{margin:0;display:flex;align-items:center;gap:11px;font:700 1.24rem/1.15 var(-
 .tg{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:5px 2px;border:0;border-top:2px solid #e2cfa4;background:none;color:var(--inkp);font-weight:700;font-size:1.08rem;line-height:1.2;text-align:left;cursor:pointer}.tg:first-of-type{border-top:0}.tg .jp{font-size:.8rem;line-height:1.7;color:var(--brownp)}
 .tg i{flex:none;width:78px;height:40px;border-radius:22px;background:#8d83a0;position:relative;font:700 .86rem/40px var(--fd);color:#fff;text-align:right;padding-right:11px;transition:background .15s}.tg i::before{content:'OFF'}.tg i::after{content:'';position:absolute;left:4px;top:4px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0004;transition:left .15s}
 .tg[aria-checked=true] i{background:#23804d;text-align:left;padding:0 0 0 13px}.tg[aria-checked=true] i::before{content:'ON'}.tg[aria-checked=true] i::after{left:42px}
+.sl{display:block;padding:9px 2px 5px;border-top:2px solid #e2cfa4}.sl:first-child{border-top:0}.sl>span{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:1.08rem;line-height:1.2}.sl .jp{font-size:.8rem;line-height:1.7;color:var(--brownp)}.sl output{flex:none;min-width:62px;text-align:center;background:#3c2563;color:#fff;border-radius:12px;padding:5px 9px;font-size:1rem}
+.sl input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.sl input::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(90deg,#23804d var(--p),#cdb6ea var(--p))}.sl input::-moz-range-track{height:14px;border-radius:9px;background:linear-gradient(90deg,#23804d var(--p),#cdb6ea var(--p))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid #6a3fb0;box-shadow:0 2px 5px #0005}.sl input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid #6a3fb0}.sl input:focus-visible{outline:3px solid #6a3fb0;outline-offset:-4px;border-radius:12px}
 .b{width:100%}.b.go{background:var(--sheet-go);border-color:#5c2810;box-shadow:0 4px 0 #b57d12;color:var(--inkp)}.b.go .jp{color:#5c2810}.b.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b57d12}
 .b.red{background:#fbe6e2;border-color:#c4564a;color:#8c2318}.b.red .jp{color:#8c2318}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -66,12 +70,24 @@ const au=new Audio();
 function voice(){const v=(()=>{try{return LS.getItem('hp-voice')==='american'?'american':'original';}catch(e){return'original';}})();
   $('voice').innerHTML=head('bubble','Lumi’s voice','ルミの 声(こえ)')+`<div class="sg" role="group">${[['original','1'],['american','2']].map(([k,n])=>`<button class="v" data-v="${k}" aria-pressed="${v===k}"><img src="/sneak-peek/icons/ui/sound.webp" alt=""><span>${bi('Voice '+n,'声(こえ) '+n)}</span></button>`).join('')}</div>`
   +note('You hear it in the story and in the Word Book.','ストーリーと 単語帳(たんごちょう)で 聞(き)こえる 声(こえ)だよ。');}
-$('voice').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;raw('hp-voice',b.dataset.v);raw('wb-voice',b.dataset.v==='american'?'1':'0');voice();$('voice').querySelector(`[data-v=${b.dataset.v}]`).focus();au.src=`/sneak-peek/start/kit/${b.dataset.v}.mp3`;au.play().catch(()=>{});};
+$('voice').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;raw('hp-voice',b.dataset.v);raw('wb-voice',b.dataset.v==='american'?'1':'0');voice();$('voice').querySelector(`[data-v=${b.dataset.v}]`).focus();song.pause();au.src=`/sneak-peek/start/kit/${b.dataset.v}.mp3`;au.volume=Math.max(.3,opt().vv/100);au.play().catch(()=>{});};
 
-/* ── sound: the games keep on/off in hp-kit-sound, Story Mode keeps volumes in hpvn-opt2 ── */
-const kit=()=>Object.assign({music:true,sfx:true,voice:true},get('hp-kit-sound',{})),opt=()=>Object.assign({f:1,r:0,j:1,vs:60,vm:0,vv:100,spd:1,calm:0},get('hpvn-opt2',{}));
-function sound(){const s=kit();$('sound').innerHTML=head('music','Sound','音(おと)')+`<div>${tog('music',s.music,'Music','音楽(おんがく)')}${tog('sfx',s.sfx,'Sound effects','効果音(こうかおん)')}${tog('voice',s.voice,'Voices','声(こえ)')}</div>`;}
-$('sound').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,s=kit(),o=opt();s[k]=!s[k];put('hp-kit-sound',s);const m={music:['vm',40],sfx:['vs',60],voice:['vv',100]}[k];o[m[0]]=s[k]?(o[m[0]]||m[1]):0;put('hpvn-opt2',o);sound();$('sound').querySelector(`[data-k=${k}]`).focus();};
+/* ── sound: the games keep on/off in hp-kit-sound and their music volume in hp-vol, Story Mode keeps volumes in hpvn-opt2 ── */
+const kit=()=>Object.assign({music:true,sfx:true,voice:true},get('hp-kit-sound',{})),opt=()=>Object.assign({f:1,r:0,j:1,vs:60,vm:10,vv:90,spd:1,calm:0},get('hpvn-opt2',{}));
+const vol=()=>{const s=kit(),o=opt(),g=get('hp-vol',{}).game;return{vm:o.vm,game:s.music?(g==null?50:g):0,vv:s.voice?o.vv:0};};
+const lab=v=>v?v+'%':'OFF',sli=(k,v,e,j)=>`<label class="sl"><span><span>${bi(e,j)}</span><output>${lab(v)}</output></span><input type="range" min="0" max="100" step="5" value="${v}" data-s="${k}" style="--p:${v}%" aria-label="${e}"></label>`;
+function sound(){const s=kit(),v=vol();$('sound').innerHTML=head('music','Sound','音(おと)')+`<div>${sli('vm',v.vm,'Story music','ストーリーの 音楽(おんがく)')}${sli('game',v.game,'Game music','ゲームの 音楽(おんがく)')}${sli('vv',v.vv,'Voices','声(こえ)')}${tog('sfx',s.sfx,'Sound effects','効果音(こうかおん)')}</div>`+note('Beat Challenge has its own volume, because its music is the game!','ビートチャレンジは 音楽(おんがく)が だいじな ゲームだから、バーを うごかしても 音楽(おんがく)の 大(おお)きさは かわらないよ。');}
+const keep=(k,v)=>{const s=kit(),o=opt();if(k==='vm'){o.vm=v;if(v)o._m=v;}if(k==='vv'){o.vv=v;s.voice=v>0;}if(k==='game'){s.music=v>0;if(v)put('hp-vol',{game:v});}put('hpvn-opt2',o);put('hp-kit-sound',s);};
+/* let go of a slider and hear a little of it */
+let stop;const song=new Audio('/sneak-peek/arcade-kit/exploria.mp3');song.preload='none';song.loop=true;
+const loud=(k,v)=>{const x=k==='vm'?v/200:Math.min(1,.2*v/50);song.volume=x;};
+const sl=$('sound');
+sl.oninput=e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s,v=+b.value;b.style.setProperty('--p',v+'%');b.parentNode.querySelector('output').textContent=lab(v);keep(k,v);if(k==='vv')au.volume=v/100;else loud(k,v);};
+sl.onchange=e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s,v=+b.value;clearTimeout(stop);song.pause();au.pause();if(!v)return;
+  if(k==='vv'){au.src=`/sneak-peek/start/kit/${(()=>{try{return LS.getItem('hp-voice')==='american'?'american':'original';}catch(x){return'original';}})()}.mp3`;au.volume=v/100;au.play().catch(()=>{});return;}
+  loud(k,v);song.play().catch(()=>{});stop=setTimeout(()=>song.pause(),5000);};
+addEventListener('pagehide',()=>{song.pause();au.pause();});
+sl.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const s=kit(),o=opt();s.sfx=!s.sfx;o.vs=s.sfx?(o.vs||60):0;put('hp-kit-sound',s);put('hpvn-opt2',o);b.setAttribute('aria-checked',s.sfx);};
 
 /* ── Story Mode ── */
 function story(){const o=opt();$('story').innerHTML=head('book','Story Mode','ストーリーモード')+`<div>${tog('j',o.j,'Japanese text','日本語(にほんご)の 文(ぶん)を 出(だ)す')}${tog('f',o.f,'Furigana','ふりがな')}${tog('calm',o.calm,'Calm pictures (less movement)','絵(え)の 動(うご)きを 少(すく)なくする')}</div>`;}
