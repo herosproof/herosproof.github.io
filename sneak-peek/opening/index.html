@@ -1229,7 +1229,7 @@ const VN_SCENES=[
   }
   /* the whole intro in one voice: regular Lumi, or American Lumi for players who chose "Voice 2" */
   const lumiV=()=>{try{return localStorage.getItem('hp-voice')==='american'?'us':'lumi';}catch(e){return'lumi';}};
-  const voiceURL=(lang,key)=>lang==='en'?'/sneak-peek/opening/voice/'+lumiV()+'/'+key+'.mp3?v=2':VN_PATH+'voice/'+lang+'/'+key+'.mp3?v=3';
+  const voiceURL=(lang,key)=>lang==='en'?'/sneak-peek/opening/voice/'+lumiV()+'/'+key+'.mp3?v=3':VN_PATH+'voice/'+lang+'/'+key+'.mp3?v=3';
   function makeVoice(lang,key){
     const a=new Audio(voiceURL(lang,key));
     a.volume=volume;a.playbackRate=speed;
